@@ -1,0 +1,456 @@
+(function () {
+    const STORAGE_KEY = 'neuro_guide_theme';
+    const ROOT = document.documentElement;
+    const STYLE_ID = 'neuro-guide-theme-runtime';
+
+    const THEME_CSS = `
+        /* =========================================================
+           ФУТЕР, БАНЕРИ ТА КНОПКИ ДІЙ: ЗАВЖДИ ЧІТКИЙ БІЛИЙ ТЕКСТ
+           ========================================================= */
+        html[data-theme] footer,
+        html[data-theme] footer *,
+        html[data-theme] footer p,
+        html[data-theme] footer a,
+        html[data-theme] footer span,
+        html[data-theme] footer small {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        html[data-theme] .page-header-banner,
+        html[data-theme] .page-header-banner *,
+        html[data-theme] .page-header-banner h1,
+        html[data-theme] .page-header-banner p,
+        html[data-theme] .page-header-banner span {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        html[data-theme] a.literature-cta-btn,
+        html[data-theme] a.literature-cta-btn:hover,
+        html[data-theme] a.literature-cta-btn:focus,
+        html[data-theme] a.literature-cta-btn *,
+        html[data-theme] #downloadSelectedBtn,
+        html[data-theme] #downloadSelectedBtn *,
+        html[data-theme] .lit-action-btn,
+        html[data-theme] .lit-action-btn * {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        /* =========================================================
+           ПРИБИРАННЯ ЗАЙВОГО ПІДКРЕСЛЕННЯ З ТЕКСТУ КАРТОК І ПОСИЛАНЬ-КАРТОК
+           ========================================================= */
+        html[data-theme] a.card,
+        html[data-theme] a.card:hover,
+        html[data-theme] a.card:focus,
+        html[data-theme] a.card *,
+        html[data-theme] a.card:hover *,
+        html[data-theme] a.card:focus * {
+            text-decoration: none !important;
+        }
+
+        html[data-theme] a.card:hover .card-open-hint,
+        html[data-theme] a.card:focus .card-open-hint {
+            text-decoration: underline !important;
+        }
+
+        /* =========================================================
+           СВІТЛА ТЕМА (data-theme="light")
+           ========================================================= */
+        html[data-theme="light"],
+        html[data-theme="light"] body {
+            background: #f8fafc !important;
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+        }
+
+        html[data-theme="light"] :is(main, .form-container-card) {
+            color: #0f172a !important;
+        }
+
+        html[data-theme="light"] :is(
+            .home-panel,
+            .card,
+            .group-card,
+            .category-card,
+            .content-card,
+            .detail-article,
+            .form-container-card,
+            .contact-card,
+            .definition-list,
+            .faq-item,
+            .breadcrumb-nav,
+            .breadcrumbs,
+            .table-responsive,
+            .table-wrapper,
+            .media-box,
+            .about-content,
+            .page-toc,
+            .ref-callout
+        ) {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        html[data-theme="light"] :is(
+            .page-toc,
+            .ref-callout,
+            .card-stats,
+            .card-stat,
+            .stat-box,
+            .stats-box,
+            [class*="stat"]
+        ) {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        html[data-theme="light"] :is(
+            .callout-alert,
+            div[style*="background: #fef2f2"],
+            div[style*="background-color: #fef2f2"]
+        ) {
+            background: #fef2f2 !important;
+            background-color: #fef2f2 !important;
+            color: #7f1d1d !important;
+            border-left-color: #ef4444 !important;
+        }
+
+        html[data-theme="light"] :is(
+            .callout-alert,
+            div[style*="background: #fef2f2"],
+            div[style*="background-color: #fef2f2"]
+        ) h3 {
+            color: #991b1b !important;
+        }
+
+        html[data-theme="light"] :is(
+            .callout-alert,
+            div[style*="background: #fef2f2"],
+            div[style*="background-color: #fef2f2"]
+        ) p {
+            color: #7f1d1d !important;
+        }
+
+        html[data-theme="light"] :is(
+            .icd-badge,
+            [class*="badge"]:not(.hero-badge),
+            span[style*="background: #e0f2fe"],
+            span[style*="background-color: #e0f2fe"]
+        ) {
+            background: #e0f2fe !important;
+            background-color: #e0f2fe !important;
+            color: #0369a1 !important;
+            text-decoration: none !important;
+        }
+
+        html[data-theme="light"] table,
+        html[data-theme="light"] th,
+        html[data-theme="light"] td,
+        html[data-theme="light"] caption {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        html[data-theme="light"] thead th {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+
+        html[data-theme="light"] :is(main, .form-container-card) :is(
+            h1, h2, h3, h4, p, li, dt, dd, label, legend, summary, strong, span, data, time
+        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
+            color: #0f172a !important;
+        }
+
+        html[data-theme="light"] :is(main, .form-container-card) a:not(.card):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn) {
+            color: #1d4ed8 !important;
+        }
+
+        html[data-theme="light"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input) {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #94a3b8 !important;
+        }
+
+        /* =========================================================
+           ТЕМНА ТЕМА (data-theme="dark")
+           ========================================================= */
+        html[data-theme="dark"],
+        html[data-theme="dark"] body {
+            background: #0b1120 !important;
+            background-color: #0b1120 !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(main, .form-container-card) {
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(
+            .home-panel,
+            .card,
+            .group-card,
+            .category-card,
+            .content-card,
+            .detail-article,
+            .form-container-card,
+            .contact-card,
+            .definition-list,
+            .faq-item,
+            .breadcrumb-nav,
+            .breadcrumbs,
+            .table-responsive,
+            .table-wrapper,
+            .media-box,
+            .about-content
+        ) {
+            background: #111827 !important;
+            background-color: #111827 !important;
+            color: #ffffff !important;
+            border-color: #334155 !important;
+        }
+
+        html[data-theme="dark"] :is(
+            .page-toc,
+            .ref-callout,
+            .card-stats,
+            .card-stat,
+            .stat-box,
+            .stats-box,
+            [class*="stat"]
+        ) {
+            background: #1e293b !important;
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border-color: #3b82f6 !important;
+        }
+
+        html[data-theme="dark"] :is(
+            .callout-alert,
+            div[style*="background: #fef2f2"],
+            div[style*="background-color: #fef2f2"]
+        ) {
+            background: #2b1215 !important;
+            background-color: #2b1215 !important;
+            color: #ffffff !important;
+            border-left-color: #ef4444 !important;
+        }
+
+        html[data-theme="dark"] :is(
+            .callout-alert,
+            div[style*="background: #fef2f2"],
+            div[style*="background-color: #fef2f2"]
+        ) :is(h1, h2, h3, h4, p, span, strong) {
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(
+            .icd-badge,
+            [class*="badge"]:not(.hero-badge),
+            span[style*="background: #e0f2fe"],
+            span[style*="background-color: #e0f2fe"]
+        ) {
+            background: #1e3a8a !important;
+            background-color: #1e3a8a !important;
+            color: #ffffff !important;
+            text-decoration: none !important;
+        }
+
+        html[data-theme="dark"] table,
+        html[data-theme="dark"] td,
+        html[data-theme="dark"] caption {
+            background: #111827 !important;
+            background-color: #111827 !important;
+            color: #ffffff !important;
+            border-color: #334155 !important;
+        }
+
+        html[data-theme="dark"] th,
+        html[data-theme="dark"] thead th,
+        html[data-theme="dark"] tbody tr:nth-child(even) td {
+            background: #1e293b !important;
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(main, .form-container-card) :is(
+            h1, h2, h3, h4, p, li, dt, dd, label, legend, summary, strong, span, data, time
+        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(main, .form-container-card) a:not(.card):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn) {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme="dark"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input) {
+            background: #1e293b !important;
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+            border-color: #475569 !important;
+        }
+
+        html[data-theme="dark"] .hero-banner .hero-btn-primary {
+            background-color: #ffffff !important;
+            color: #172554 !important;
+        }
+    `;
+
+    let memoryTheme = null;
+
+    function ensureRuntimeStyle() {
+        if (document.getElementById(STYLE_ID)) return;
+        const styleEl = document.createElement('style');
+        styleEl.id = STYLE_ID;
+        styleEl.textContent = THEME_CSS;
+        (document.head || document.documentElement).appendChild(styleEl);
+    }
+
+    function readTheme() {
+        if (memoryTheme === 'light' || memoryTheme === 'dark') {
+            return memoryTheme;
+        }
+
+        try {
+            const fromWindowName = window.name && window.name.match(/neuro_theme=(light|dark)/);
+            if (fromWindowName && (fromWindowName[1] === 'light' || fromWindowName[1] === 'dark')) {
+                memoryTheme = fromWindowName[1];
+                return memoryTheme;
+            }
+        } catch (_) {}
+
+        try {
+            const stored = window.localStorage.getItem(STORAGE_KEY);
+            if (stored === 'light' || stored === 'dark') {
+                memoryTheme = stored;
+                return stored;
+            }
+        } catch (_) {}
+
+        try {
+            const match = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
+            if (match && (match[1] === 'light' || match[1] === 'dark')) {
+                memoryTheme = match[1];
+                return match[1];
+            }
+        } catch (_) {}
+
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return 'dark';
+            }
+        } catch (_) {}
+
+        return 'light';
+    }
+
+    function persistTheme(theme) {
+        memoryTheme = theme;
+
+        try {
+            if (typeof window.name === 'string') {
+                if (/neuro_theme=(light|dark)/.test(window.name)) {
+                    window.name = window.name.replace(/neuro_theme=(light|dark)/, 'neuro_theme=' + theme);
+                } else {
+                    window.name = (window.name ? window.name + ';' : '') + 'neuro_theme=' + theme;
+                }
+            }
+        } catch (_) {}
+
+        try {
+            window.localStorage.setItem(STORAGE_KEY, theme);
+        } catch (_) {}
+
+        try {
+            document.cookie = STORAGE_KEY + '=' + theme + '; path=/; max-age=31536000; SameSite=Lax';
+        } catch (_) {}
+    }
+
+    function updateButtons(theme) {
+        const isDark = theme === 'dark';
+        const buttons = document.querySelectorAll('[data-theme-toggle]');
+        for (let i = 0; i < buttons.length; i++) {
+            const btn = buttons[i];
+            btn.setAttribute('aria-pressed', String(isDark));
+            btn.dataset.activeTheme = theme;
+            btn.textContent = isDark ? '☀️ Світла тема' : '🌙 Темна тема';
+            btn.setAttribute(
+                'aria-label',
+                isDark ? 'Перемкнути на світлу тему' : 'Перемкнути на темну тему'
+            );
+        }
+    }
+
+    function applyTheme(theme, shouldSave) {
+        const resolved = theme === 'dark' ? 'dark' : 'light';
+        ensureRuntimeStyle();
+        ROOT.setAttribute('data-theme', resolved);
+        if (document.body) {
+            document.body.setAttribute('data-theme', resolved);
+        }
+        if (shouldSave) {
+            persistTheme(resolved);
+        }
+        updateButtons(resolved);
+    }
+
+    function toggleTheme(event) {
+        if (event && typeof event.preventDefault === 'function') {
+            event.preventDefault();
+        }
+        const current = ROOT.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+    }
+
+    function bindDirectButtons() {
+        const buttons = document.querySelectorAll('[data-theme-toggle]');
+        for (let i = 0; i < buttons.length; i++) {
+            const btn = buttons[i];
+            if (btn.dataset.neuroThemeBound === '1') continue;
+            btn.dataset.neuroThemeBound = '1';
+            btn.addEventListener('click', toggleTheme);
+        }
+    }
+
+    applyTheme(readTheme(), false);
+
+    document.addEventListener(
+        'click',
+        function (event) {
+            const target = event.target;
+            const btn = target && typeof target.closest === 'function'
+                ? target.closest('[data-theme-toggle]')
+                : null;
+            if (!btn) return;
+            toggleTheme(event);
+        },
+        true
+    );
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+            applyTheme(readTheme(), false);
+            bindDirectButtons();
+        });
+    } else {
+        bindDirectButtons();
+        updateButtons(ROOT.getAttribute('data-theme') || readTheme());
+    }
+
+    window.addEventListener('load', function () {
+        applyTheme(readTheme(), false);
+        bindDirectButtons();
+    });
+
+    window.addEventListener('storage', function (event) {
+        if (event && event.key === STORAGE_KEY) {
+            memoryTheme = null;
+            applyTheme(readTheme(), false);
+        }
+    });
+})();

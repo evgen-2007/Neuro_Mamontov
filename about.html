@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Інформація про навчальний проєкт НейроДовідник, етапи розробки, статистика та часті запитання">
+    <title>Про проєкт — НейроДовідник</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 8px 24px -12px rgba(2, 6, 23, 0.45);
+        }
+
+        .site-header .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .site-header .logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .site-header .site-logo {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .site-header .brand-title {
+            color: #f8fafc;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .site-header .site-nav ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 0.35rem;
+        }
+
+        .site-header .site-nav a {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .site-header .site-nav a:hover,
+        .site-header .site-nav a:focus-visible {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+
+        .site-header .site-nav a[aria-current="page"] {
+            color: #ffffff;
+            background-color: rgba(59, 130, 246, 0.22);
+            box-shadow: inset 0 -2px 0 #60a5fa;
+        }
+
+        .site-header .header-search {
+            flex: 0 1 270px;
+            min-width: 190px;
+        }
+
+        .site-header .header-search input[type="search"] {
+            width: 100%;
+            padding: 0.48rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background-color: rgba(30, 41, 59, 0.85);
+            color: #f8fafc;
+            font-size: 0.88rem;
+            transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .site-header .header-search input[type="search"]::placeholder {
+            color: #94a3b8;
+        }
+
+        .site-header .header-search input[type="search"]:focus {
+            outline: none;
+            background-color: #0f172a;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22);
+        }
+
+        @media (max-width: 980px) {
+            .site-header .header-container {
+                flex-wrap: wrap;
+                gap: 0.85rem;
+            }
+
+            .site-header .brand-title {
+                font-size: 0.94rem;
+            }
+
+            .site-header .header-search {
+                flex: 1 1 100%;
+                order: 3;
+            }
+        }
+
+        .breadcrumbs {
+            max-width: 860px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.5rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .breadcrumbs ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .breadcrumbs li:not(:last-child)::after {
+            content: "→";
+            margin-left: 0.5rem;
+            color: #94a3b8;
+        }
+        .breadcrumbs a {
+            color: #1e40af;
+            text-decoration: none;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+        .page-toc {
+            background-color: #f1f5f9;
+            border-left: 4px solid #1e3a8a;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .page-toc ul {
+            list-style: none;
+            margin: 0.6rem 0 0;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .page-toc a {
+            display: inline-block;
+            color: #1e293b;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .page-toc a:hover,
+        .page-toc a:focus-visible {
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            outline: none;
+        }
+        .about-content {
+            max-width: 860px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+            line-height: 1.7;
+            color: #1e293b;
+        }
+        .about-content h1 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        .about-content h2 {
+            color: #1e3a8a;
+            margin-top: 2.25rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.45rem;
+            scroll-margin-top: 5rem;
+        }
+        .about-content p, .about-content li {
+            font-size: 1.05rem;
+        }
+        .ref-callout {
+            margin: 1.1rem 0;
+            padding: 0.85rem 1.15rem;
+            background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+            border-left: 4px solid #2563eb;
+            border-top: 1px solid #bfdbfe;
+            border-right: 1px solid #bfdbfe;
+            border-bottom: 1px solid #bfdbfe;
+            border-radius: 0 8px 8px 0;
+            color: #1e293b;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.05);
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .ref-callout:hover {
+            background: #dbeafe;
+            border-color: #1d4ed8;
+            color: #1e3a8a;
+            text-decoration: none;
+        }
+        .ref-callout a {
+            color: #1d4ed8;
+            font-weight: 600;
+            text-decoration: none;
+            background-color: rgba(147, 197, 253, 0.28);
+            padding: 0.08rem 0.4rem;
+            border-radius: 5px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .ref-callout a:hover,
+        .ref-callout:hover a {
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+        caption {
+            font-weight: 700;
+            color: #1e3a8a;
+            text-align: left;
+            margin-bottom: 0.6rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        thead th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .media-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+        }
+        .media-box video {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 0.75rem;
+            background-color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+        .video-fallback-link {
+            margin-top: 0.75rem;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+        .video-fallback-link a {
+            color: #1d4ed8;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.08rem 0.35rem;
+            border-radius: 5px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .video-fallback-link a:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .faq-item {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            padding: 0.85rem 1rem;
+            background-color: #ffffff;
+        }
+        .faq-item summary {
+            font-weight: 600;
+            color: #1e3a8a;
+            cursor: pointer;
+        }
+        .faq-item p {
+            margin: 0.75rem 0 0;
+            color: #334155;
+        }
+        footer {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #1e40af;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Сучасна шапка сайту -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+                <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основне меню">
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="classifications.html">Класифікації</a></li>
+                    <li><a href="about.html" aria-current="page">Про проєкт</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-search">
+                <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li aria-current="page">Про проєкт</li>
+        </ol>
+    </nav>
+
+    <main>
+        <div class="about-content">
+            <h1>Про навчальний проєкт</h1>
+
+            <nav class="page-toc" aria-label="Зміст сторінки">
+                <strong>Зміст сторінки:</strong>
+                <ul>
+                    <li><a href="#overview">Загальний опис та мета</a></li>
+                    <li><a href="#features">Ключові можливості довідника</a></li>
+                    <li><a href="#stages">Етапи створення проєкту</a></li>
+                    <li><a href="#stats">Статистика за класами захворювань</a></li>
+                    <li><a href="#media">Відео про неврологію та її напрямки</a></li>
+                    <li><a href="#faq">Часті запитання (FAQ)</a></li>
+                </ul>
+            </nav>
+
+            <section id="overview">
+                <h2>Загальний опис та мета</h2>
+                <p><strong>«НейроДовідник»</strong> — це спеціалізований клінічний каталог, розроблений як навчальний проєкт для систематизації та зручного пошуку інформації за міжнародною класифікацією хвороб 11-го перегляду (МКХ-11).</p>
+                <p>Мета проєкту — створити зручний довідковий інструмент для орієнтації в нозологіях центральної та периферичної нервової системи, судинних патологіях та нейродегенеративних процесах.</p>
+                <p class="ref-callout">Переглянути повний перелік класів можна на сторінці <a href="classifications.html">«Класифікації»</a>, а детальний розбір окремої нозології — на сторінці <a href="details.html#clinical-picture">деталей захворювання</a>.</p>
+            </section>
+
+            <section id="features">
+                <h2>Ключові можливості довідника</h2>
+                <ul>
+                    <li>Структурований каталог неврологічних захворювань із кодами за МКХ-11.</li>
+                    <li>Детальні картки нозологій із клінічними критеріями, термінологією та діагностичними показниками.</li>
+                    <li>Адаптивна верстка з підтримкою клавіатурної навігації та програм зчитування з екрана.</li>
+                    <li>Оптимізовані графічні матеріали у сучасних форматах зображень (WebP та AVIF).</li>
+                </ul>
+            </section>
+
+            <section id="stages">
+                <h2>Етапи створення проєкту</h2>
+                <ol>
+                    <li>Проєктування інформаційної архітектури та семантичної структури сторінок.</li>
+                    <li>Підготовка клінічних описів, глосарію термінів та статистичних таблиць за даними МКХ-11.</li>
+                    <li>Верстка головної сторінки каталогу, сторінки деталей елемента та сторінки опису проєкту.</li>
+                    <li>Інтеграція адаптивних зображень і мультимедійного контенту з резервними джерелами.</li>
+                    <li>Валідація розмітки у W3C Nu HTML Checker та аудит доступності інтерфейсу.</li>
+                </ol>
+            </section>
+
+            <section id="stats">
+                <h2>Статистика захворювань за класифікаціями</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <caption>Орієнтовні епідеміологічні показники за класами захворювань (дані ВООЗ / GBD)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Класифікація</th>
+                                <th scope="col">Код МКХ-11</th>
+                                <th scope="col">Ключові епідеміологічні показники</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Цереброваскулярні захворювання</th>
+                                <td>8B00–8B6Z</td>
+                                <td>Один із найбільших внесків у неврологічний тягар DALYs (~42 %; понад 156 млн DALYs через інсульт у 2023 р.)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Нейродегенеративні захворювання</th>
+                                <td>8A00–8A0Z, 8A20–8A2Z</td>
+                                <td>Хвороба Альцгеймера та інші деменції — ~2,2 млн смертей у 2023 р.; поширеність хвороби Паркінсона зростає з віком</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Демієлінізуючі захворювання ЦНС</th>
+                                <td>8A40–8A4Z</td>
+                                <td>Менша глобальна частка DALYs порівняно з інсультом і мігренню; вища виявлюваність у жінок та регіонах із доступною МРТ</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Розлади з головним болем та епілепсія</th>
+                                <td>8A80–8A8Z</td>
+                                <td>Первинні цефалгії (зокрема мігрень) — серед найпоширеніших неврологічних станів; епілепсія — десятки мільйонів пацієнтів у світі</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Інфекційні захворювання ЦНС</th>
+                                <td>8C10–8C4Z</td>
+                                <td>Менінгіти та енцефаліти формують мільйони випадків щороку; високий ризик у дітей та за недостатнього охоплення вакцинацією</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Травматичні ураження ЦНС</th>
+                                <td>NA00–NA0Z</td>
+                                <td>Черепно-мозкові травми — одна з провідних причин травматичної інвалідності та смертності (зокрема через ДТП і падіння)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="media">
+                <h2>Відео про неврологію та її напрямки</h2>
+                <div class="media-box">
+                    <p>Розмова з лікарем-неврологом про центральну та периферичну нервову систему, основні групи неврологічних захворювань (цереброваскулярні, демієлінізуючі, головний біль і мігрень, когнітивні розлади) та сучасну діагностику:</p>
+                    <video controls preload="metadata" poster="images/Всі хвороби від нервів_.png" width="780" height="440">
+                        <source src="media/neurology.mp4" type="video/mp4">
+                        Ваш браузер не підтримує вбудований елемент <code>&lt;video&gt;</code>. Ви можете переглянути матеріал на
+                        <a href="https://www.youtube.com/watch?v=YupavsqqtEY" target="_blank" rel="noopener noreferrer">YouTube</a>.
+                    </video>
+                    <p class="video-fallback-link">
+                        Джерело випуску на YouTube:
+                        <a href="https://www.youtube.com/watch?v=YupavsqqtEY" target="_blank" rel="noopener noreferrer">Усі хвороби від нервів? | Подкаст здорової людини (Radio SKOVORODA)</a>
+                    </p>
+                </div>
+            </section>
+
+            <section id="faq">
+                <h2>Часті запитання (FAQ)</h2>
+
+                <details class="faq-item">
+                    <summary>Чи можна використовувати матеріали сайту для самолікування?</summary>
+                    <p>Ні. Довідник створено виключно з навчальною та інформаційною метою. Встановлення діагнозу та призначення терапії здійснює лише лікар-невролог.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>На якій класифікації базуються коди захворювань?</summary>
+                    <p>Усі нозології структуровані відповідно до актуальної редакції Міжнародної класифікації хвороб 11-го перегляду (МКХ-11 / ICD-11), блок 08 «Хвороби нервової системи».</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Як швидко перейти до потрібної нозології?</summary>
+                    <p class="ref-callout">Скористайтеся пошуком у шапці, картками на сторінці <a href="classifications.html">«Класифікації»</a>, розділами на сторінці <a href="details.html#glossary">деталей нозології (пункт «Термінологія»)</a> або перейдіть на сторінку <a href="contacts.html">«Контакти»</a> для зворотного зв’язку.</p>
+                </details>
+            </section>
+
+            <p class="ref-callout"><a href="#top">&uarr; Повернутися до початку сторінки (пункт «Зміст сторінки»)</a></p>
+        </div>
+    </main>
+
+    <!-- Футер сайту -->
+    <footer>
+        <p>&copy; 2026 НейроДовідник</p>
+    </footer>
+
+    <script src="scripts/search.js"></script>
+    <script src="scripts/offline-images.js"></script>
+    <script src="scripts/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корисна література з неврології: завантаження вибраних PDF-підручників і вісників на комп'ютер">
+    <title>Корисна література — НейроДовідник (МКХ-11)</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/theme.js"></script>
+    <style>
+        .page-header-banner {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.2);
+            border: 1px solid rgba(147, 197, 253, 0.25);
+        }
+
+        .page-header-banner h1,
+        .page-header-banner p {
+            color: #ffffff;
+        }
+
+        .literature-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .literature-toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .literature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .literature-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding: 0.95rem 1.15rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+        }
+
+        .literature-item-main {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex: 1 1 320px;
+        }
+
+        .literature-item-main input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+            cursor: pointer;
+        }
+
+        .literature-item-main label {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            cursor: pointer;
+        }
+
+        .literature-item-main code {
+            font-size: 0.8rem;
+            word-break: break-all;
+        }
+
+        .literature-single-btn {
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid #1d4ed8;
+            background: #1d4ed8;
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .literature-single-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .lit-action-btn {
+            padding: 0.65rem 1.25rem;
+            border-radius: 9px;
+            font-weight: 700;
+            border: 1px solid #1d4ed8;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .lit-secondary-btn {
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid #94a3b8;
+            background-color: transparent;
+            cursor: pointer;
+        }
+
+        .literature-status {
+            margin-top: 1rem;
+            font-weight: 600;
+            min-height: 1.5rem;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+                <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основне меню">
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="classifications.html">Класифікації</a></li>
+                    <li><a href="about.html">Про проєкт</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                🌙 Темна тема
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header-banner" aria-labelledby="litPageTitle">
+            <h1 id="litPageTitle">Корисна література</h1>
+            <p>Оберіть один або кілька PDF-файлів із каталогу <code>doc/</code> та натисніть «Завантажити вибрані», щоб зберегти їх на комп'ютер.</p>
+        </section>
+
+        <form id="literatureDownloadForm" aria-label="Завантаження PDF-файлів на комп'ютер">
+            <div class="literature-toolbar">
+                <div class="literature-toolbar-actions">
+                    <button type="button" id="selectAllLitBtn" class="lit-secondary-btn">Вибрати всі</button>
+                    <button type="button" id="clearAllLitBtn" class="lit-secondary-btn">Зняти вибір</button>
+                </div>
+                <button type="submit" id="downloadSelectedBtn" class="lit-action-btn">
+                    📥 Завантажити вибрані (<span id="selectedLitCount">0</span>)
+                </button>
+            </div>
+
+            <ul id="literatureList" class="literature-list"></ul>
+
+            <div id="literatureStatus" class="literature-status" role="status" aria-live="polite"></div>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
+    </footer>
+
+    <script>
+        (function () {
+            const LITERATURE_DOCS = [
+                {
+                    id: 'doc-clinical-neurology',
+                    title: 'Клінічна неврологія',
+                    fileName: 'Клінічна неврологія.pdf'
+                },
+                {
+                    id: 'doc-nursing-neurology',
+                    title: 'Медсестринство в неврології',
+                    fileName: 'Медсестринство в неврологі.pdf'
+                },
+                {
+                    id: 'doc-emergency-neurology',
+                    title: 'Невідкладні стани в неврології',
+                    fileName: 'Невідкладні стани в неврології.pdf'
+                },
+                {
+                    id: 'doc-child-neurology',
+                    title: 'Неврологія з особливостями дитячого віку',
+                    fileName: 'Неврологія з особливостями дитячого віку.pdf'
+                },
+                {
+                    id: 'doc-psychoneuro-bulletin-1',
+                    title: 'Український психоневрологічний вісник 1',
+                    fileName: 'Український психоневрологічний вісник 1.pdf'
+                },
+                {
+                    id: 'doc-psychoneuro-bulletin-2',
+                    title: 'Український психоневрологічний вісник 2',
+                    fileName: 'Український психоневрологічний вісник 2.pdf'
+                },
+                {
+                    id: 'doc-psychoneuro-bulletin-3',
+                    title: 'Український психоневрологічний вісник 3',
+                    fileName: 'Український психоневрологічний вісник 3.pdf'
+                }
+            ];
+
+            const form = document.getElementById('literatureDownloadForm');
+            const list = document.getElementById('literatureList');
+            const countEl = document.getElementById('selectedLitCount');
+            const statusEl = document.getElementById('literatureStatus');
+            const selectAllBtn = document.getElementById('selectAllLitBtn');
+            const clearAllBtn = document.getElementById('clearAllLitBtn');
+
+            if (!form || !list) return;
+
+            function getDocPath(fileName) {
+                const pathname = window.location.pathname.replace(/\\/g, '/');
+                if (/\/(pages|views|html|sections)\//.test(pathname)) {
+                    return `../doc/${fileName}`;
+                }
+                return `doc/${fileName}`;
+            }
+
+            function triggerDirectLinkDownload(url, downloadName) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = downloadName;
+                link.rel = 'noopener';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            async function downloadFileToComputer(filePath) {
+                const parts = filePath.split('/');
+                const fileName = parts[parts.length - 1] || 'document.pdf';
+                const encodedUrl = encodeURI(filePath);
+
+                if (window.location.protocol !== 'file:' && typeof fetch === 'function') {
+                    try {
+                        const response = await fetch(encodedUrl);
+                        if (response.ok) {
+                            const blob = await response.blob();
+                            const objectUrl = URL.createObjectURL(blob);
+                            triggerDirectLinkDownload(objectUrl, fileName);
+                            setTimeout(() => URL.revokeObjectURL(objectUrl), 4000);
+                            return true;
+                        }
+                    } catch (_) {
+                        // Резервний варіант нижче
+                    }
+                }
+
+                triggerDirectLinkDownload(encodedUrl, fileName);
+                return false;
+            }
+
+            function renderLiteratureList() {
+                const fragment = document.createDocumentFragment();
+
+                for (const item of LITERATURE_DOCS) {
+                    const filePath = getDocPath(item.fileName);
+
+                    const li = document.createElement('li');
+                    li.className = 'literature-item';
+
+                    const mainDiv = document.createElement('div');
+                    mainDiv.className = 'literature-item-main';
+
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.id = item.id;
+                    cb.name = 'files';
+                    cb.value = filePath;
+
+                    const label = document.createElement('label');
+                    label.htmlFor = item.id;
+
+                    const titleEl = document.createElement('strong');
+                    titleEl.textContent = item.title;
+
+                    const pathCode = document.createElement('code');
+                    pathCode.textContent = filePath;
+
+                    label.append(titleEl, pathCode);
+                    mainDiv.append(cb, label);
+
+                    const singleBtn = document.createElement('button');
+                    singleBtn.type = 'button';
+                    singleBtn.className = 'literature-single-btn';
+                    singleBtn.dataset.downloadSingle = filePath;
+                    singleBtn.textContent = '⬇ Завантажити';
+
+                    li.append(mainDiv, singleBtn);
+                    fragment.appendChild(li);
+                }
+
+                list.replaceChildren(fragment);
+            }
+
+            function getCheckboxes() {
+                return Array.from(list.querySelectorAll('input[type="checkbox"][name="files"]'));
+            }
+
+            function updateCount() {
+                const selectedCount = getCheckboxes().filter((cb) => cb.checked).length;
+                if (countEl) countEl.textContent = String(selectedCount);
+            }
+
+            async function downloadBatch(paths) {
+                for (let i = 0; i < paths.length; i++) {
+                    await downloadFileToComputer(paths[i]);
+                    if (i < paths.length - 1) {
+                        await new Promise((resolve) => setTimeout(resolve, 220));
+                    }
+                }
+            }
+
+            renderLiteratureList();
+
+            list.addEventListener('change', (event) => {
+                if (event.target && event.target.matches('input[type="checkbox"][name="files"]')) {
+                    updateCount();
+                    if (statusEl) statusEl.textContent = '';
+                }
+            });
+
+            list.addEventListener('click', async (event) => {
+                const btn = event.target.closest('[data-download-single]');
+                if (!btn) return;
+                const path = btn.dataset.downloadSingle;
+                if (statusEl) {
+                    statusEl.textContent = `Завантаження файлу: ${path}...`;
+                }
+                await downloadFileToComputer(path);
+                if (statusEl) {
+                    statusEl.textContent = `Завантажено: ${path}`;
+                }
+            });
+
+            if (selectAllBtn) {
+                selectAllBtn.addEventListener('click', () => {
+                    for (const cb of getCheckboxes()) cb.checked = true;
+                    updateCount();
+                });
+            }
+
+            if (clearAllBtn) {
+                clearAllBtn.addEventListener('click', () => {
+                    for (const cb of getCheckboxes()) cb.checked = false;
+                    updateCount();
+                    if (statusEl) statusEl.textContent = '';
+                });
+            }
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const selectedPaths = getCheckboxes()
+                    .filter((cb) => cb.checked)
+                    .map((cb) => cb.value);
+
+                if (selectedPaths.length === 0) {
+                    if (statusEl) {
+                        statusEl.textContent = 'Оберіть хоча б один PDF-файл для завантаження.';
+                    }
+                    return;
+                }
+
+                if (statusEl) {
+                    statusEl.textContent = `Завантаження файлів на комп'ютер (${selectedPaths.length})...`;
+                }
+
+                await downloadBatch(selectedPaths);
+
+                if (statusEl) {
+                    statusEl.textContent = `Готово: запущено завантаження ${selectedPaths.length} файлів.`;
+                }
+            });
+
+            updateCount();
+        })();
+    </script>
+</body>
+</html>

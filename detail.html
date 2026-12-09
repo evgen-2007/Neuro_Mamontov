@@ -1,0 +1,28 @@
+<main id="detailRoot">
+    <div id="detailContent" hidden>
+        <h1 id="detailTitle"></h1>
+        <p id="detailCategory"></p>
+        <img id="detailImage" src="" alt="">
+        <p id="detailSummary"></p>
+        <p id="detailDescription"></p>
+
+        <table id="detailSpecsTable" class="data-table">
+            <caption>Ключові показники та метадані позиції</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Параметр</th>
+                    <th scope="col">Значення</th>
+                </tr>
+            </thead>
+            <tbody id="detailSpecsBody"></tbody>
+        </table>
+    </div>
+
+    <section id="detailNotFound" class="not-found-state" role="alert" hidden>
+        <h1>Позицію не знайдено</h1>
+        <p>За вказаним ідентифікатором у каталозі немає запису. Перевірте посилання або поверніться до списку.</p>
+        <a href="index.html" class="btn-primary">Повернутися до каталогу</a>
+    </section>
+</main>
+
+<script type="module" src="scripts/detail-page.js"></script>

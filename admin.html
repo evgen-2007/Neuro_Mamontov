@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адміністрування каталогу — НейроДовідник (МКХ-11)</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body id="top">
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+                <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основне меню">
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="classifications.html">Класифікації</a></li>
+                    <li><a href="admin.html" aria-current="page">Адміністрування</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-search">
+                <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <nav class="breadcrumb-nav" aria-label="Навігація повернення">
+            <a href="index.html">← На головну</a>
+            <a href="classifications.html" class="secondary-link">Каталог класифікацій</a>
+        </nav>
+
+        <section class="catalog-section" aria-labelledby="adminTitle">
+            <h1 id="adminTitle">Адміністрування елементів каталогу</h1>
+            <p class="catalog-lead">
+                Перегляд поточних записів та додавання нового елемента каталогу за стандартом МКХ-11. Форма надсилається методом <strong>GET</strong>.
+            </p>
+
+            <h2 class="catalog-block-title">Наявні елементи каталогу</h2>
+            <div class="table-responsive">
+                <table class="catalog-table" id="catalogAdminTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Назва</th>
+                            <th scope="col">Розділ</th>
+                            <th scope="col">Код МКХ-11</th>
+                            <th scope="col">Невідкладність</th>
+                            <th scope="col">Оновлено</th>
+                            <th scope="col">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>concussion-mild-tbi</code></td>
+                            <td>Струс головного мозку та легка ЧМТ</td>
+                            <td>Травматичні ураження ЦНС</td>
+                            <td><span class="icd-badge">8A00+</span></td>
+                            <td>Невідкладна оцінка</td>
+                            <td>2026-12-09</td>
+                            <td>
+                                <a href="edit-item.html?id=concussion-mild-tbi&title=%D0%A1%D1%82%D1%80%D1%83%D1%81+%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BC%D0%BE%D0%B7%D0%BA%D1%83+%D1%82%D0%B0+%D0%BB%D0%B5%D0%B3%D0%BA%D0%B0+%D0%A7%D0%9C%D0%A2&category=traumatic&icd11_code=8A00&summary=%D0%93%D0%BE%D1%81%D1%82%D1%80%D0%B0+%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0+%D0%B4%D0%B8%D1%81%D1%84%D1%83%D0%BD%D0%BA%D1%86%D1%96%D1%8F+%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BC%D0%BE%D0%B7%D0%BA%D1%83+%D0%BF%D1%96%D1%81%D0%BB%D1%8F+%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D1%96%D1%87%D0%BD%D0%BE%D0%B3%D0%BE+%D1%83%D0%B4%D0%B0%D1%80%D1%83.&severity=moderate&prevalence_per_100k=650&is_emergency=true&updated_at=2026-12-09">Редагувати</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>spinal-cord-injury</code></td>
+                            <td>Травматичне ушкодження спинного мозку</td>
+                            <td>Травматичні ураження ЦНС</td>
+                            <td><span class="icd-badge">8A01+</span></td>
+                            <td>Критичний стан</td>
+                            <td>2026-12-09</td>
+                            <td>
+                                <a href="edit-item.html?id=spinal-cord-injury&title=%D0%A2%D1%80%D0%B0%D0%B2%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%BD%D0%B5+%D1%83%D1%88%D0%BA%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F+%D1%81%D0%BF%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BC%D0%BE%D0%B7%D0%BA%D1%83&category=traumatic&icd11_code=8A01&summary=%D0%A3%D1%88%D0%BA%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F+%D1%81%D0%BF%D0%B8%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BC%D0%BE%D0%B7%D0%BA%D1%83+%D0%B2%D0%BD%D0%B0%D1%81%D0%BB%D1%96%D0%B4%D0%BE%D0%BA+%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D1%96%D1%87%D0%BD%D0%BE%D1%97+%D1%82%D1%80%D0%B0%D0%B2%D0%BC%D0%B8+%D1%85%D1%80%D0%B5%D0%B1%D1%82%D0%B0.&severity=emergency&prevalence_per_100k=85.5&is_emergency=true&updated_at=2026-12-09">Редагувати</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-container-card" style="margin-top: 2rem;">
+                <h3>Додати новий елемент каталогу</h3>
+                <form id="createCatalogItemForm" class="feedback-form" action="admin.html" method="get" novalidate>
+                    <div class="form-group">
+                        <label for="createId">Ідентифікатор (slug)</label>
+                        <input
+                            type="text"
+                            id="createId"
+                            name="id"
+                            required
+                            minlength="2"
+                            maxlength="64"
+                            pattern="^[a-z0-9-]+$"
+                            autocomplete="off"
+                            aria-describedby="createIdHint"
+                            placeholder="наприклад: migraine-without-aura"
+                        >
+                        <small id="createIdHint" class="field-hint">Лише малі латинські літери, цифри та дефіс (2–64 символи).</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createTitle">Назва стану / нозології</label>
+                        <input
+                            type="text"
+                            id="createTitle"
+                            name="title"
+                            required
+                            minlength="3"
+                            maxlength="160"
+                            autocomplete="off"
+                            aria-describedby="createTitleHint"
+                            placeholder="наприклад: Мігрень без аури"
+                        >
+                        <small id="createTitleHint" class="field-hint">Обов'язкове поле, від 3 до 160 символів.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createCategory">Класифікаційна група</label>
+                        <select id="createCategory" name="category" required aria-describedby="createCategoryHint">
+                            <option value="">— Оберіть групу —</option>
+                            <option value="infectious">Інфекційні ураження ЦНС</option>
+                            <option value="traumatic">Травматичні ураження ЦНС</option>
+                            <option value="demyelinating">Демієлінізуючі захворювання</option>
+                            <option value="cerebrovascular">Цереброваскулярні хвороби</option>
+                            <option value="neurodegenerative">Нейродегенеративні захворювання</option>
+                            <option value="epilepsy-headache">Епілепсія та головний біль</option>
+                        </select>
+                        <small id="createCategoryHint" class="field-hint">Оберіть один із розділів довідника.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createIcdCode">Код за МКХ-11</label>
+                        <input
+                            type="text"
+                            id="createIcdCode"
+                            name="icd11_code"
+                            required
+                            minlength="2"
+                            maxlength="16"
+                            pattern="^[A-Z0-9][A-Z0-9.\-]{1,15}$"
+                            autocomplete="off"
+                            aria-describedby="createIcdHint"
+                            placeholder="наприклад: 8A80.0"
+                        >
+                        <small id="createIcdHint" class="field-hint">Формат МКХ-11 великими літерами та цифрами (наприклад, 8A80.0).</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createSummary">Короткий клінічний опис</label>
+                        <textarea
+                            id="createSummary"
+                            name="summary"
+                            required
+                            minlength="15"
+                            maxlength="600"
+                            aria-describedby="createSummaryHint"
+                            placeholder="Опишіть ключові клінічні ознаки та значення стану..."
+                        ></textarea>
+                        <small id="createSummaryHint" class="field-hint">Від 15 до 600 символів.</small>
+                    </div>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Рівень клінічної критичності</legend>
+                        <label class="radio-option">
+                            <input type="radio" name="severity" value="low" required> Низький / плановий
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="severity" value="moderate"> Помірний
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="severity" value="high"> Високий
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="severity" value="emergency"> Невідкладний
+                        </label>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label for="createPrevalence">Поширеність (на 100 000 населення)</label>
+                        <input
+                            type="number"
+                            id="createPrevalence"
+                            name="prevalence_per_100k"
+                            min="0"
+                            max="100000"
+                            step="0.1"
+                            inputmode="decimal"
+                            aria-describedby="createPrevalenceHint"
+                            placeholder="наприклад: 120.5"
+                        >
+                        <small id="createPrevalenceHint" class="field-hint">Необов'язкове число від 0 до 100000 (крок 0.1).</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createUpdatedAt">Дата актуальності</label>
+                        <input
+                            type="date"
+                            id="createUpdatedAt"
+                            name="updated_at"
+                            required
+                            max="2026-12-09"
+                            aria-describedby="createDateHint"
+                        >
+                        <small id="createDateHint" class="field-hint">Дата не може бути пізнішою за сьогодні (2026-12-09).</small>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-option" for="createEmergency">
+                            <input type="checkbox" id="createEmergency" name="is_emergency" value="true">
+                            Потребує оцінки «червоних прапорців» / невідкладного алгоритму
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Зберегти елемент (GET)</button>
+                    <div id="createFormStatus" class="form-response" role="status" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
+    </footer>
+
+    <script src="scripts/search.js"></script>
+    <script src="scripts/offline-images.js"></script>
+    <script src="scripts/forms-inspector.js"></script>
+    <script src="scripts/theme.js"></script>
+</body>
+</html>

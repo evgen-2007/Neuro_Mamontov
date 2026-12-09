@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Детальний клінічний опис нозології: Ішемічний інсульт (МКХ-11: 8B11)">
+    <title>Ішемічний інсульт (8B11) — НейроДовідник</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+        .site-header, footer {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+        .site-header {
+            border-bottom: 1px solid #1e40af;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .brand-title, .site-nav a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .site-nav a:hover {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+        .site-nav a[aria-current="page"] {
+            font-weight: 700;
+            border-bottom: 2px solid #93c5fd;
+            padding-bottom: 2px;
+        }
+        .breadcrumbs {
+            max-width: 860px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.5rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .breadcrumbs ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .breadcrumbs li:not(:last-child)::after {
+            content: "→";
+            margin-left: 0.5rem;
+            color: #94a3b8;
+        }
+        .breadcrumbs a {
+            color: #1e40af;
+            text-decoration: none;
+        }
+        .details-container {
+            max-width: 860px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.5rem;
+            line-height: 1.7;
+            color: #1e293b;
+        }
+        .details-container h1 {
+            color: #1e3a8a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .details-container h2 {
+            color: #1e3a8a;
+            margin-top: 2.25rem;
+            font-size: 1.45rem;
+            scroll-margin-top: 5rem;
+        }
+        .anchor-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background-color: #f1f5f9;
+            padding: 0.85rem 1.25rem;
+            border-radius: 6px;
+            margin: 1.25rem 0 2rem;
+        }
+        .anchor-nav a {
+            color: #1e3a8a;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .anchor-nav a:hover {
+            text-decoration: underline;
+        }
+        .figure-block {
+            margin: 1.5rem 0;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .figure-block img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .figure-block figcaption {
+            margin-top: 0.65rem;
+            font-size: 0.92rem;
+            color: #475569;
+        }
+        .terms-list dt {
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-top: 1rem;
+        }
+        .terms-list dd {
+            margin-left: 1.25rem;
+            color: #334155;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+        caption {
+            font-weight: 700;
+            color: #1e3a8a;
+            text-align: left;
+            margin-bottom: 0.6rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        thead th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #1e40af;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+                <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основне меню">
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="details.html" aria-current="page">Деталі нозології</a></li>
+                    <li><a href="about.html">Про проєкт</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-search">
+                <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol>
+            <li><a href="index.html">Головна</a></li>
+            <li><a href="cerebrovascular.html">Судинні патології</a></li>
+            <li aria-current="page">Ішемічний інсульт (8B11)</li>
+        </ol>
+    </nav>
+
+    <main class="details-container">
+        <article>
+            <h1>Ішемічний інсульт (Код МКХ-11: 8B11)</h1>
+            <p>Гостре порушення мозкового кровообігу, зумовлене критичним зниженням або повним припиненням кровопостачання певної ділянки головного мозку з розвитком вогнищевого інфаркту мозкової тканини.</p>
+
+            <nav class="anchor-nav" aria-label="Розділи картки">
+                <a href="#clinical-picture">Клінічний опис</a>
+                <a href="#glossary">Термінологія (dl)</a>
+                <a href="#indicators">Діагностичні показники (Таблиця)</a>
+            </nav>
+
+            <figure class="figure-block">
+                <picture>
+                    <source srcset="images/ischemic-stroke.avif" type="image/avif">
+                    <source srcset="images/ischemic-stroke.webp" type="image/webp">
+                    <img src="Asset/1_img.jpg" alt="Візуалізація головного мозку при судинній патології та ішемічному ураженні" width="760" height="420">
+                </picture>
+                <figcaption>Рис. 1. Нейровізуалізація при порушенні мозкового кровообігу та оцінка зони ураження.</figcaption>
+            </figure>
+
+            <section id="clinical-picture">
+                <h2>Клінічний опис та патогенез</h2>
+                <p>Основними патогенетичними підтипами за критеріями TOAST є атеротромботичний, кардіоемболічний, лакунарний, інсульт іншої встановленої етіології та криптогенний інсульт. Своєчасна нейровізуалізація (КТ/МРТ) у межах терапевтичного вікна дозволяє диференціювати ішемічне ураження від внутрішньомозкового крововиливу.</p>
+            </section>
+
+            <section id="glossary">
+                <h2>Ключові клінічні терміни</h2>
+                <dl class="terms-list">
+                    <dt>Ішемічна пенумбра (напівтінь)</dt>
+                    <dd>Ділянка мозкової тканини навколо ядра інфаркту зі зниженим кровотоком, клітини якої залишаються життєздатними та можуть відновитися за умови своєчасної реперфузії.</dd>
+
+                    <dt>Терапевтичне вікно</dt>
+                    <dd>Обмежений проміжок часу від моменту появи перших симптомів (до 4,5 годин для системного тромболізису), протягом якого реперфузійна терапія є найбільш ефективною та безпечною.</dd>
+
+                    <dt>Шкала NIHSS</dt>
+                    <dd>Стандартизована шкала Національного інституту здоров'я США (0–42 бали), що застосовується для кількісної оцінки тяжкості неврологічного дефіциту.</dd>
+                </dl>
+            </section>
+
+            <section id="indicators">
+                <h2>Диференційно-діагностичні показники підтипів</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <caption>Порівняльна характеристика основних підтипів ішемічного інсульту</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Підтип (TOAST)</th>
+                                <th scope="col">Частка випадків</th>
+                                <th scope="col">Основний механізм</th>
+                                <th scope="col">Типова локалізація</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Атеротромботичний</th>
+                                <td>30–35 %</td>
+                                <td>Стеноз (&ge; 50 %) або оклюзія великих артерій</td>
+                                <td>Кіркові та підкіркові басейни СМА/ПМА</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Кардіоемболічний</th>
+                                <td>25–30 %</td>
+                                <td>Тромбоемболія при фібриляції передсердь</td>
+                                <td>Кортикальні гілки середньої мозкової артерії</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Лакунарний</th>
+                                <td>20–25 %</td>
+                                <td>Мікроангіопатія пенетруючих артерій</td>
+                                <td>Внутрішня капсула, таламус, міст</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <p><a href="#top">&uarr; На початок сторінки</a></p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 НейроДовідник</p>
+    </footer>
+
+    <script src="scripts/search.js"></script>
+    <script src="scripts/offline-images.js"></script>
+    <script src="scripts/theme.js"></script>
+</body>
+</html>

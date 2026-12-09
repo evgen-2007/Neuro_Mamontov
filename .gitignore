@@ -1,0 +1,28 @@
+# Операційна система та середовище
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редактори та середовища розробки (IDE)
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Залежності 
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Локальні збірки, логи та кеш
+dist/
+build/
+.cache/
+*.log
+
+# Локальні файли оточення 
+.env
+.env.local
