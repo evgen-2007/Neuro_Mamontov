@@ -119,47 +119,6 @@
             display: block;
         }
 
-        .home-sections {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin-top: 1.25rem;
-            align-items: start;
-        }
-
-        .home-panel {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 1.4rem;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .home-panel h2 {
-            font-size: 1.15rem;
-            color: var(--accent-primary-hover);
-            margin-bottom: 0.55rem;
-            border-left: none;
-            padding-left: 0;
-        }
-
-        .home-panel p {
-            color: var(--text-secondary);
-            font-size: 0.94rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-
-        .home-panel a.panel-link {
-            font-weight: 600;
-            color: var(--accent-primary);
-            text-decoration: none;
-        }
-
-        .home-panel a.panel-link:hover {
-            text-decoration: underline;
-        }
-
         .header-controls {
             display: flex;
             align-items: center;
@@ -167,58 +126,9 @@
             gap: 0.65rem;
         }
 
-        .catalog-section {
-            margin-top: 2rem;
-        }
-
-        .catalog-grid-item {
-            list-style: none;
-        }
-
-        .card-badges {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.45rem;
-            margin-bottom: 0.6rem;
-        }
-
-        .card-metrics {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem 1.25rem;
-            margin: 0.85rem 0 0;
-            font-size: 0.86rem;
-        }
-
-        .card-metrics dt {
-            font-weight: 600;
-        }
-
-        .card-metrics dd {
-            margin: 0;
-        }
-
-        .card-actions {
-            margin-top: auto;
-            padding-top: 1rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .card-actions button {
-            padding: 0.45rem 0.8rem;
-            border-radius: 6px;
-            border: 1px solid #94a3b8;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.86rem;
-        }
-
-        /* Виразна нижня кнопка переходу до літератури */
+        /* Виразна кнопка переходу до літератури */
         .home-literature-cta {
-            margin: 2.25rem 0 1.75rem;
+            margin: 2rem 0 1.75rem;
             text-align: center;
         }
 
@@ -330,148 +240,13 @@
             </div>
         </section>
 
-        <section class="home-sections" aria-label="Розділи довідника">
-            <article class="home-panel">
-                <h2>Класифікації захворювань</h2>
-                <p>Перегляньте всі 6 ключових груп неврологічних станів із прикладами нозологій, кодами МКХ-11 та епідеміологічними показниками.</p>
-                <a href="classifications.html" class="panel-link">Відкрити вкладку «Класифікації» →</a>
-            </article>
-
-            <article class="home-panel">
-                <h2>Про проєкт і статистика</h2>
-                <p>Дізнайтеся про мету та етапи розробки каталогу, порівняльну таблицю тягаря захворювань, відеоматеріали та відповіді на часті запитання.</p>
-                <a href="about.html" class="panel-link">Перейти до «Про проєкт» →</a>
-            </article>
-
-            <article class="home-panel">
-                <h2>Зворотний зв’язок</h2>
-                <p>Маєте зауваження, пропозиції щодо наповнення чи запитання щодо навчального проєкту — скористайтеся сторінкою контактів.</p>
-                <a href="contacts.html" class="panel-link">Перейти до «Контакти» →</a>
-            </article>
-        </section>
-
-        <!-- Динамічний каталог позицій за шаблоном <template> -->
-        <section id="catalog" class="catalog-section" aria-labelledby="catalogHeading">
-            <h2 id="catalogHeading">Позиції довідника</h2>
-            <ul id="catalogList" class="catalog-grid"></ul>
-        </section>
-
-        <!-- Виразна кнопка переходу до сторінки корисної літератури внизу сторінки -->
+        <!-- Виразна кнопка переходу до сторінки корисної літератури -->
         <section class="home-literature-cta" aria-label="Перехід до корисної літератури">
             <a href="literature.html" class="literature-cta-btn">
                 📚 Корисна література →
             </a>
         </section>
     </main>
-
-    <!-- Шаблон картки каталогу -->
-    <template id="catalogCardTemplate">
-        <li class="catalog-grid-item" data-catalog-card>
-            <article class="card">
-                <img data-field="image" src="" alt="" loading="lazy">
-                <div class="card-content">
-                    <div class="card-badges">
-                        <span class="icd-badge" data-field="icd"></span>
-                        <span class="category-label" data-field="category"></span>
-                    </div>
-                    <h3><a data-field="title-link" href="#"></a></h3>
-                    <p data-field="summary"></p>
-                    <p class="card-description" data-field="description" hidden></p>
-
-                    <dl class="card-metrics">
-                        <div>
-                            <dt>Оцінка випадків</dt>
-                            <dd data-field="cases"></dd>
-                        </div>
-                        <div>
-                            <dt>Базовий пакет</dt>
-                            <dd data-field="cost"></dd>
-                        </div>
-                        <div>
-                            <dt>Оновлено</dt>
-                            <dd><time data-field="updatedAt"></time></dd>
-                        </div>
-                    </dl>
-
-                    <div class="card-actions">
-                        <button type="button" data-action="toggle-description" aria-expanded="false">
-                            Показати опис
-                        </button>
-                        <button type="button" data-action="toggle-favorite" aria-pressed="false">
-                            ☆ У вибране
-                        </button>
-                    </div>
-                </div>
-            </article>
-        </li>
-    </template>
-
-    <section class="form-container-card" aria-labelledby="reviewFormTitle" style="margin-top: 2rem;">
-        <h2 id="reviewFormTitle">Відгук та зауваження щодо матеріалу</h2>
-        <p class="detail-paragraph">
-            Поділіться коментарем або пропозицією щодо уточнення клінічного опису. Форма надсилається методом <strong>GET</strong>.
-        </p>
-
-        <form id="itemReviewForm" class="feedback-form" action="concussion-mild-tbi.html" method="get" novalidate>
-            <input type="hidden" name="item_id" value="concussion-mild-tbi">
-
-            <div class="form-group">
-                <label for="reviewerName">Ваше ім'я</label>
-                <input
-                    type="text"
-                    id="reviewerName"
-                    name="reviewer_name"
-                    required
-                    minlength="2"
-                    maxlength="80"
-                    autocomplete="name"
-                    aria-describedby="reviewerNameHint"
-                    placeholder="Наприклад: Олена Коваленко"
-                >
-                <small id="reviewerNameHint" class="field-hint">Від 2 до 80 символів.</small>
-            </div>
-
-            <div class="form-group">
-                <label for="reviewerEmail">Електронна пошта</label>
-                <input
-                    type="email"
-                    id="reviewerEmail"
-                    name="reviewer_email"
-                    required
-                    autocomplete="email"
-                    aria-describedby="reviewerEmailHint"
-                    placeholder="name@example.com"
-                >
-                <small id="reviewerEmailHint" class="field-hint">Вкажіть коректну адресу електронної пошти.</small>
-            </div>
-
-            <fieldset class="form-fieldset">
-                <legend>Оцінка корисності матеріалу (1–5)</legend>
-                <label class="radio-option"><input type="radio" name="rating" value="1" required> 1</label>
-                <label class="radio-option"><input type="radio" name="rating" value="2"> 2</label>
-                <label class="radio-option"><input type="radio" name="rating" value="3"> 3</label>
-                <label class="radio-option"><input type="radio" name="rating" value="4"> 4</label>
-                <label class="radio-option"><input type="radio" name="rating" value="5"> 5</label>
-            </fieldset>
-
-            <div class="form-group">
-                <label for="reviewComment">Коментар або пропозиція</label>
-                <textarea
-                    id="reviewComment"
-                    name="comment"
-                    required
-                    minlength="10"
-                    maxlength="1000"
-                    aria-describedby="reviewCommentHint"
-                    placeholder="Напишіть ваш відгук (не менше 10 символів)..."
-                ></textarea>
-                <small id="reviewCommentHint" class="field-hint">Від 10 до 1000 символів.</small>
-            </div>
-
-            <button type="submit" class="submit-btn">Надіслати відгук (GET)</button>
-            <div id="reviewFormStatus" class="form-response" role="status" aria-live="polite"></div>
-        </form>
-    </section>
 
     <!-- Футер сайту -->
     <footer>
@@ -481,8 +256,6 @@
     <!-- Підключення скриптів -->
     <script src="scripts/search.js"></script>
     <script src="scripts/offline-images.js"></script>
-    <script src="scripts/forms-inspector.js"></script>
     <script src="scripts/theme.js"></script>
-    <script type="module" src="scripts/catalog-page.js"></script>
 </body>
 </html>
