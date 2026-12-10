@@ -1334,6 +1334,26 @@
     }
 
     :root:not([data-theme="light"]) :is(
+        .scc,
+        .scc-card,
+        .scc-box,
+        .scc-section,
+        [class*="scc"]
+    ) :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, span, strong, code) {
+        color: #ffffff;
+    }
+
+    :root:not([data-theme="light"]) :is(
+        .scc,
+        .scc-card,
+        .scc-box,
+        .scc-section,
+        [class*="scc"]
+    ) a {
+        color: #93c5fd;
+    }
+
+    :root:not([data-theme="light"]) :is(
         .callout-box,
         .note-box,
         .coding-note,
