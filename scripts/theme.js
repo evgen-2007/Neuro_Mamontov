@@ -76,6 +76,9 @@
             .category-card,
             .content-card,
             .detail-article,
+            .detail-card,
+            .diagnosis-card,
+            .info-card,
             .form-container-card,
             .contact-card,
             .definition-list,
@@ -86,8 +89,7 @@
             .table-wrapper,
             .media-box,
             .about-content,
-            .page-toc,
-            .ref-callout
+            .page-toc
         ) {
             background-color: #ffffff !important;
             color: #0f172a !important;
@@ -95,8 +97,19 @@
         }
 
         html[data-theme="light"] :is(
-            .page-toc,
+            .callout-box,
+            .note-box,
+            .coding-note,
+            .info-box,
             .ref-callout,
+            [class*="note"],
+            [class*="callout"]
+        ):not(.callout-alert) {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        html[data-theme="light"] :is(
             .card-stats,
             .card-stat,
             .stat-box,
@@ -197,6 +210,9 @@
             .category-card,
             .content-card,
             .detail-article,
+            .detail-card,
+            .diagnosis-card,
+            .info-card,
             .form-container-card,
             .contact-card,
             .definition-list,
@@ -206,7 +222,8 @@
             .table-responsive,
             .table-wrapper,
             .media-box,
-            .about-content
+            .about-content,
+            .page-toc
         ) {
             background: #111827 !important;
             background-color: #111827 !important;
@@ -215,8 +232,32 @@
         }
 
         html[data-theme="dark"] :is(
-            .page-toc,
+            .callout-box,
+            .note-box,
+            .coding-note,
+            .info-box,
             .ref-callout,
+            [class*="note"],
+            [class*="callout"]
+        ):not(.callout-alert) {
+            background: #162232 !important;
+            background-color: #162232 !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(
+            .callout-box,
+            .note-box,
+            .coding-note,
+            .info-box,
+            .ref-callout,
+            [class*="note"],
+            [class*="callout"]
+        ):not(.callout-alert) :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, code) {
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] :is(
             .card-stats,
             .card-stat,
             .stat-box,
