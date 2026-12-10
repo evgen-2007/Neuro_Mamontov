@@ -1,13 +1,115 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="apple-touch-icon" href="../logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Прогресуюча мультифокальна лейкоенцефалопатія PML (МКХ-11) — вірус JC та фактори імуносупресії, клінічні прояви, діагностика (МРТ, ПЛР ДНК JCV у СМР) та принципи ведення у довіднику НейроДовідник">
     <title>Прогресуюча мультифокальна лейкоенцефалопатія (PML) — НейроДовідник (МКХ-11)</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script src="../scripts/theme.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .detail-back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-back-nav a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .detail-back-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-back-nav .secondary-link {
+            color: var(--text-muted);
+        }
+
+        .detail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .detail-heading {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: var(--text-2xl);
+        }
+
+        .detail-intro {
+            font-size: var(--text-lg);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-subheading {
+            font-size: var(--text-xl);
+            color: var(--accent-primary-hover);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .detail-bullets {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .detail-bullets li {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-urgent-note {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1.5rem;
+        }
+
+        .detail-urgent-note h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: var(--text-base);
+            color: var(--danger-text);
+        }
+
+        .detail-urgent-note p {
+            margin: 0;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            color: var(--danger-text);
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -36,60 +138,66 @@
                 </svg>
                 <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
             </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Основний вміст -->
     <main>
-        <div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+        <div class="detail-container">
 
-            <nav aria-label="Навігація повернення" style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 25px;">
-                <a href="../infectious.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← До розділу «Інфекційні захворювання ЦНС»</a>
-                <a href="../classifications.html" style="color: #64748b; text-decoration: none; font-weight: 500;">Усі класифікації</a>
+            <nav class="detail-back-nav" aria-label="Навігація повернення">
+                <a href="../infectious.html">← До розділу «Інфекційні захворювання ЦНС»</a>
+                <a href="../classifications.html" class="secondary-link">Усі класифікації</a>
             </nav>
 
-            <article style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <article class="detail-card">
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <span style="color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 13px;">МКХ-11 · Код: звірити в MMS</span>
-                    <span style="color: #64748b; font-size: 14px;">Інфекційні захворювання ЦНС</span>
+                <div class="detail-meta-row">
+                    <span class="icd-badge">МКХ-11 · Код: звірити в MMS</span>
+                    <span>Інфекційні захворювання ЦНС</span>
                 </div>
 
-                <h1 style="color: #1e293b; margin-top: 0; margin-bottom: 12px; font-size: 30px;">Прогресуюча мультифокальна лейкоенцефалопатія (PML)</h1>
-                <p style="color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 28px;">
+                <h1 class="detail-heading">Прогресуюча мультифокальна лейкоенцефалопатія (PML)</h1>
+                <p class="detail-intro">
                     Рідкісне опортуністичне демієлінізуюче захворювання білої речовини головного мозку, спричинене реактивацією поліомавірусу JC (JCPyV) на тлі порушення клітинного імунітету. Вірус ушкоджує олігодендроцити та астроцити, що призводить до формування множинних або зливних вогнищ демієлінізації та наростаючого неврологічного дефіциту.
                 </p>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Етіологія та ключові фактори ризику
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Вірус JC (JCPyV):</strong> поширений у популяції поліомавірус; первинне інфікування зазвичай перебігає безсимптомно, а латентний або персистуючий вірус може активуватися при ослабленні T-клітинного імунного нагляду.</li>
                     <li><strong>ВІЛ-інфекція / СНІД та гематологічні захворювання:</strong> історично та клінічно значущі групи ризику — пацієнти з вираженим імунодефіцитом (зокрема при низькому рівні CD4), лейкозами, лімфомами або після трансплантації органів/стовбурових клітин.</li>
                     <li><strong>Імуномодулююча та імуносупресивна терапія:</strong> може розвиватися на тлі окремих препаратів, що впливають на імунну міграцію чи Т-клітинну функцію (зокрема наталізумабу, особливо за наявності антитіл до JCV, тривалості лікування та попередньої імуносупресії, а також фінголімоду, диметилфумарату, ритуксимабу та інших засобів за клінічними даними).</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Клінічні прояви та перебіг
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Підгостре наростання вогнищевих та когнітивних ознак:</strong> на відміну від судинних подій із миттєвим дебютом, симптоми зазвичай розвиваються протягом кількох тижнів і неухильно прогресують.</li>
                     <li><strong>Типові неврологічні прояви:</strong> асиметрична слабкість кінцівок або геміпарез, зорові розлади (геміанопсія, кортикальні порушення зору), атаксія та порушення координації, афазія або дизартрія, когнітивні та поведінкові зміни, а також епілептичні напади (зокрема при ураженні субкортикальних U-волокон).</li>
                     <li><strong>Відсутність типової «інфекційної» картини:</strong> лихоманка та менінгеальні знаки для класичної PML загалом не характерні, якщо не приєднується інша інфекція або запальна реакція.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Діагностика та принципи ведення
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>МРТ головного мозку:</strong> ключовий метод візуалізації; типові вогнища у білій речовині (зокрема із залученням субкортикальних U-волокон, тім'яно-потиличних чи лобових відділів, мозочка або стовбура мозку) зазвичай гіперінтенсивні у T2/FLAIR та гіпоінтенсивні у T1, переважно без вираженого мас-ефекту, і зазвичай не дають інтенсивного контрастного підсилення (хоча запальні варіанти або IRIS можуть супроводжуватися змінами на контрастній МРТ).</li>
                     <li><strong>ПЛР ДНК JCV у СМР:</strong> виявлення вірусної ДНК у спинномозковій рідині високочутливими методами ПЛР підтверджує діагноз у відповідному клініко-радіологічному контексті; за негативного результату при високій підозрі можливе повторне дослідження або, у складних випадках, стереотаксична біопсія мозку.</li>
                     <li><strong>Відновлення імунної функції та клінічні ризики:</strong> специфічної противірусної терапії з доведеною універсальною ефективністю проти JCV не існує, тому основою ведення є швидке відновлення імунної відповіді — початок або оптимізація антиретровірусної терапії (АРТ) при ВІЛ чи припинення/зміна імуносупресивної/імуномодулюючої терапії під контролем профільних спеціалістів. Водночас відновлення імунітету може спровокувати запальний синдром відновлення імунітету (PML-IRIS) із парадоксальним погіршенням неврологічного статусу та набряком мозку.</li>
                 </ul>
 
-                <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 18px 20px; border-radius: 4px;">
-                    <h3 style="color: #991b1b; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Важливо</h3>
-                    <p style="color: #7f1d1d; margin: 0; font-size: 14px; line-height: 1.6;">
+                <div class="detail-urgent-note">
+                    <h3>Важливо</h3>
+                    <p>
                         Поява або прогресування вогнищевих неврологічних симптомів, порушень зору, мовлення чи когнітивних функцій у пацієнтів з імунодефіцитом або на тлі імуносупресивної/імуномодулюючої терапії потребує негайного звернення до лікаря для МРТ-оцінки та корекції ведення.
                     </p>
                 </div>
@@ -103,7 +211,7 @@
         <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
     </footer>
 
-    <!-- Скрипт пошуку -->
+    <!-- Скрипти -->
     <script src="../scripts/search.js"></script>
     <script src="../scripts/offline-images.js"></script>
     <script src="../scripts/theme.js"></script>
