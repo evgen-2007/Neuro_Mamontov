@@ -1,13 +1,115 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="apple-touch-icon" href="../logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Внутрішньомозковий та травматичний субарахноїдальний крововилив (МКХ-11) — механізми травми, клінічні прояви та набряк мозку, діагностика (КТ/КТ-ангіографія) і принципи лікування у довіднику НейроДовідник">
     <title>Внутрішньомозковий та травматичний САК — НейроДовідник (МКХ-11)</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script src="../scripts/theme.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .detail-back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-back-nav a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .detail-back-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-back-nav .secondary-link {
+            color: var(--text-muted);
+        }
+
+        .detail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .detail-heading {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: var(--text-2xl);
+        }
+
+        .detail-intro {
+            font-size: var(--text-lg);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-subheading {
+            font-size: var(--text-xl);
+            color: var(--accent-primary-hover);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .detail-bullets {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .detail-bullets li {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-urgent-note {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1.5rem;
+        }
+
+        .detail-urgent-note h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: var(--text-base);
+            color: var(--danger-text);
+        }
+
+        .detail-urgent-note p {
+            margin: 0;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            color: var(--danger-text);
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -36,51 +138,57 @@
                 </svg>
                 <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
             </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Основний вміст -->
     <main>
-        <div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+        <div class="detail-container">
 
-            <nav aria-label="Навігація повернення" style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 25px;">
-                <a href="../traumatic.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← До розділу «Травматичні ураження ЦНС»</a>
-                <a href="../classifications.html" style="color: #64748b; text-decoration: none; font-weight: 500;">Усі класифікації</a>
+            <nav class="detail-back-nav" aria-label="Навігація повернення">
+                <a href="../traumatic.html">← До розділу «Травматичні ураження ЦНС»</a>
+                <a href="../classifications.html" class="secondary-link">Усі класифікації</a>
             </nav>
 
-            <article style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <article class="detail-card">
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <span style="color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 13px;">МКХ-11 · Код: звірити за типом у MMS</span>
-                    <span style="color: #64748b; font-size: 14px;">Травматичні ураження ЦНС</span>
+                <div class="detail-meta-row">
+                    <span class="icd-badge">МКХ-11 · Код: звірити за типом у MMS</span>
+                    <span>Травматичні ураження ЦНС</span>
                 </div>
 
-                <h1 style="color: #1e293b; margin-top: 0; margin-bottom: 12px; font-size: 30px;">Внутрішньомозковий та травматичний субарахноїдальний крововилив</h1>
-                <p style="color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 28px;">
+                <h1 class="detail-heading">Внутрішньомозковий та травматичний субарахноїдальний крововилив</h1>
+                <p class="detail-intro">
                     Травматичні крововиливи безпосередньо в речовину головного мозку (травматичний внутрішньомозковий крововилив / гематома) або в субарахноїдальний простір між павутинною та м'якою оболонками (травматичний САК). Обидва стани свідчать про значний механічний вплив на тканини мозку та судини і несуть ризик наростання набряку, підвищення внутрішньочерепного тиску, посттравматичних судом і вторинної ішемії.
                 </p>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Механізми виникнення та клінічні особливості
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Травматичний внутрішньомозковий крововилив (внутрішньомозкова гематома):</strong> виникає при розриві паренхіматозних артерій або вен чи прогресуванні геморагічних контузійних вогнищ (частіше в лобових і скроневих частках); здатний збільшуватися в перші години/доби після травми, створювати локальний або дифузний мас-ефект і спричиняти вогнищевий дефіцит (геміпарез, афазію, дефекти полів зору) та пригнічення свідомості.</li>
                     <li><strong>Травматичний субарахноїдальний крововилив (tSAH):</strong> зумовлений розривом дрібних піальних або кортикальних судин під час травми голови; зазвичай локалізується в борознах опуклої поверхні півкуль поблизу зон забою чи переломів, хоча при тяжкій травмі кров може поширюватися й у базальні цистерни або шлуночкову систему.</li>
                     <li><strong>Відмінність від спонтанного аневризматичного САК та судинні ризики:</strong> при атиповій локалізації крові (зокрема переважанні в базальних цистернах або сильвієвій щілині) чи невідповідності між обсягом крововиливу та силою травми важливо виключати розрив інтракраніальної аневризми або судинної мальформації; при тяжкому травматичному САК також можливі судинний спазм, порушення резорбції ліквору з розвитком гідроцефалії та посттравматичні епілептичні напади.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Діагностика та принципи лікування
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>КТ головного мозку та судинна візуалізація:</strong> невідкладна КТ без контрастування виявляє гостру кров у паренхімі, борознах або цистернах, оцінює мас-ефект, зміщення серединних структур і розміри шлуночків; за показаннями проводять КТ-ангіографію (КТА) або іншу судинну візуалізацію для виключення судинного джерела кровотечі, дисекції чи псевдоаневризми, а також контрольну КТ при погіршенні стану або для моніторингу динаміки.</li>
                     <li><strong>Корекція гемостазу та стаціонарний моніторинг:</strong> термінова оцінка згортання крові, тромбоцитів та усунення медикаментозної коагулопатії (зокрема при прийомі антикоагулянтів), спостереження в нейрохірургічному/реанімаційному відділенні з контролем рівня свідомості, зіниць, артеріального тиску, насичення киснем і внутрішньочерепного тиску.</li>
                     <li><strong>Нейрохірургічна та підтримувальна тактика:</strong> лікування залежить від локалізації й об'єму крововиливу, наявності мас-ефекту, гідроцефалії чи дислокації мозку — від інтенсивної консервативної терапії та контролю ВЧТ до нейрохірургічного видалення внутрішньомозкової гематоми, декомпресивної краніектомії або зовнішнього вентрикулярного дренування при гострій гідроцефалії, з подальшою ранньою реабілітацією та профілактикою ускладнень.</li>
                 </ul>
 
-                <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 18px 20px; border-radius: 4px;">
-                    <h3 style="color: #991b1b; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Критичний невідкладний стан</h3>
-                    <p style="color: #7f1d1d; margin: 0; font-size: 14px; line-height: 1.6;">
+                <div class="detail-urgent-note">
+                    <h3>Критичний невідкладний стан</h3>
+                    <p>
                         Виражений головний біль після травми, повторне блювання, сплутаність або пригнічення свідомості, судоми, анізокорія чи слабкість/порушення мовлення потребують негайного виклику екстреної медичної допомоги та госпіталізації.
                     </p>
                 </div>
@@ -94,7 +202,7 @@
         <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
     </footer>
 
-    <!-- Скрипт пошуку -->
+    <!-- Скрипти -->
     <script src="../scripts/search.js"></script>
     <script src="../scripts/offline-images.js"></script>
     <script src="../scripts/theme.js"></script>
