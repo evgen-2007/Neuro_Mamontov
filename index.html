@@ -90,6 +90,12 @@
             transform: translateY(-1px);
         }
 
+        .hero-btn-primary:focus-visible,
+        .hero-btn-secondary:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
         .hero-highlights {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -355,11 +361,12 @@
             <span class="hero-badge">Міжнародна класифікація хвороб • Блок 08 (МКХ-11)</span>
             <h1 id="heroTitle">НейроДовідник: клінічний довідник з неврології</h1>
             <p class="hero-lead">
-                Навчальний клінічний каталог, побудований за логікою МКХ-11. На сайті доступні групи неврологічних захворювань, аналітика та добірка корисної літератури з можливістю вибрати й завантажити потрібні матеріали.
+                Навчальний клінічний каталог, побудований за логікою МКХ-11. На сайті доступні групи неврологічних захворювань, повна таблиця рубрик, аналітика та добірка корисної літератури з можливістю вибрати й завантажити потрібні матеріали.
             </p>
 
             <div class="hero-actions">
-                <a href="classifications.html" class="hero-btn-primary">Перейти до класифікацій →</a>
+                <a href="icd11-table.html" class="hero-btn-primary">📋 Повна таблиця МКХ-11 →</a>
+                <a href="classifications.html" class="hero-btn-secondary">Класифікації</a>
                 <a href="literature.html" class="hero-btn-secondary">📚 Корисна література</a>
                 <a href="about.html" class="hero-btn-secondary">Про проєкт та статистика</a>
                 <a href="contacts.html" class="hero-btn-secondary">Контакти</a>
@@ -371,16 +378,16 @@
                     <span>Систематизація за актуальними кодами та клінічними групами</span>
                 </div>
                 <div class="hero-highlight-item">
+                    <strong>Повна таблиця МКХ-11</strong>
+                    <span>Зведений перелік неврологічних станів із пошуком і фільтром за розділом</span>
+                </div>
+                <div class="hero-highlight-item">
                     <strong>Окремий каталог</strong>
                     <span>6 груп захворювань зібрані на сторінці «Класифікації»</span>
                 </div>
                 <div class="hero-highlight-item">
                     <strong>📚 Корисна література</strong>
                     <span>Навчальні файли на сайті з вибором одразу кількох матеріалів для завантаження</span>
-                </div>
-                <div class="hero-highlight-item">
-                    <strong>Навчальний та довідковий формат</strong>
-                    <span>Пояснення, статистика ВООЗ / GBD, медіа та FAQ на сторінці проєкту</span>
                 </div>
             </div>
         </section>
