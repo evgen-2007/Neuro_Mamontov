@@ -1,13 +1,115 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="apple-touch-icon" href="../logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Епідуральна та субдуральна гематома (МКХ-11) — джерела кровотечі, гострий, підгострий і хронічний перебіг, клінічні прояви («світлий проміжок», мас-ефект), діагностика (КТ/МРТ) та нейрохірургічне ведення у довіднику НейроДовідник">
     <title>Епідуральна та субдуральна гематома — НейроДовідник (МКХ-11)</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script src="../scripts/theme.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .detail-back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-back-nav a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .detail-back-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-back-nav .secondary-link {
+            color: var(--text-muted);
+        }
+
+        .detail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .detail-heading {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: var(--text-2xl);
+        }
+
+        .detail-intro {
+            font-size: var(--text-lg);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-subheading {
+            font-size: var(--text-xl);
+            color: var(--accent-primary-hover);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .detail-bullets {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .detail-bullets li {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-urgent-note {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1.5rem;
+        }
+
+        .detail-urgent-note h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: var(--text-base);
+            color: var(--danger-text);
+        }
+
+        .detail-urgent-note p {
+            margin: 0;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            color: var(--danger-text);
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -36,60 +138,66 @@
                 </svg>
                 <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
             </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Основний вміст -->
     <main>
-        <div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+        <div class="detail-container">
 
-            <nav aria-label="Навігація повернення" style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 25px;">
-                <a href="../traumatic.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← До розділу «Травматичні ураження ЦНС»</a>
-                <a href="../classifications.html" style="color: #64748b; text-decoration: none; font-weight: 500;">Усі класифікації</a>
+            <nav class="detail-back-nav" aria-label="Навігація повернення">
+                <a href="../traumatic.html">← До розділу «Травматичні ураження ЦНС»</a>
+                <a href="../classifications.html" class="secondary-link">Усі класифікації</a>
             </nav>
 
-            <article style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <article class="detail-card">
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <span style="color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 13px;">МКХ-11 · Код: звірити за типом у MMS</span>
-                    <span style="color: #64748b; font-size: 14px;">Травматичні ураження ЦНС</span>
+                <div class="detail-meta-row">
+                    <span class="icd-badge">МКХ-11 · Код: звірити за типом у MMS</span>
+                    <span>Травматичні ураження ЦНС</span>
                 </div>
 
-                <h1 style="color: #1e293b; margin-top: 0; margin-bottom: 12px; font-size: 30px;">Епідуральна та субдуральна гематома</h1>
-                <p style="color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 28px;">
+                <h1 class="detail-heading">Епідуральна та субдуральна гематома</h1>
+                <p class="detail-intro">
                     Позааксіальні внутрішньочерепні скупчення крові в просторах мозкових оболонок, що виникають переважно внаслідок черепно-мозкової травми та створюють об'ємний (мас-) ефект із компресією паренхіми головного мозку. Розмежування між епідуральною та субдуральною гематомою, а також визначення стадії процесу (гостра, підгостра, хронічна) має вирішальне значення для прогнозу та нейрохірургічної тактики.
                 </p>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Анатомічні відмінності та джерела кровотечі
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Епідуральна гематома (ЕДГ):</strong> розташовується між внутрішньою пластинкою кісток черепа та періостальним листком твердої мозкової оболонки; найчастіше пов'язана з лінійним переломом скроневої або тім'яної кістки й ушкодженням середньої оболонкової артерії (рідше — венозних синусів або диплоїчних вен), через що зазвичай обмежена лініями черепних швів і набуває двоопуклої (лінзоподібної) форми.</li>
                     <li><strong>Гостра субдуральна гематома (СДГ):</strong> формується між твердою та павутинною оболонками мозку внаслідок розриву мостикових кортикальних вен при різких прискорювально-гальмівних навантаженнях або кровотечі з контузійних вогнищ кори; вільно поширюється вздовж півкулі та не обмежена черепними швами (має серпоподібну форму), нерідко поєднуючись із тяжким забоєм чи набряком мозку.</li>
                     <li><strong>Підгостра та хронічна субдуральна гематома:</strong> розвивається протягом днів або тижнів після часто незначної травми голови, особливо у людей літнього віку (внаслідок вікової атрофії мозку та натягу мостикових вен), у пацієнтів із порушеннями коагуляції чи на тлі прийому антикоагулянтів і антиагрегантів; супроводжується формуванням судинних мембран і повторними мікрокрововиливами.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Клінічні прояви та дислокаційні синдроми
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Епідуральна гематома:</strong> класичний, хоча й присутній не у всіх пацієнтів сценарій — короткочасна втрата свідомості після травми, тимчасове відновлення ясної свідомості («світлий проміжок») тривалістю від хвилин до кількох годин із подальшим швидким наростанням головного болю, блювання, сонливості, геміпарезу та коми.</li>
                     <li><strong>Гостра субдуральна гематома:</strong> частіше супроводжується глибоким пригніченням свідомості з моменту травми (через супутнє первинне ушкодження паренхіми), наростаючим мас-ефектом, анізокорією (розширенням зіниці зазвичай на боці гематоми внаслідок скронево-тенторіального вклинення і компресії окорухового нерва) та контралатеральним геміпарезом.</li>
                     <li><strong>Хронічна субдуральна гематома:</strong> може імітувати деменцію, інсульт, пухлину або метаболічну енцефалопатію — проявляється поступово наростаючим головним болем, хиткістю ходи, слабкістю в кінцівках, афазією, сонливістю, сплутаністю свідомості чи судомами.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Діагностика та принципи лікування
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Невідкладна КТ головного мозку без контрастування:</strong> золотий стандарт первинної візуалізації — швидко визначає локалізацію, товщину та об'єм гематоми, щільність крові (гіперденсивна в гострій стадії, ізоденсивна в підгострій, гіподенсивна в хронічній), ступінь зміщення серединних структур, компресію базальних цистерн і переломи кісток черепа; МРТ застосовують додатково для уточнення ізоденсивних підгострих або багатокамерних хронічних гематом.</li>
                     <li><strong>Оцінка системи гемостазу:</strong> терміновий контроль коагулограми, рівня тромбоцитів і негайна реверсія антикоагулянтів за клінічними протоколами у пацієнтів, які отримують антикоагулянтну терапію.</li>
                     <li><strong>Нейрохірургічна та консервативна тактика:</strong> показання до хірургічного втручання (краніотомія з видаленням гематоми та коагуляцією джерела кровотечі при гострих ЕДГ/СДГ або дренування через фрезеві отвори при симптомній хронічній СДГ) визначаються клінічним станом пацієнта, товщиною гематоми, зміщенням серединних структур та ознаками дислокації мозку; невеликі безсимптомні гематоми без мас-ефекту можуть вестися консервативно під суворим неврологічним наглядом і контролем КТ.</li>
                 </ul>
 
-                <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 18px 20px; border-radius: 4px;">
-                    <h3 style="color: #991b1b; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Критичний невідкладний стан</h3>
-                    <p style="color: #7f1d1d; margin: 0; font-size: 14px; line-height: 1.6;">
+                <div class="detail-urgent-note">
+                    <h3>Критичний невідкладний стан</h3>
+                    <p>
                         Погіршення свідомості після травми (навіть після періоду уявного покращення), різний розмір зіниць, наростаючий головний біль, повторне блювання, судоми або поява слабкості в кінцівках вимагають негайного виклику екстреної медичної допомоги та екстреної нейрохірургічної оцінки.
                     </p>
                 </div>
@@ -103,7 +211,7 @@
         <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
     </footer>
 
-    <!-- Скрипт пошуку -->
+    <!-- Скрипти -->
     <script src="../scripts/search.js"></script>
     <script src="../scripts/offline-images.js"></script>
     <script src="../scripts/theme.js"></script>
