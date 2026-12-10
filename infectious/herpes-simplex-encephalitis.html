@@ -1,13 +1,120 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="apple-touch-icon" href="../logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Герпетичний енцефаліт HSV-1 / HSV-2 (МКХ-11) — патогенез та скронево-лімбічне ураження, клінічні прояви, діагностика (ПЛР СМР, МРТ, ЕЕГ) та невідкладна терапія у довіднику НейроДовідник">
     <title>Герпетичний енцефаліт (HSV-1 / HSV-2) — НейроДовідник (МКХ-11)</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script src="../scripts/theme.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .detail-back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-back-nav a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .detail-back-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-back-nav .secondary-link {
+            color: var(--text-muted);
+        }
+
+        .detail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .detail-heading {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: var(--text-2xl);
+        }
+
+        .detail-intro {
+            font-size: var(--text-lg);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-subheading {
+            font-size: var(--text-xl);
+            color: var(--accent-primary-hover);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .detail-bullets {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .detail-bullets li {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-text {
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-urgent-note {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1.5rem;
+        }
+
+        .detail-urgent-note h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: var(--text-base);
+            color: var(--danger-text);
+        }
+
+        .detail-urgent-note p {
+            margin: 0;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            color: var(--danger-text);
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -36,58 +143,64 @@
                 </svg>
                 <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
             </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Основний вміст -->
     <main>
-        <div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+        <div class="detail-container">
 
-            <nav aria-label="Навігація повернення" style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 25px;">
-                <a href="../infectious.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← До розділу «Інфекційні захворювання ЦНС»</a>
-                <a href="../classifications.html" style="color: #64748b; text-decoration: none; font-weight: 500;">Усі класифікації</a>
+            <nav class="detail-back-nav" aria-label="Навігація повернення">
+                <a href="../infectious.html">← До розділу «Інфекційні захворювання ЦНС»</a>
+                <a href="../classifications.html" class="secondary-link">Усі класифікації</a>
             </nav>
 
-            <article style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <article class="detail-card">
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <span style="color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 13px;">МКХ-11 · Код: звірити в MMS</span>
-                    <span style="color: #64748b; font-size: 14px;">Інфекційні захворювання ЦНС</span>
+                <div class="detail-meta-row">
+                    <span class="icd-badge">МКХ-11 · Код: звірити в MMS</span>
+                    <span>Інфекційні захворювання ЦНС</span>
                 </div>
 
-                <h1 style="color: #1e293b; margin-top: 0; margin-bottom: 12px; font-size: 30px;">Герпетичний енцефаліт (HSV-1 / HSV-2)</h1>
-                <p style="color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 28px;">
+                <h1 class="detail-heading">Герпетичний енцефаліт (HSV-1 / HSV-2)</h1>
+                <p class="detail-intro">
                     Найпоширеніший спорадичний тяжкий гострий вірусний енцефаліт у дорослих і дітей старшого віку, зумовлений вірусом простого герпесу (переважно HSV-1 у дорослих та дітей; HSV-2 частіше спостерігається у новонароджених або при імуносупресії). Характеризується гострим або підгострим запаленням і некрозом паренхіми мозку з переважним залученням скроневих і лобових часток та лімбічних структур.
                 </p>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Клінічні прояви та перебіг
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Енцефалопатична та загальноінфекційна картина:</strong> гостре або підгостре (протягом кількох днів) наростання лихоманки, головного болю, сплутаності свідомості, дезорієнтації, апатії або психомоторного збудження й змін особистості.</li>
                     <li><strong>Вогнищеві та скронево-лімбічні ознаки:</strong> мовленнєві розлади (зокрема афазія), порушення пам'яті, галюцинації, поведінкові зміни, геміпарез або вогнищеві/генералізовані епілептичні напади (у тому числі епілептичний статус).</li>
                     <li><strong>Ризик без своєчасного лікування:</strong> набряк головного мозку, підвищення внутрішньочерепного тиску, дислокаційні ускладнення, стійкі когнітивні чи мовленнєві дефіцити та висока летальність.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Діагностика
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>ПЛР та аналіз спинномозкової рідини (СМР):</strong> визначення ДНК HSV-1 / HSV-2 методом ПЛР у лікворі є ключовим методом підтвердження (на дуже ранніх етапах протягом перших 24–48 годин результат може бути хибнонегативним, тому за збереженої підозри ПЛР повторюють); у загальному аналізі СМР часто виявляють лімфоцитарний плеоцитоз, помірне підвищення білка та зазвичай нормальну глюкозу, іноді — еритроцити або ксантохромію внаслідок некрозу/мікрокрововиливів.</li>
                     <li><strong>Нейровізуалізація (МРТ головного мозку):</strong> МРТ у режимах T2/FLAIR та DWI є чутливішою за КТ на ранніх стадіях і типовіше виявляє асиметричні гіперінтенсивні зміни в медіальних/базальних відділах скроневих часток, острівковій корі та поясній звивині (КТ використовують при неможливості термінової МРТ або для швидкої оцінки мас-ефекту/крововиливу).</li>
                     <li><strong>Електроенцефалографія (ЕЕГ):</strong> часто фіксує фокальне або латералізоване сповільнення та епілептиформну активність (зокрема періодичні латералізовані епілептиформні розряди у скронево-лобових відведеннях) і допомагає виявляти неконвульсивні напади.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Принципи невідкладного ведення
                 </h2>
-                <p style="color: #475569; line-height: 1.65; margin-bottom: 18px;">
+                <p class="detail-text">
                     При обґрунтованій клінічній підозрі на герпетичний енцефаліт внутрішньовенну терапію ацикловіром розпочинають якомога раніше в стаціонарі — не очікуючи на завершення МРТ чи отримання результатів ПЛР — у поєднанні з інтенсивною підтримувальною терапією, контролем водно-електролітного балансу, профілактикою/лікуванням набряку мозку та судом. Надалі можливі постінфекційні ускладнення, зокрема автоімунний енцефаліт (зокрема анти-NMDAR), що потребує уваги при повторному погіршенні чи появі нових нейропсихіатричних симптомів після лікування.
                 </p>
 
-                <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 18px 20px; border-radius: 4px;">
-                    <h3 style="color: #991b1b; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Критичний невідкладний стан</h3>
-                    <p style="color: #7f1d1d; margin: 0; font-size: 14px; line-height: 1.6;">
+                <div class="detail-urgent-note">
+                    <h3>Критичний невідкладний стан</h3>
+                    <p>
                         Лихоманка у поєднанні зі сплутаністю свідомості, змінами поведінки чи мовлення, судомами або вогнищевим неврологічним дефіцитом потребує негайного виклику екстреної медичної допомоги та госпіталізації — ранній старт противірусної терапії критично впливає на виживання та неврологічне відновлення.
                     </p>
                 </div>
@@ -101,7 +214,7 @@
         <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
     </footer>
 
-    <!-- Скрипт пошуку -->
+    <!-- Скрипти -->
     <script src="../scripts/search.js"></script>
     <script src="../scripts/offline-images.js"></script>
     <script src="../scripts/theme.js"></script>
