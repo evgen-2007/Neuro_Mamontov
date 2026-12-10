@@ -145,6 +145,23 @@
             color: var(--text-muted);
             line-height: 1.6;
         }
+
+        .table-note a {
+            color: var(--accent-primary-hover);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .table-note a:hover {
+            color: var(--accent-primary);
+        }
+
+        .table-note a:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
     </style>
 </head>
 <body id="top">
@@ -484,7 +501,8 @@
             </div>
 
             <div class="table-note">
-                Таблиця охоплює основні блоки та клінічні нозології неврологічного профілю за МКХ-11. Для точного підбору коду конкретної форми чи ускладнення звіряйте нозологію в офіційному класифікаторі МКХ-11.
+                Таблиця охоплює основні блоки та клінічні нозології неврологічного профілю за МКХ-11. Для точного підбору коду конкретної форми чи ускладнення звіряйте нозологію в
+                <a href="https://icd.who.int/browse11" target="_blank" rel="noopener noreferrer">офіційному класифікаторі МКХ-11</a>.
             </div>
 
         </div>
