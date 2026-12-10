@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Повна таблиця неврологічних захворювань за МКХ-11 — розширений довідковий перелік нозологій, синдромів та клінічних груп з фільтрацією за розділами й ключовими словами у довіднику НейроДовідник">
+    <title>Повна таблиця захворювань МКХ-11 (Неврологія) — НейроДовідник</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/theme.js"></script>
+    <style>
+        .table-page-container {
+            max-width: 1240px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .table-page-header {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.75rem 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .table-page-header h1 {
+            margin-top: 0;
+            margin-bottom: 0.6rem;
+            font-size: var(--text-2xl);
+            color: var(--text-primary);
+        }
+
+        .table-page-header p {
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .table-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .table-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            flex: 1 1 540px;
+        }
+
+        .table-filter-input,
+        .table-group-select {
+            padding: 0.6rem 0.85rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+        }
+
+        .table-filter-input {
+            flex: 1 1 280px;
+            min-width: 240px;
+        }
+
+        .table-group-select {
+            flex: 0 1 260px;
+        }
+
+        .table-filter-input:focus-visible,
+        .table-group-select:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .table-counter {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .table-scroll-wrap {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+
+        .icd-full-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 820px;
+            text-align: left;
+        }
+
+        .icd-full-table caption {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .icd-full-table th,
+        .icd-full-table td {
+            padding: 0.8rem 1.05rem;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: top;
+            line-height: 1.5;
+            font-size: var(--text-sm);
+        }
+
+        .icd-full-table thead th {
+            background-color: var(--bg-elevated, var(--bg-surface));
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .icd-full-table tbody tr:hover {
+            background-color: var(--bg-hover, rgba(128, 128, 128, 0.06));
+        }
+
+        .icd-code-cell {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--accent-primary-hover);
+        }
+
+        .table-note {
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Шапка сайту -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+                <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основне меню">
+                <ul>
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="classifications.html" aria-current="page">Класифікації</a></li>
+                    <li><a href="about.html">Про проєкт</a></li>
+                    <li><a href="contacts.html">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <!-- Інтерактивне поле пошуку -->
+            <div class="header-search">
+                <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний вміст -->
+    <main id="full-icd11-table">
+        <div class="table-page-container">
+
+            <section class="table-page-header">
+                <h1>Повна таблиця неврологічних захворювань за МКХ-11</h1>
+                <p>
+                    Розширений систематизований перелік неврологічних захворювань, синдромів та пов'язаних станів за класифікацією МКХ-11 з фільтрацією за розділом і ключовими словами. Рубрики та діапазони кодів наведено для довідкової орієнтації — точне кодування залежить від клінічного уточнення, локалізації, етіології та актуальної редакції МКХ-11 (WHO ICD-11 MMS).
+                </p>
+            </section>
+
+            <div class="table-toolbar">
+                <div class="table-filters">
+                    <input
+                        type="search"
+                        id="tableFilterInput"
+                        class="table-filter-input"
+                        placeholder="Пошук за назвою, кодом або клінічними ознаками..."
+                        aria-label="Фільтрувати таблицю за ключовим словом або кодом"
+                    >
+                    <select id="tableGroupFilter" class="table-group-select" aria-label="Фільтр за розділом неврології">
+                        <option value="all">Усі розділи</option>
+                        <option value="Рухові розлади">Рухові розлади</option>
+                        <option value="Нейродегенеративні та деменції">Нейродегенеративні та деменції</option>
+                        <option value="Демієлінізуючі захворювання ЦНС">Демієлінізуючі захворювання ЦНС</option>
+                        <option value="Пароксизмальні та судомні стани">Пароксизмальні та судомні стани</option>
+                        <option value="Головний біль та лицьові болі">Головний біль та лицьові болі</option>
+                        <option value="Судинні захворювання ЦНС">Судинні захворювання ЦНС</option>
+                        <option value="Інфекційні захворювання ЦНС">Інфекційні захворювання ЦНС</option>
+                        <option value="Травматичні ураження ЦНС">Травматичні ураження ЦНС</option>
+                        <option value="Периферична нервова система та м'язи">Периферична нервова система та м'язи</option>
+                        <option value="Порушення свідомості, сну та ВЧТ">Порушення свідомості, сну та ВЧТ</option>
+                    </select>
+                </div>
+                <div class="table-counter" id="tableCounter">Показано позицій: 36 з 36</div>
+            </div>
+
+            <div class="table-scroll-wrap">
+                <table class="icd-full-table" id="icd11Table">
+                    <caption>Розширений перелік неврологічних нозологій і клінічних груп (МКХ-11)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Код / Рубрика МКХ-11</th>
+                            <th scope="col">Нозологія / Клінічний стан</th>
+                            <th scope="col">Розділ</th>
+                            <th scope="col">Ключові клінічні характеристики</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Рухові розлади -->
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A00</td>
+                            <th scope="row">Хвороба Паркінсона</th>
+                            <td>Рухові розлади</td>
+                            <td>Брадикінезія, тремор спокою, ригідність, постуральна нестійкість</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A01–8A0Z</td>
+                            <th scope="row">Вторинний та атиповий паркінсонізм</th>
+                            <td>Рухові розлади</td>
+                            <td>Медикаментозний, судинний паркінсонізм або атипові нейродегенеративні форми</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A20</td>
+                            <th scope="row">Дистонія</th>
+                            <td>Рухові розлади</td>
+                            <td>Стійкі або інтермітуючі м'язові скорочення з патологічною поставою чи рухами</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A21</td>
+                            <th scope="row">Хорея та хореїчні розлади</th>
+                            <td>Рухові розлади</td>
+                            <td>Неритмічні, уривчасті, мимовільні рухи, що ніби перетікають з однієї групи м'язів у іншу</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A22</td>
+                            <th scope="row">Тремор (зокрема есенціальний тремор)</th>
+                            <td>Рухові розлади</td>
+                            <td>Ритмічні коливальні рухи частини тіла у спокої, при утриманні пози або русі</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A23</td>
+                            <th scope="row">Міоклонус</th>
+                            <td>Рухові розлади</td>
+                            <td>Раптові короткі посмикування (позитивні) або втрата тонусу (негативні)</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A24 / 6A23</td>
+                            <th scope="row">Тикові розлади та синдром Туретта</th>
+                            <td>Рухові розлади</td>
+                            <td>Повторювані стереотипні рухові та/або вокальні тики</td>
+                        </tr>
+                        <tr data-group="Рухові розлади">
+                            <td class="icd-code-cell">8A25–8A2Z</td>
+                            <th scope="row">Атаксії та мозочкові розлади</th>
+                            <td>Рухові розлади</td>
+                            <td>Порушення координації, дисметрія, асинергія, хиткість ходи</td>
+                        </tr>
+
+                        <!-- Нейродегенеративні та деменції -->
+                        <tr data-group="Нейродегенеративні та деменції">
+                            <td class="icd-code-cell">8A20 / 6D80</td>
+                            <th scope="row">Хвороба Альцгеймера та нейрокогнітивні розлади</th>
+                            <td>Нейродегенеративні та деменції</td>
+                            <td>Прогресуюче зниження епізодичної пам'яті, виконавчих функцій, орієнтації та мовлення</td>
+                        </tr>
+                        <tr data-group="Нейродегенеративні та деменції">
+                            <td class="icd-code-cell">6D82</td>
+                            <th scope="row">Деменція з тільцями Леві</th>
+                            <td>Нейродегенеративні та деменції</td>
+                            <td>Коливання когнітивного стану, зорові галюцинації, паркінсонізм, розлади сну з RBD</td>
+                        </tr>
+                        <tr data-group="Нейродегенеративні та деменції">
+                            <td class="icd-code-cell">6D83</td>
+                            <th scope="row">Фронтотемпоральна дегенерація / деменція</th>
+                            <td>Нейродегенеративні та деменції</td>
+                            <td>Ранні зміни поведінки, розгальмованість/апатія або мовні розлади (первинна прогресуюча афазія)</td>
+                        </tr>
+                        <tr data-group="Нейродегенеративні та деменції">
+                            <td class="icd-code-cell">8A01.1</td>
+                            <th scope="row">Хвороба Гентінгтона</th>
+                            <td>Нейродегенеративні та деменції</td>
+                            <td>Аутосомно-домінантний перебіг, хорея, рухові, когнітивні та психіатричні прояви</td>
+                        </tr>
+                        <tr data-group="Нейродегенеративні та деменції">
+                            <td class="icd-code-cell">8B60</td>
+                            <th scope="row">Бічний аміотрофічний склероз (БАС)</th>
+                            <td>Нейродегенеративні та деменції</td>
+                            <td>Поєднане ураження верхніх і нижніх мотонейронів, парези, атрофії, фасцикуляції</td>
+                        </tr>
+                        <tr data-group="Нейродегенеративні та деменції">
+                            <td class="icd-code-cell">8B61–8B6Z</td>
+                            <th scope="row">Інші хвороби мотонейронів та спінальні м'язові атрофії</th>
+                            <td>Нейродегенеративні та деменції</td>
+                            <td>Прогресуюча м'язова слабкість і атрофія без первинних чутливих розладів</td>
+                        </tr>
+
+                        <!-- Демієлінізуючі захворювання ЦНС -->
+                        <tr data-group="Демієлінізуючі захворювання ЦНС">
+                            <td class="icd-code-cell">8A40</td>
+                            <th scope="row">Розсіяний склероз</th>
+                            <td>Демієлінізуючі захворювання ЦНС</td>
+                            <td>Хронічне демієлінізуюче ураження ЦНС з дисемінацією в часі та просторі</td>
+                        </tr>
+                        <tr data-group="Демієлінізуючі захворювання ЦНС">
+                            <td class="icd-code-cell">8A41</td>
+                            <th scope="row">Захворювання спектра оптиконейромієліту (NMOSD / AQP4)</th>
+                            <td>Демієлінізуючі захворювання ЦНС</td>
+                            <td>Тяжкий оптичний неврит, довгосегментний поперечний мієліт, area postrema синдром</td>
+                        </tr>
+                        <tr data-group="Демієлінізуючі захворювання ЦНС">
+                            <td class="icd-code-cell">8A42</td>
+                            <th scope="row">Гострий дисемінований енцефаломієліт (ADEM)</th>
+                            <td>Демієлінізуючі захворювання ЦНС</td>
+                            <td>Поліфокальна демієлінізація з енцефалопатією, часто постінфекційна або поствакцинальна</td>
+                        </tr>
+                        <tr data-group="Демієлінізуючі захворювання ЦНС">
+                            <td class="icd-code-cell">8A44 / 1D41</td>
+                            <th scope="row">MOG-асоційовані захворювання (MOGAD) та демієлінізуючі стани</th>
+                            <td>Демієлінізуючі захворювання ЦНС</td>
+                            <td>Неврит зорового нерва, мієліт або ADEM-подібні прояви з антитілами до MOG</td>
+                        </tr>
+
+                        <!-- Пароксизмальні та судомні стани -->
+                        <tr data-group="Пароксизмальні та судомні стани">
+                            <td class="icd-code-cell">8A60–8A6Z</td>
+                            <th scope="row">Епілепсія та епілептичні синдроми</th>
+                            <td>Пароксизмальні та судомні стани</td>
+                            <td>Схильність до повторних неспровокованих фокальних або генералізованих нападів</td>
+                        </tr>
+                        <tr data-group="Пароксизмальні та судомні стани">
+                            <td class="icd-code-cell">8A63</td>
+                            <th scope="row">Епілептичний статус</th>
+                            <td>Пароксизмальні та судомні стани</td>
+                            <td>Тривалий напад або серія нападів без повного відновлення свідомості між ними</td>
+                        </tr>
+
+                        <!-- Головний біль та лицьові болі -->
+                        <tr data-group="Головний біль та лицьові болі">
+                            <td class="icd-code-cell">8A80</td>
+                            <th scope="row">Мігрень (з аурою та без аури, хронічна)</th>
+                            <td>Головний біль та лицьові болі</td>
+                            <td>Напади головного болю середньої/високої інтенсивності, нудота, фото-/фонофобія, аура</td>
+                        </tr>
+                        <tr data-group="Головний біль та лицьові болі">
+                            <td class="icd-code-cell">8A81</td>
+                            <th scope="row">Головний біль напруги</th>
+                            <td>Головний біль та лицьові болі</td>
+                            <td>Двобічний стискаючий або тиснучий головний біль легкої/помірної інтенсивності</td>
+                        </tr>
+                        <tr data-group="Головний біль та лицьові болі">
+                            <td class="icd-code-cell">8A82</td>
+                            <th scope="row">Тригемінальні вегетативні цефалгії (зокрема кластерний біль)</th>
+                            <td>Головний біль та лицьові болі</td>
+                            <td>Інтенсивний однобічний орбітальний/скроневий біль з іпсилатеральними вегетативними знаками</td>
+                        </tr>
+                        <tr data-group="Головний біль та лицьові болі">
+                            <td class="icd-code-cell">8B82</td>
+                            <th scope="row">Невралгія трійчастого нерва та краніальні невралгії</th>
+                            <td>Головний біль та лицьові болі</td>
+                            <td>Короткі раптові удароподібні або пекучі болі в зоні іннервації черепних нервів</td>
+                        </tr>
+
+                        <!-- Судинні захворювання ЦНС -->
+                        <tr data-group="Судинні захворювання ЦНС">
+                            <td class="icd-code-cell">8B11</td>
+                            <th scope="row">Ішемічний інсульт</th>
+                            <td>Судинні захворювання ЦНС</td>
+                            <td>Гострий вогнищевий неврологічний дефіцит внаслідок інфаркту мозку</td>
+                        </tr>
+                        <tr data-group="Судинні захворювання ЦНС">
+                            <td class="icd-code-cell">8B10</td>
+                            <th scope="row">Транзиторна ішемічна атака (ТІА)</th>
+                            <td>Судинні захворювання ЦНС</td>
+                            <td>Короткочасний вогнищевий неврологічний/ретинальний дефіцит без гострого інфаркту</td>
+                        </tr>
+                        <tr data-group="Судинні захворювання ЦНС">
+                            <td class="icd-code-cell">8B00</td>
+                            <th scope="row">Внутрішньомозковий крововилив</th>
+                            <td>Судинні захворювання ЦНС</td>
+                            <td>Крововилив у паренхіму мозку з гострим вогнищевим дефіцитом і мас-ефектом</td>
+                        </tr>
+                        <tr data-group="Судинні захворювання ЦНС">
+                            <td class="icd-code-cell">8B01</td>
+                            <th scope="row">Субарахноїдальний крововилив</th>
+                            <td>Судинні захворювання ЦНС</td>
+                            <td>Раптовий «громоподібний» головний біль, менінгеальні ознаки, ризик вазоспазму</td>
+                        </tr>
+                        <tr data-group="Судинні захворювання ЦНС">
+                            <td class="icd-code-cell">8B22 / 8B25</td>
+                            <th scope="row">Церебральний венозний тромбоз та хронічна судинна патологія</th>
+                            <td>Судинні захворювання ЦНС</td>
+                            <td>Тромбоз синусів/вен мозку, лакунарні чи мікросудинні зміни білої речовини</td>
+                        </tr>
+
+                        <!-- Інфекційні захворювання ЦНС -->
+                        <tr data-group="Інфекційні захворювання ЦНС">
+                            <td class="icd-code-cell">1D01 / 1C12</td>
+                            <th scope="row">Бактеріальний, вірусний та туберкульозний менінгіт</th>
+                            <td>Інфекційні захворювання ЦНС</td>
+                            <td>Запалення мозкових оболонок, лихоманка, головний біль, менінгеальний синдром, зміни СМР</td>
+                        </tr>
+                        <tr data-group="Інфекційні захворювання ЦНС">
+                            <td class="icd-code-cell">1C80–1E32</td>
+                            <th scope="row">Енцефаліт (герпетичний, трансмісивний, інші) та PML</th>
+                            <td>Інфекційні захворювання ЦНС</td>
+                            <td>Ураження паренхіми/білої речовини мозку, порушення свідомості, судоми, вогнищеві знаки</td>
+                        </tr>
+                        <tr data-group="Інфекційні захворювання ЦНС">
+                            <td class="icd-code-cell">1E30–1E32 / 1C1Z</td>
+                            <th scope="row">Абсцес мозку, емпієма, нейросифіліс, нейробореліоз і токсоплазмоз</th>
+                            <td>Інфекційні захворювання ЦНС</td>
+                            <td>Об'ємні гнійні/опортуністичні вогнища або спірохетозне ураження оболонок, судин чи корінців</td>
+                        </tr>
+
+                        <!-- Травматичні ураження ЦНС -->
+                        <tr data-group="Травматичні ураження ЦНС">
+                            <td class="icd-code-cell">NA07.0</td>
+                            <th scope="row">Струс головного мозку та легка ЧМТ</th>
+                            <td>Травматичні ураження ЦНС</td>
+                            <td>Короткочасна дисфункція після удару/прискорення, головний біль, запаморочення, когнітивні скарги</td>
+                        </tr>
+                        <tr data-group="Травматичні ураження ЦНС">
+                            <td class="icd-code-cell">NA07.1–NA07.Z</td>
+                            <th scope="row">Забій мозку, дифузне аксональне ушкодження (DAI) та гематоми</th>
+                            <td>Травматичні ураження ЦНС</td>
+                            <td>Контузії, аксональний зсув, епідуральні/субдуральні/внутрішньомозкові крововиливи та ВЧТ</td>
+                        </tr>
+                        <tr data-group="Травматичні ураження ЦНС">
+                            <td class="icd-code-cell">NA90–NA9Z</td>
+                            <th scope="row">Травматичне ушкодження спинного мозку</th>
+                            <td>Травматичні ураження ЦНС</td>
+                            <td>Тетра- або парапарез/плегія, чутливий рівень, тазові розлади, спінальний/нейрогенний шок</td>
+                        </tr>
+
+                        <!-- Периферична нервова система та м'язи -->
+                        <tr data-group="Периферична нервова система та м'язи">
+                            <td class="icd-code-cell">8C00–8C1Z</td>
+                            <th scope="row">Полінейропатії, мононейропатії та синдром Гієна — Барре</th>
+                            <td>Периферична нервова система та м'язи</td>
+                            <td>Парестезії, оніміння, дистальна чи висхідна слабкість, зниження/зникнення рефлексів</td>
+                        </tr>
+                        <tr data-group="Периферична нервова система та м'язи">
+                            <td class="icd-code-cell">8C70–8C8Z</td>
+                            <th scope="row">Міастенія гравіс, міопатії та м'язові дистрофії</th>
+                            <td>Периферична нервова система та м'язи</td>
+                            <td>Патологічна м'язова втомлюваність (птоз, диплопія, бульбарні симптоми) або первинна м'язова слабкість</td>
+                        </tr>
+
+                        <!-- Порушення свідомості, сну та ВЧТ -->
+                        <tr data-group="Порушення свідомості, сну та ВЧТ">
+                            <td class="icd-code-cell">8D60–8D6Z / 7A00–7B2Z</td>
+                            <th scope="row">Ідіопатична внутрішньочерепна гіпертензія, гідроцефалія та розлади сну</th>
+                            <td>Порушення свідомості, сну та ВЧТ</td>
+                            <td>Підвищення ВЧТ, застійні диски зорових нервів, вентрикуломегалія, інсомнія, нарколепсія чи парасомнії</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-note">
+                Таблиця охоплює основні блоки та клінічні нозології неврологічного профілю за МКХ-11. Для точного підбору коду конкретної форми чи ускладнення звіряйте нозологію в офіційному класифікаторі МКХ-11.
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
+    </footer>
+
+    <script>
+        (function () {
+            const filterInput = document.getElementById('tableFilterInput');
+            const groupSelect = document.getElementById('tableGroupFilter');
+            const table = document.getElementById('icd11Table');
+            const counter = document.getElementById('tableCounter');
+            if (!table) return;
+
+            const rows = Array.from(table.querySelectorAll('tbody tr'));
+            const totalCount = rows.length;
+
+            function applyFilters() {
+                const query = filterInput ? filterInput.value.trim().toLowerCase() : '';
+                const group = groupSelect ? groupSelect.value : 'all';
+                let visibleCount = 0;
+
+                rows.forEach((row) => {
+                    const rowGroup = row.getAttribute('data-group') || '';
+                    const matchesGroup = group === 'all' || rowGroup === group;
+                    const matchesQuery = !query || row.textContent.toLowerCase().includes(query);
+                    const show = matchesGroup && matchesQuery;
+
+                    row.style.display = show ? '' : 'none';
+                    if (show) visibleCount += 1;
+                });
+
+                if (counter) {
+                    counter.textContent = `Показано позицій: ${visibleCount} з ${totalCount}`;
+                }
+            }
+
+            if (filterInput) filterInput.addEventListener('input', applyFilters);
+            if (groupSelect) groupSelect.addEventListener('change', applyFilters);
+            applyFilters();
+        })();
+    </script>
+
+    <!-- Скрипти -->
+    <script src="scripts/search.js"></script>
+    <script src="scripts/offline-images.js"></script>
+</body>
+</html>
