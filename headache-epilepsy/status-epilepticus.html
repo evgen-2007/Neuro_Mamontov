@@ -1,13 +1,120 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="apple-touch-icon" href="../logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Епілептичний статус (МКХ-11: 8A65) — визначення, клінічні форми, невідкладна оцінка та принципи ведення у довіднику НейроДовідник">
     <title>Епілептичний статус (МКХ-11: 8A65) — НейроДовідник</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script src="../scripts/theme.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .detail-back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-back-nav a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .detail-back-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-back-nav .secondary-link {
+            color: var(--text-muted);
+        }
+
+        .detail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .detail-heading {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: var(--text-2xl);
+        }
+
+        .detail-intro {
+            font-size: var(--text-lg);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-subheading {
+            font-size: var(--text-xl);
+            color: var(--accent-primary-hover);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .detail-bullets {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .detail-bullets li {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-text {
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-urgent-note {
+            background-color: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1.5rem;
+        }
+
+        .detail-urgent-note h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: var(--text-base);
+            color: var(--danger-text);
+        }
+
+        .detail-urgent-note p {
+            margin: 0;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+            color: var(--danger-text);
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -36,58 +143,64 @@
                 </svg>
                 <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
             </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Основний вміст -->
     <main>
-        <div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+        <div class="detail-container">
 
-            <nav aria-label="Навігація повернення" style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 25px;">
-                <a href="../headache-epilepsy.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← До розділу «Розлади з головним болем та епілепсія»</a>
-                <a href="../classifications.html" style="color: #64748b; text-decoration: none; font-weight: 500;">Усі класифікації</a>
+            <nav class="detail-back-nav" aria-label="Навігація повернення">
+                <a href="../headache-epilepsy.html">← До розділу «Розлади з головним болем та епілепсія»</a>
+                <a href="../classifications.html" class="secondary-link">Усі класифікації</a>
             </nav>
 
-            <article style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <article class="detail-card">
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <span style="color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 13px;">МКХ-11 · Код: 8A65</span>
-                    <span style="color: #64748b; font-size: 14px;">Розлади з головним болем та епілепсія</span>
+                <div class="detail-meta-row">
+                    <span class="icd-badge">МКХ-11 · Код: 8A65</span>
+                    <span>Розлади з головним болем та епілепсія</span>
                 </div>
 
-                <h1 style="color: #1e293b; margin-top: 0; margin-bottom: 12px; font-size: 30px;">Епілептичний статус</h1>
-                <p style="color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 28px;">
+                <h1 class="detail-heading">Епілептичний статус</h1>
+                <p class="detail-intro">
                     Невідкладний неврологічний стан, зумовлений або неспроможністю механізмів припинення нападу, або запуском механізмів, які призводять до аномально тривалого нападу чи повторних нападів без відновлення вихідного неврологічного/когнітивного статусу між ними.
                 </p>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Основні клінічні форми та часові орієнтири
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Тоніко-клонічний епілептичний статус:</strong> найзагрозливіша форма; у клінічних орієнтирах початок невідкладного лікування розглядають уже при тривалості безперервних судом близько 5 хвилин (з урахуванням ризику затяжного перебігу й ускладнень після 30 хвилин).</li>
                     <li><strong>Безсудомний епілептичний статус (NCSE):</strong> тривала зміна свідомості, поведінки, когнітивних функцій або тонкі моторні прояви на тлі безперервної чи майже безперервної епілептичної активності, що потребує підтвердження або оцінки за даними ЕЕГ.</li>
                     <li><strong>Інші фокальні або тривалі епілептичні стани:</strong> затяжна фокальна моторна, сенсорна чи сенсомоторна активність без порушення свідомості або серія нападів без повного повернення до вихідного стану.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Невідкладна оцінка та принципи ведення
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Базова стабілізація та моніторинг:</strong> забезпечення прохідності дихальних шляхів, оксигенація, контроль сатурації, артеріального тиску, ЧСС, температури та швидке визначення рівня глюкози крові (з корекцією гіпоглікемії за потреби).</li>
                     <li><strong>Поетапна протисудомна терапія:</strong> лікування проводиться за протоколами невідкладної допомоги та інтенсивної терапії (з послідовною ескалацією від препаратів першої лінії до протисудомних засобів другої лінії та, при рефрактерному перебігу, анестетичної терапії під контролем життєвих функцій та ЕЕГ).</li>
                     <li><strong>Пошук провокуючих та структурних причин:</strong> паралельно з купіруванням нападів з'ясовують причину стану — пропуск або зміну дози протиепілептичних ліків, інфекцію/лихоманку, інтоксикації або відміну речовин, метаболічні порушення чи гостре структурне ураження ЦНС (інсульт, травма, інфекція ЦНС) за допомогою нейровізуалізації та лабораторних тестів.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Диференційна оцінка та застереження
                 </h2>
-                <p style="color: #475569; line-height: 1.65; margin-bottom: 18px;">
+                <p class="detail-text">
                     При оцінці пацієнта важливо розрізняти епілептичний статус, серію окремих нападів із відновленням свідомості між ними, постіктальну енцефалопатію, метаболічні/токсичні енцефалопатії та тривалі функціональні неепілептичні стани. Затяжні судоми здатні призводити до гіпоксії, ацидозу, рабдоміолізу та стійкого неврологічного дефіциту, тому зволікання з медичною допомогою є небезпечним.
                 </p>
 
-                <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 18px 20px; border-radius: 4px;">
-                    <h3 style="color: #991b1b; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Критичний невідкладний стан</h3>
-                    <p style="color: #7f1d1d; margin: 0; font-size: 14px; line-height: 1.6;">
+                <div class="detail-urgent-note">
+                    <h3>Критичний невідкладний стан</h3>
+                    <p>
                         Судомний напад, що триває близько 5 хвилин і більше, або повторні напади без відновлення свідомості між ними є життєзагрозливим станом — необхідно негайно викликати екстрену медичну допомогу, захистити людину від травм і не класти сторонні предмети до рота.
                     </p>
                 </div>
@@ -101,7 +214,7 @@
         <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
     </footer>
 
-    <!-- Скрипт пошуку -->
+    <!-- Скрипти -->
     <script src="../scripts/search.js"></script>
     <script src="../scripts/offline-images.js"></script>
     <script src="../scripts/theme.js"></script>
