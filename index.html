@@ -15,7 +15,7 @@
             color: #ffffff;
             border-radius: 14px;
             padding: 2.25rem 2.25rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
             box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.22);
             border: 1px solid rgba(147, 197, 253, 0.25);
         }
@@ -126,6 +126,147 @@
             gap: 0.65rem;
         }
 
+        /* Блок новин з автоперегортанням */
+        .news-ticker-section {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .news-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .news-tag {
+            background-color: rgba(37, 99, 235, 0.12);
+            color: var(--accent-primary-hover);
+            border: 1px solid rgba(37, 99, 235, 0.28);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .news-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .news-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .news-nav-btn {
+            padding: 0.38rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background-color: transparent;
+            color: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .news-nav-btn:hover,
+        .news-nav-btn:focus-visible {
+            background-color: rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .news-slide {
+            display: none;
+            animation: newsFadeIn 0.35s ease;
+        }
+
+        .news-slide.is-active {
+            display: block;
+        }
+
+        @keyframes newsFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .news-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .news-slide h3 {
+            margin: 0 0 0.45rem;
+            font-size: 1.08rem;
+        }
+
+        .news-slide p {
+            margin: 0 0 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            font-size: 0.95rem;
+        }
+
+        .news-link {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--accent-primary);
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .news-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1rem;
+        }
+
+        .news-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            border: none;
+            padding: 0;
+            background-color: #94a3b8;
+            opacity: 0.45;
+            cursor: pointer;
+            transition: width 0.2s ease, opacity 0.2s ease;
+        }
+
+        .news-dot[aria-selected="true"] {
+            width: 24px;
+            opacity: 1;
+            background-color: #2563eb;
+        }
+
         /* Виразна кнопка переходу до літератури */
         .home-literature-cta {
             margin: 2rem 0 1.75rem;
@@ -164,6 +305,10 @@
         @media (max-width: 768px) {
             .hero-banner {
                 padding: 1.45rem 1.2rem;
+            }
+
+            .news-ticker-section {
+                padding: 1.1rem 1.15rem;
             }
         }
     </style>
@@ -240,6 +385,47 @@
             </div>
         </section>
 
+        <!-- Стрічка новин з автоматичним перегортанням -->
+        <section class="news-ticker-section" id="newsTicker" aria-labelledby="newsHeading" aria-roledescription="carousel">
+            <div class="news-header">
+                <div class="news-title-wrap">
+                    <span class="news-tag">Новини</span>
+                    <h2 id="newsHeading">Актуальні оновлення довідника</h2>
+                </div>
+                <div class="news-controls">
+                    <button type="button" class="news-nav-btn" id="newsPrev" aria-label="Попередня новина">←</button>
+                    <button type="button" class="news-nav-btn" id="newsNext" aria-label="Наступна новина">→</button>
+                </div>
+            </div>
+
+            <article class="news-slide is-active" data-news-slide>
+                <span class="news-meta">Оновлення каталогу • МКХ-11</span>
+                <h3>Систематизація неврологічних станів за Блоком 08</h3>
+                <p>Ключові нозології та клінічні групи згруповано з урахуванням логіки класифікації МКХ-11 для зручного навчального перегляду.</p>
+                <a href="classifications.html" class="news-link">Перейти до класифікацій →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide>
+                <span class="news-meta">Навчальні матеріали • PDF</span>
+                <h3>Добірка корисної літератури доступна для завантаження</h3>
+                <p>На сторінці літератури можна переглянути перелік навчальних матеріалів і завантажити потрібні PDF-файли безпосередньо у браузері.</p>
+                <a href="literature.html" class="news-link">Відкрити літературу →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide>
+                <span class="news-meta">Аналітика та огляд • Про проєкт</span>
+                <h3>Огляд проєкту, статистичні дані та відповіді на часті запитання</h3>
+                <p>На сторінці проєкту зібрано ключові пояснення щодо структури довідника, порівняльні показники та довідкову інформацію.</p>
+                <a href="about.html#overview" class="news-link">Читати огляд проєкту →</a>
+            </article>
+
+            <div class="news-dots" role="tablist" aria-label="Вибір новини">
+                <button type="button" class="news-dot" role="tab" aria-selected="true" aria-label="Новина 1" data-news-dot="0"></button>
+                <button type="button" class="news-dot" role="tab" aria-selected="false" aria-label="Новина 2" data-news-dot="1"></button>
+                <button type="button" class="news-dot" role="tab" aria-selected="false" aria-label="Новина 3" data-news-dot="2"></button>
+            </div>
+        </section>
+
         <!-- Виразна кнопка переходу до сторінки корисної літератури -->
         <section class="home-literature-cta" aria-label="Перехід до корисної літератури">
             <a href="literature.html" class="literature-cta-btn">
@@ -257,5 +443,74 @@
     <script src="scripts/search.js"></script>
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
+    <script>
+        (function () {
+            const container = document.getElementById("newsTicker");
+            if (!container) return;
+
+            const slides = Array.from(container.querySelectorAll("[data-news-slide]"));
+            const dots = Array.from(container.querySelectorAll("[data-news-dot]"));
+            const prevBtn = document.getElementById("newsPrev");
+            const nextBtn = document.getElementById("newsNext");
+            if (slides.length <= 1) return;
+
+            const intervalMs = 5000; // Перелистування кожні 5 секунд
+            let currentIndex = 0;
+            let timerId = null;
+
+            function showSlide(index) {
+                currentIndex = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("is-active", i === currentIndex);
+                });
+
+                dots.forEach((dot, i) => {
+                    dot.setAttribute("aria-selected", i === currentIndex ? "true" : "false");
+                });
+            }
+
+            function startAutoplay() {
+                stopAutoplay();
+                timerId = window.setInterval(() => {
+                    showSlide(currentIndex + 1);
+                }, intervalMs);
+            }
+
+            function stopAutoplay() {
+                if (timerId !== null) {
+                    window.clearInterval(timerId);
+                    timerId = null;
+                }
+            }
+
+            prevBtn?.addEventListener("click", () => {
+                showSlide(currentIndex - 1);
+                startAutoplay();
+            });
+
+            nextBtn?.addEventListener("click", () => {
+                showSlide(currentIndex + 1);
+                startAutoplay();
+            });
+
+            dots.forEach((dot) => {
+                dot.addEventListener("click", () => {
+                    const targetIndex = Number(dot.getAttribute("data-news-dot"));
+                    if (!Number.isNaN(targetIndex)) {
+                        showSlide(targetIndex);
+                        startAutoplay();
+                    }
+                });
+            });
+
+            container.addEventListener("mouseenter", stopAutoplay);
+            container.addEventListener("mouseleave", startAutoplay);
+            container.addEventListener("focusin", stopAutoplay);
+            container.addEventListener("focusout", startAutoplay);
+
+            startAutoplay();
+        })();
+    </script>
 </body>
 </html>
