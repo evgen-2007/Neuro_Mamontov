@@ -1,13 +1,119 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="apple-touch-icon" href="../logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Кластерний головний біль та тригемінальні вегетативні цефалгії (МКХ-11: 8A82) — клінічні ознаки, форми перебігу, диференційна діагностика та підходи до ведення у довіднику НейроДовідник">
     <title>Кластерний головний біль та інші TACs (МКХ-11: 8A82) — НейроДовідник</title>
     <link rel="stylesheet" href="../styles/style.css">
+    <script src="../scripts/theme.js"></script>
+    <style>
+        .detail-container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .detail-back-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-back-nav a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .detail-back-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .detail-back-nav .secondary-link {
+            color: var(--text-muted);
+        }
+
+        .detail-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .detail-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .detail-heading {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            font-size: var(--text-2xl);
+        }
+
+        .detail-intro {
+            font-size: var(--text-lg);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .detail-subheading {
+            font-size: var(--text-xl);
+            color: var(--accent-primary-hover);
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--border-subtle);
+        }
+
+        .detail-bullets {
+            list-style: disc;
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .detail-bullets li {
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-text {
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+
+        .detail-clinical-note {
+            background-color: var(--bg-muted);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.15rem 1.25rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1.5rem;
+        }
+
+        .detail-clinical-note h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: var(--text-base);
+            color: var(--accent-primary-hover);
+        }
+
+        .detail-clinical-note p {
+            margin: 0;
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -36,58 +142,64 @@
                 </svg>
                 <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
             </div>
+
+            <div class="header-controls">
+                <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false">
+                    🌙 Темна тема
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Основний вміст -->
     <main>
-        <div class="container" style="max-width: 1100px; margin: 40px auto; padding: 0 20px;">
+        <div class="detail-container">
 
-            <nav aria-label="Навігація повернення" style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 25px;">
-                <a href="../headache-epilepsy.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← До розділу «Розлади з головним болем та епілепсія»</a>
-                <a href="../classifications.html" style="color: #64748b; text-decoration: none; font-weight: 500;">Усі класифікації</a>
+            <nav class="detail-back-nav" aria-label="Навігація повернення">
+                <a href="../headache-epilepsy.html">← До розділу «Розлади з головним болем та епілепсія»</a>
+                <a href="../classifications.html" class="secondary-link">Усі класифікації</a>
             </nav>
 
-            <article style="background: #fff; border-radius: 8px; padding: 32px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+            <article class="detail-card">
 
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;">
-                    <span style="color: #0369a1; background: #e0f2fe; padding: 4px 10px; border-radius: 4px; font-weight: 600; font-size: 13px;">МКХ-11 · Код: 8A82</span>
-                    <span style="color: #64748b; font-size: 14px;">Розлади з головним болем та епілепсія</span>
+                <div class="detail-meta-row">
+                    <span class="icd-badge">МКХ-11 · Код: 8A82</span>
+                    <span>Розлади з головним болем та епілепсія</span>
                 </div>
 
-                <h1 style="color: #1e293b; margin-top: 0; margin-bottom: 12px; font-size: 30px;">Кластерний головний біль та інші TACs</h1>
-                <p style="color: #475569; font-size: 16px; line-height: 1.6; margin-bottom: 28px;">
+                <h1 class="detail-heading">Кластерний головний біль та інші TACs</h1>
+                <p class="detail-intro">
                     Група первинних цефалгічних розладів — тригемінальних вегетативних цефалгій (Trigeminal Autonomic Cephalalgias, TACs), найвідомішим представником яких є кластерний головний біль. Вони характеризуються тяжким однобічним болем у ділянці ока, скроні чи лоба у поєднанні з іпсилатеральними краніальними вегетативними симптомами.
                 </p>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Основні клінічні прояви кластерного головного болю
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Характер і тривалість нападу:</strong> надзвичайно інтенсивний, пекучий або пронизливий однобічний біль (орбітальний, супраорбітальний або скроневий), який триває без лікування від 15 до 180 хвилин і виникає з частотою від 1 нападу через день до 8 разів на добу (часто в подібні години доби або вночі під час сну).</li>
                     <li><strong>Іпсилатеральні вегетативні ознаки:</strong> ін'єкція кон'юнктиви та/або сльозотеча, закладеність носа та/або ринорея, набряк повіки, пітливість чола або обличчя, звуження зіниці (міоз) та/або птоз на боці болю.</li>
                     <li><strong>Поведінковий неспокій:</strong> на відміну від пацієнтів із мігренню, які зазвичай прагнуть спокою й темряви, під час кластерного нападу люди часто збуджені, рухаються або розходжуються, не знаходячи зручного положення.</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Форми кластерного болю та споріднені TACs
                 </h2>
-                <ul style="color: #334155; line-height: 1.7; padding-left: 20px; margin-bottom: 24px;">
+                <ul class="detail-bullets">
                     <li><strong>Епізодичний кластерний головний біль:</strong> напади виникають кластерними періодами (від кількох тижнів до кількох місяців), розділеними безсимптомними ремісіями тривалістю щонайменше 3 місяці.</li>
                     <li><strong>Хронічний кластерний головний біль:</strong> напади повторюються протягом 1 року і більше без періодів ремісії або з ремісіями тривалістю менше 3 місяців.</li>
                     <li><strong>Інші тригемінальні вегетативні цефалгії (TACs):</strong> пароксизмальна гемікранія (коротші, але частіші напади), SUNCT / SUNA (короткотривалі однобічні невралгіформні напади з кон'юнктивальною ін'єкцією та сльозотечею) та гемікранія континуа (безперервний однобічний біль із накладеними підсиленнями).</li>
                 </ul>
 
-                <h2 style="color: #1e3a8a; font-size: 20px; margin-top: 28px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">
+                <h2 class="detail-subheading">
                     Диференційна оцінка та застереження
                 </h2>
-                <p style="color: #475569; line-height: 1.65; margin-bottom: 18px;">
+                <p class="detail-text">
                     При первинному зверненні з картиною, схожою на TACs, необхідно виключити вторинні структурні чи судинні причини (зокрема ураження ділянки гіпофіза, кавернозного синуса або дисекцію сонної артерії при синдромі Горнера з болем). Підбір засобів для купірування нападів і профілактичної терапії під час кластерного періоду здійснює лікар-невролог.
                 </p>
 
-                <div style="background: #f8fafc; border-left: 4px solid #0369a1; padding: 18px 20px; border-radius: 4px;">
-                    <h3 style="color: #1e3a8a; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Клінічна примітка</h3>
-                    <p style="color: #475569; margin: 0; font-size: 14px; line-height: 1.6;">
+                <div class="detail-clinical-note">
+                    <h3>Клінічна примітка</h3>
+                    <p>
                         Раптовий інтенсивний головний біль, поява стійкого неврологічного дефіциту, подвоєння в очах, лихоманка або перша поява нападів у старшому віці потребують своєчасного медичного обстеження для виключення вторинних причин цефалгії.
                     </p>
                 </div>
@@ -101,7 +213,7 @@
         <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
     </footer>
 
-    <!-- Скрипт пошуку -->
+    <!-- Скрипти -->
     <script src="../scripts/search.js"></script>
     <script src="../scripts/offline-images.js"></script>
     <script src="../scripts/theme.js"></script>
