@@ -3,7 +3,7 @@
 ## Реалізовано в репозиторії
 
 - api/db.json містить 14 нозологій цереброваскулярного розділу та 6 допоміжних записів для трьох нозологій.
-- json-server закріплено на версії 0.17.4; API запускається командою npm run api на http://localhost:3000.
+- json-server закріплено на версії 1.0.0-beta.15; API запускається командою npm run api на http://localhost:3000.
 - Клієнт createHttpService використовує ін'єктований fetch, AbortSignal, Accept: application/json, читає відповідь через text() і перевіряє структуру даних.
 - Помилки мережі, HTTP, формату JSON і відсутнього запису розрізняються окремими класами.
 - Повтор обмежено трьома спробами; повторюються мережеві помилки, тайм-аути, HTTP 429 та 5xx.
@@ -24,7 +24,7 @@
 | Допоміжні дані | http://localhost:3000/auxiliary?diseaseId=ischemic-stroke |
 | Пошук | Виконати пошук у каталозі та переглянути параметр _where у Network |
 
-Під час пошуку клієнт кодує _where через URLSearchParams. У Network потрібно перевірити повний URL та заголовок відповіді Access-Control-Allow-Origin.
+Під час пошуку клієнт кодує JSON-умову _where через URLSearchParams (or із contains для title, code, category та text). У Network потрібно перевірити повний URL та заголовок відповіді Access-Control-Allow-Origin.
 
 ## Автоматичні перевірки
 
