@@ -86,16 +86,27 @@
             word-break: break-all;
         }
 
-        .literature-single-btn {
+        .literature-single-btn,
+        .literature-single-btn:visited,
+        .literature-single-btn:hover,
+        .literature-single-btn:focus {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 0.45rem 0.85rem;
             border-radius: 8px;
             border: 1px solid #1d4ed8;
             background: #1d4ed8;
             color: #ffffff !important;
-            font-weight: 600;
-            font-size: 0.85rem;
+            -webkit-text-fill-color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.85rem !important;
+            line-height: 1.35;
+            text-indent: 0;
+            text-decoration: none !important;
             cursor: pointer;
             white-space: nowrap;
+            opacity: 1 !important;
         }
 
         .literature-single-btn:hover {
