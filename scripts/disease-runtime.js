@@ -1,5 +1,7 @@
-const API_BASE="http://localhost:3000/";
-const LOCAL=location.hostname==="localhost"||location.hostname==="127.0.0.1";
+const HOST=location.hostname;
+const parts=HOST.split(".").map(Number);
+const LOCAL=HOST==="localhost"||HOST==="::1"||HOST.startsWith("127.")||(parts.length===4&&parts.every(part=>Number.isInteger(part)&&part>=0&&part<=255)&&(parts[0]===10||(parts[0]===192&&parts[1]===168)||(parts[0]===172&&parts[1]>=16&&parts[1]<=31)));
+const API_BASE="http://"+(HOST==="localhost"||HOST==="127.0.0.1"?"localhost":HOST)+":3000/";
 class NotFoundError extends Error{constructor(id){super("Позицію не знайдено");this.name="NotFoundError";this.id=id;}}
 function isRecord(value){return typeof value==="object"&&value!==null&&!Array.isArray(value);}
 function isDisease(value){return isRecord(value)&&(typeof value.id==="string"||typeof value.id==="number")&&["url","title","code","category","sectionUrl","text","rawText"].every(key=>typeof value[key]==="string");}
