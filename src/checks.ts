@@ -9,7 +9,7 @@ import type {Disease} from "./types/disease.js";
 import type {NewDisease} from "./types/menu-item-patch.js";
 function assert(value:boolean,message:string):void{if(!value)throw new Error("Assertion failed: "+message);}
 async function rejects(operation:Promise<unknown>,check:(error:unknown)=>boolean,message:string):Promise<void>{try{await operation;}catch(error:unknown){assert(check(error),message);return;}throw new Error("Assertion failed: "+message);}
-const fixture:Disease={id:"a",url:"details.html",title:"А",code:"8A00",category:"Цереброваскулярні захворювання",sectionUrl:"cerebrovascular.html",text:"опис",rawText:"опис"};
+const fixture:Disease={id:"a",url:"details.html",title:"А",code:"8A00",category:"Гострі порушення мозкового кровообігу",sectionUrl:"cerebrovascular.html",text:"опис",rawText:"опис"};
 async function run():Promise<void>{
  const mock=createMockService([fixture],{randomId:()=>"new-id"});const newDisease:NewDisease={url:"details.html",title:"Б",code:"8A01",category:fixture.category,sectionUrl:fixture.sectionUrl,text:"опис Б",rawText:"опис Б"};
  const created=await mock.createItem(newDisease);assert(created.id==="new-id","mock create generates configured id");

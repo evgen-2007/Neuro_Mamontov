@@ -1,6 +1,6 @@
 import {DEFAULT_QUERY,PER_PAGE} from "./types/catalog-query.js";
 import type {CatalogQuery,CatalogSort} from "./types/catalog-query.js";
-const categories=["Цереброваскулярні захворювання","Нейродегенеративні захворювання","Демієлінізуючі захворювання ЦНС","Розлади з головним болем та епілепсія","Інфекційні захворювання ЦНС","Травматичні ураження ЦНС"];
+const categories=["Гострі порушення мозкового кровообігу","Судинні ураження та аномалії","Хронічні цереброваскулярні стани","Наслідки цереброваскулярних подій","Демієлінізуючі захворювання ЦНС","Розлади з головним болем та епілепсія","Інфекційні захворювання ЦНС","Нейродегенеративні захворювання","Травматичні ураження ЦНС"];
 function isSort(value:string):value is CatalogSort{return value==="title-asc"||value==="title-desc"||value==="code-asc"||value==="code-desc";}
 export function readCatalogQuery(search:string):CatalogQuery{const p=new URLSearchParams(search);const n=Number(p.get("page"));const category=p.get("category")??"";const sort=p.get("sort")??DEFAULT_QUERY.sort;return {q:(p.get("q")??"").trim().slice(0,120),category:categories.includes(category)?category:"",sort:isSort(sort)?sort:DEFAULT_QUERY.sort,page:Number.isSafeInteger(n)&&n>0?n:1};}
 export function writeCatalogQuery(query:CatalogQuery):string{const p=new URLSearchParams();if(query.q.trim())p.set("q",query.q.trim());if(query.category)p.set("category",query.category);if(query.sort!==DEFAULT_QUERY.sort)p.set("sort",query.sort);if(query.page>1)p.set("page",String(query.page));const value=p.toString();return value?"?"+value:"";}
