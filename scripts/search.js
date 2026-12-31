@@ -752,10 +752,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     searchInput.addEventListener('focus', () => {
         if (!isIndexing && !indexingDone) {
-            crawlSitePages();
+            startIndexing();
         }
         if (searchInput.value.trim().length > 0) {
-            void renderSearchResults();
+            void renderSearchResults().catch(reportAsyncError);
         }
     });
 
