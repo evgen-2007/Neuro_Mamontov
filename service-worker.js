@@ -1,0 +1,71 @@
+'use strict';
+
+const CACHE_NAME = 'neuro-guide-offline-v2';
+const CORE_FILES = [
+    './',
+    './index.html',
+    './styles/style.css',
+    './scripts/offline-images.js',
+    './no_internet.png'
+];
+
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(CORE_FILES))
+            .then(() => self.skipWaiting())
+    );
+});
+
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys()
+            .then(keys => Promise.all(keys.filter(key => key.startsWith('neuro-guide-offline-') && key !== CACHE_NAME).map(key => caches.delete(key))))
+            .then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener('fetch', event => {
+    const request = event.request;
+    if (request.method !== 'GET') return;
+
+    const url = new URL(request.url);
+    if (url.origin !== self.location.origin) return;
+
+    // This request deliberately bypasses the offline cache: it checks that
+    // the hosted site is genuinely reachable, not merely that a cached file exists.
+    if (url.searchParams.has('__connection_check')) {
+        event.respondWith(fetch(request, { cache: 'no-store' }));
+        return;
+    }
+
+    event.respondWith((async () => {
+        const cache = await caches.open(CACHE_NAME);
+
+        if (request.mode === 'navigate') {
+            try {
+                const response = await fetch(request);
+                if (response && response.ok) await cache.put(request, response.clone());
+                return response;
+            } catch (_) {
+                return (await cache.match(request)) ||
+                    (await cache.match('./index.html')) ||
+                    new Response('Немає доступу до збереженої сторінки. Відкрийте сайт один раз із підключенням до інтернету.', {
+                        status: 503,
+                        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+                    });
+            }
+        }
+
+        const cached = await cache.match(request);
+        if (cached) return cached;
+
+        try {
+            const response = await fetch(request);
+            if (response && response.ok) await cache.put(request, response.clone());
+            return response;
+        } catch (_) {
+            return new Response('', { status: 503, statusText: 'Offline' });
+        }
+    })());
+});
