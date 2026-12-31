@@ -5,13 +5,13 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
-    "checks": "npm run build && node build/tests/checks.js && node build/tests/rest-checks.js && node scripts/validate-catalog.js",
-    "api": "json-server api/db.json --host 0.0.0.0 --port 3000",
+    "checks": "npm run build && node build/src/checks.js && node build/tests/checks.js && node build/tests/rest-checks.js && node scripts/validate-catalog.js",
+    "api": "node scripts/api-server.js",
     "api:reset": "node scripts/reset-api-db.js",
     "preapi": "npm run api:reset"
   },
   "devDependencies": {
     "typescript": "^5.8.3",
-    "json-server": "1.0.0-beta.15"
+    "json-server": "0.17.4"
   }
 }

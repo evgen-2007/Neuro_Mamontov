@@ -1,61 +1,25 @@
 import type { Disease } from "./types/disease.js";
 import type { DiseaseService } from "./disease-service.js";
-import { ServiceError, NotFoundError } from "./errors.js";
-import { delay } from "./delay.js";
-import { isDisease, parseList, parseOne } from "./parse.js";
-export interface MockOptions {
-  minDelay: number;
-  maxDelay: number;
-  delay?: number;
-  failureRate: number;
-  random: () => number;
-}
-export const DEFAULT_MOCK_OPTIONS: MockOptions = {
-  minDelay: 300, maxDelay: 1200, failureRate: 0, random: Math.random
-};
-export function readMockOptions(search: string): MockOptions {
-  const params = new URLSearchParams(search);
-  const delayValue = params.get("delay");
-  const failureValue = params.get("failureRate");
-  const options: MockOptions = { ...DEFAULT_MOCK_OPTIONS };
-  if (delayValue !== null && delayValue.trim() !== "") {
-    const parsed = Number(delayValue);
-    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 60000) options.delay = parsed;
-  }
-  if (failureValue !== null && failureValue.trim() !== "") {
-    const parsed = Number(failureValue);
-    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) options.failureRate = parsed;
-  }
-  return options;
-}
-export function createMockService(diseases: readonly Disease[], options: MockOptions = DEFAULT_MOCK_OPTIONS): DiseaseService {
-  async function beforeRequest(signal?: AbortSignal): Promise<void> {
-    const ms = options.delay ?? options.minDelay + options.random() * (options.maxDelay - options.minDelay);
-    await delay(ms, signal);
-    if (options.random() < options.failureRate) throw new ServiceError("Тимчасова помилка сервісу.");
-  }
-  return {
-    async getDiseases(signal?: AbortSignal): Promise<Disease[]> {
-      await beforeRequest(signal);
-      return parseList(JSON.parse(JSON.stringify(diseases)), isDisease);
-    },
-    async getDisease(id: string, signal?: AbortSignal): Promise<Disease> {
-      await beforeRequest(signal);
-      const found = diseases.find(item => item.id === id || item.url === id);
-      if (!found) throw new NotFoundError(id);
-      return parseOne(JSON.parse(JSON.stringify(found)), isDisease);
-    },
-    async getDiseasesByCategory(category: string, signal?: AbortSignal): Promise<Disease[]> {
-      await beforeRequest(signal);
-      return parseList(JSON.parse(JSON.stringify(diseases.filter(item => item.category === category))), isDisease);
-    },
-    async searchDiseases(query: string, signal?: AbortSignal): Promise<Disease[]> {
-      await beforeRequest(signal);
-      const normalized = query.trim().toLocaleLowerCase("uk-UA");
-      const found = normalized ? diseases.filter(item =>
-        [item.title, item.code, item.category, item.text].some(value => value.toLocaleLowerCase("uk-UA").includes(normalized))
-      ) : diseases;
-      return parseList(JSON.parse(JSON.stringify(found)), isDisease);
-    }
-  };
+import type { CatalogQuery, Page } from "./types/catalog-query.js";
+import type { DiseasePatch, NewDisease } from "./types/menu-item-patch.js";
+import { NotFoundError, ServiceError } from "./errors.js";
+import { paginate } from "./paginate.js";
+export interface MockOptions{delay?:number;randomId?:()=>string;random?:()=>number;failureRate?:number;}
+export function createMockService(seed:readonly Disease[],options:MockOptions={}):DiseaseService{
+ let items=seed.map(item=>({...item}));
+ const idFactory=options.randomId??(()=>crypto.randomUUID());
+ const wait=(signal?:AbortSignal)=>new Promise<void>((resolve,reject)=>{const timer=setTimeout(resolve,options.delay??0);if(signal?.aborted){clearTimeout(timer);reject(signal.reason);return;}signal?.addEventListener("abort",()=>{clearTimeout(timer);reject(signal.reason??new DOMException("Скасовано","AbortError"));},{once:true});});
+ async function before(signal?:AbortSignal){await wait(signal);if((options.random?.()??0)>1-(options.failureRate??0))throw new ServiceError("Тимчасова помилка імітації");}
+ function clone<T>(value:T):T{return JSON.parse(JSON.stringify(value)) as T;}
+ function find(id:string){const found=items.find(item=>item.id===id);if(!found)throw new NotFoundError(id);return found;}
+ return {
+  async getDiseases(signal){await before(signal);return clone(items);},
+  async getDisease(id,signal){await before(signal);return clone(find(id));},
+  async getDiseasesByCategory(category,signal){await before(signal);return clone(items.filter(item=>item.category===category));},
+  async searchDiseases(q,signal){await before(signal);const value=q.toLocaleLowerCase("uk-UA");return clone(items.filter(item=>[item.title,item.code,item.text].some(x=>x.toLocaleLowerCase("uk-UA").includes(value))));},
+  async getPage(query:CatalogQuery,signal):Promise<Page<Disease>>{await before(signal);let found=items.filter(item=>(!query.category||item.category===query.category)&&(!query.q||[item.title,item.code,item.text,item.rawText].some(x=>x.toLocaleLowerCase("uk-UA").includes(query.q.toLocaleLowerCase("uk-UA")))));const [field,order]=query.sort.split("-");found=found.sort((a,b)=>String(field==="code"?a.code:a.title).localeCompare(String(field==="code"?b.code:b.title),"uk-UA")*(order==="desc"?-1:1));return clone(paginate(found,query.page,6));},
+  async createItem(item:NewDisease,signal){await before(signal);const created={...item,id:idFactory()};items.push(created);return clone(created);},
+  async updateItem(id,patch: DiseasePatch,signal){await before(signal);const current=find(id);Object.assign(current,patch);return clone(current);},
+  async deleteItem(id,signal){await before(signal);find(id);items=items.filter(item=>item.id!==id);}
+ };
 }
