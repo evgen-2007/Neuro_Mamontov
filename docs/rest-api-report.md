@@ -66,7 +66,7 @@
 
 ## Результати автоматизованої перевірки (31.12.2026)
 
-Останній успішний запуск GitHub Actions: [Async disease service checks](https://github.com/evgen-2007/Neuro_Mamontov/actions/runs/52967781014).
+Останній успішний запуск GitHub Actions: [Async disease service checks](https://github.com/evgen-2007/Neuro_Mamontov/actions/runs/52968416761).
 
 - `npm run typecheck` — успішно.
 - `npm run checks` — успішно; виконано 16 перевірок асинхронного сервісу, перевірки REST-клієнта та перевірку цілісності каталогу.
