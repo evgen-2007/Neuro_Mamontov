@@ -86,12 +86,12 @@
 
   function applyLanguage(language, attempts) {
     if (language === 'uk') {
+      clearTranslationCookie();
+      setSavedLanguage('uk');
       if (typeof window.doGTranslate === 'function') {
         window.doGTranslate('uk|uk');
       } else {
-        clearTranslationCookie();
-        setSavedLanguage('uk');
-        if (readLanguage() !== 'uk') window.location.reload();
+        window.location.reload();
       }
       return;
     }
