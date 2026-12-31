@@ -34,7 +34,9 @@ async function request(url, signal) {
         throw new NetworkError("Мережева помилка", error);
       }
       if (!response.ok) throw new HttpError(response.status);
-      const text = await response.text();
+      let text;
+      try { text = await response.text(); }
+      catch (error) { if (controller.signal.aborted) throw controller.signal.reason || error; throw new NetworkError("Не вдалося прочитати відповідь сервера", error); }
       try { return JSON.parse(text); } catch (error) { throw new ParseError("Некоректний JSON", error); }
     } catch (error) {
       if (signal?.aborted || attempt === 3 || !isRetryable(error)) throw error;
