@@ -26,6 +26,17 @@
             opacity: 1 !important;
         }
 
+        /* Синій банер сторінки новин завжди має світлий текст
+           незалежно від обраної теми сайту. */
+        html[data-theme] .news-page-banner,
+        html[data-theme] .news-page-banner *,
+        html[data-theme] .news-page-banner h1,
+        html[data-theme] .news-page-banner p,
+        html[data-theme] .news-page-banner span {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
         html[data-theme] a.literature-cta-btn,
         html[data-theme] a.literature-cta-btn:hover,
         html[data-theme] a.literature-cta-btn:focus,
