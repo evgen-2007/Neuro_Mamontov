@@ -4,7 +4,7 @@ import { parseList, isDisease } from "../src/parse.js";
 import { CATALOG_ITEMS } from "../scripts/catalog-data.js";
 import { REVIEWS_DATA } from "../src/reviews-data.js";
 import { createMockService, readMockOptions } from "../src/mock-service.js";
-import { createLatestRequest } from "../src/latest-request.js";
+import { createLatestRequest, withTimeout } from "../src/latest-request.js";
 import { loadDetails } from "../src/details-loader.js";
 import type { DiseaseService } from "../src/disease-service.js";
 
@@ -29,6 +29,13 @@ async function checkDelayTimeout(): Promise<void> {
 }
 function service(failureRate = 0): DiseaseService {
   return createMockService(CATALOG_ITEMS, REVIEWS_DATA, { minDelay: 0, maxDelay: 0, failureRate, random: () => 0 });
+}
+async function checkWithTimeout(): Promise<void> {
+  await expectReject(
+    withTimeout(signal => delay(1000, signal), 20),
+    error => error instanceof DOMException && error.name === "TimeoutError",
+    "withTimeout зупиняє довгий запит"
+  );
 }
 async function checkAllDiseases(): Promise<void> {
   const result = await service().getDiseases(); assert(result.length === CATALOG_ITEMS.length, "сервіс повертає всі позиції");
@@ -95,7 +102,7 @@ async function checkTiming(): Promise<void> {
 export async function runChecks(): Promise<void> {
   const checks: Array<[string, () => Promise<void>]> = [
     ["delay abort before start", checkDelayAbortBeforeStart], ["delay abort while waiting", checkDelayAbortDuringWait],
-    ["delay AbortSignal.timeout", checkDelayTimeout], ["all diseases", checkAllDiseases],
+    ["delay AbortSignal.timeout", checkDelayTimeout], ["withTimeout", checkWithTimeout], ["all diseases", checkAllDiseases],
     ["NotFoundError", checkNotFound], ["ServiceError", checkFailure], ["parseList", checkParseList],
     ["partial details", checkDetailsPartial], ["details NotFoundError", checkDetailsMissing],
     ["latest request", checkLatestRequest], ["readMockOptions", checkOptions],
