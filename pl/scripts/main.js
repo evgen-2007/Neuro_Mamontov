@@ -29,14 +29,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 const result = await response.json();
 
                 if (response.ok) {
-                    alert("Повідомлення успішно надіслано!");
+                    alert("Wiadomość została wysłana!");
                     contactForm.reset(); // Очищуємо поля форми
                 } else {
-                    alert("Помилка: " + (result.message || "Спробуйте пізніше."));
+                    alert("Błąd: " + (result.message || "Spróbuj ponownie później."));
                 }
             } catch (error) {
-                console.error("Помилка мережі:", error);
-                alert("Не вдалося зв'язатися з сервером. Перевірте підключення.");
+                console.error("Błąd sieci:", error);
+                alert("Nie udało się połączyć z serwerem. Sprawdź połączenie.");
             }
         });
     }

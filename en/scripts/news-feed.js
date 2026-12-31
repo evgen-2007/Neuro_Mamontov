@@ -85,7 +85,7 @@
     });
 
     function formatDate(value) {
-        if (!value) return "Дата не вказана";
+        if (!value) return "Date not specified";
         const date = new Date(value + "T00:00:00");
         if (Number.isNaN(date.getTime())) return value;
         return new Intl.DateTimeFormat("uk-UA", {
@@ -100,17 +100,17 @@
 
         const meta = document.createElement("span");
         meta.className = "news-meta";
-        const journal = article.journalTitle || "Наукова публікація";
+        const journal = article.journalTitle || "Scientific publication";
         meta.textContent = `${journal} • ${formatDate(article.firstPublicationDate)} • Europe PMC`;
 
         const heading = document.createElement("h3");
-        heading.textContent = article.title || "Нова публікація з неврології";
+        heading.textContent = article.title || "New neurology publication";
 
         const summary = document.createElement("p");
         const abstract = (article.abstractText || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
         summary.textContent = abstract
             ? (abstract.length > 520 ? abstract.slice(0, 517).trimEnd() + "…" : abstract)
-            : "Відкрийте оригінальну бібліографічну картку, щоб переглянути анотацію та відомості про дослідження.";
+            : "Open the original bibliographic record to view the abstract and study details.";
 
         const sourceUrl = article.doi
             ? `https://doi.org/${article.doi.replace(/^https?:\\/\\/doi.org\\//i, "")}`
@@ -127,7 +127,7 @@
         const link = document.createElement("a");
         link.className = "news-link";
         link.href = `news.html#${localId}`;
-        link.textContent = "Читати новину на сайті →";
+        link.textContent = "Read the news on this site →";
 
         const source = document.createElement("span");
         source.className = "news-meta";
@@ -221,10 +221,10 @@
                         : `Нових публікацій немає • перевірено ${new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}`;
                 }
             } else if (status) {
-                status.textContent = "Показано збережені новини • нових публікацій за період не знайдено";
+                status.textContent = "Saved news are shown • no new publications were found for this period";
             }
         } catch (error) {
-            if (status) status.textContent = "Не вдалося оновити стрічку; збережені новини доступні.";
+            if (status) status.textContent = "Could not update the feed; saved news are available.";
         }
     }
 
