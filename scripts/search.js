@@ -322,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const crawlSitePages = async () => {
         if (isIndexing || indexingDone) return;
         isIndexing = true;
+        if (catalogGrid) catalogGrid.setAttribute('aria-busy', 'true');
 
         const currentUrl = (normalizeUrl(window.location.href) || window.location.href).split('#')[0];
         const visited = new Set([currentUrl]);
@@ -341,6 +342,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const isInSubdir = /\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\//i.test(window.location.pathname);
         const prefix = isInSubdir ? '../' : '';
+
+        if (isInSubdir) {
+            const mainEl = document.querySelector('main');
+            if (mainEl) {
+                mainEl.setAttribute('aria-busy', 'true');
+                if (!document.getElementById('relatedDiseaseLoading')) {
+                    const loading = document.createElement('p');
+                    loading.id = 'relatedDiseaseLoading';
+                    loading.setAttribute('role', 'status');
+                    loading.textContent = 'Завантаження пов’язаних матеріалів…';
+                    mainEl.append(loading);
+                }
+            }
+        }
 
         const extraSeeds = [
             `${prefix}index.html`,
@@ -428,6 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         isIndexing = false;
         indexingDone = true;
+        if (catalogGrid) catalogGrid.setAttribute('aria-busy', 'false');
 
         const asyncTools = await asyncToolsPromise;
         asyncTools.service.setIndex([...subItemIndex.values()]);
@@ -441,10 +457,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     5000,
                     crawlController.signal
                 );
+                document.getElementById('relatedDiseaseLoading')?.remove();
                 renderRelatedDiseaseTabs(details.related);
+                document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 document.querySelector('main')?.setAttribute('data-async-details-loaded', 'true');
                 console.info('Час асинхронного завантаження матеріалу:', Math.round(performance.now() - startedAt), 'мс');
             } catch (error) {
+                document.getElementById('relatedDiseaseLoading')?.remove();
+                document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 if (error?.name !== 'AbortError') console.error('Не вдалося асинхронно завантажити пов’язані матеріали:', error);
             }
         }
@@ -569,6 +589,14 @@ document.addEventListener('DOMContentLoaded', () => {
             .filter(Boolean);
 
         filterCurrentPageCards(words);
+
+        if (words.length > 0 && isIndexing) {
+            resultsContainer.setAttribute('aria-busy', 'true');
+            resultsContainer.innerHTML = '<div role="status" style="padding:12px 15px;color:#475569;">Завантаження…</div>';
+            resultsContainer.style.display = 'block';
+            return;
+        }
+        resultsContainer.setAttribute('aria-busy', 'false');
 
         if (words.length === 0) {
             const asyncTools = await asyncToolsPromise;
