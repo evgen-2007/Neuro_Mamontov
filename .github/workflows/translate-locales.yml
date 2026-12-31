@@ -1,0 +1,41 @@
+name: Complete static translations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "en/**"
+      - "pl/**"
+      - "scripts/translate-static-locales.mjs"
+      - ".github/workflows/translate-locales.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Translate remaining Ukrainian text in static copies
+        run: node scripts/translate-static-locales.mjs
+      - name: Commit translated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add en pl
+          if git diff --cached --quiet; then
+            echo "No additional translations were required."
+          else
+            git commit -m "Complete static English and Polish translations"
+            git push origin main
+          fi
