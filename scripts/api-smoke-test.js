@@ -66,7 +66,7 @@ async function run() {
   assert(auxiliary.every(item => item.diseaseId === "ischemic-stroke"), "auxiliary records belong to the requested disease");
   console.log("✓ GET /auxiliary?diseaseId=ischemic-stroke — 2 records");
 
-  console.log("Успішно виконано 7 інтеграційних перевірок REST API.");
+  console.log("Успішно виконано 8 інтеграційних перевірок REST API.");
 }
 
 await run();
