@@ -10,6 +10,6 @@
   },
   "devDependencies": {
     "typescript": "^5.8.3",
-    "json-server": "0.17.4"
+    "json-server": "1.0.0-beta.15"
   }
 }
