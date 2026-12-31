@@ -480,16 +480,6 @@
         applyTheme(next, true);
     }
 
-    function bindDirectButtons() {
-        const buttons = document.querySelectorAll('[data-theme-toggle]');
-        for (let i = 0; i < buttons.length; i++) {
-            const btn = buttons[i];
-            if (btn.dataset.neuroThemeBound === '1') continue;
-            btn.dataset.neuroThemeBound = '1';
-            btn.addEventListener('click', toggleTheme);
-        }
-    }
-
     applyTheme(readTheme(), false);
 
     document.addEventListener(
@@ -508,16 +498,13 @@
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
             applyTheme(readTheme(), false);
-            bindDirectButtons();
         });
     } else {
-        bindDirectButtons();
         updateButtons(ROOT.getAttribute('data-theme') || readTheme());
     }
 
     window.addEventListener('load', function () {
         applyTheme(readTheme(), false);
-        bindDirectButtons();
     });
 
     window.addEventListener('storage', function (event) {
