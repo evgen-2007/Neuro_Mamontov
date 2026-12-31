@@ -12,7 +12,7 @@ async function request(url,init={},read=true){
   const timer=setTimeout(()=>controller.abort(new DOMException("Час очікування минув","TimeoutError")),5000);
   try{
    const response=await fetch(url,{...init,signal:controller.signal});
-   if(!response.ok){const error=new Error("HTTP "+response.status);error.status=response.status;throw error;}
+   if(!response.ok&&read){const error=new Error("HTTP "+response.status);error.status=response.status;throw error;}
    return response;
   }catch(error){
    last=error;if(parent?.aborted)throw parent.reason??error;
@@ -24,14 +24,14 @@ async function request(url,init={},read=true){
  throw last;
 }
 export function createHttpService(){
- async function getDisease(id,signal){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{signal});const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь сервера");return {...value,id:String(value.id)};}
+ async function getDisease(id,signal){let response;try{response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{signal});}catch(error){if(error&&error.status===404)throw new Error("Позицію не знайдено");throw error;}const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь сервера");return {...value,id:String(value.id)};}
  return {
   async getDiseases(){const response=await request(buildUrl("diseases"));const value=await response.json();if(!Array.isArray(value)||!value.every(isDisease))throw new Error("Некоректний список захворювань");return value.map(item=>({...item,id:String(item.id)}));},
   getDisease:getDisease,
   async getPage(query,signal){const url=buildUrl("diseases");makeParams(query).forEach((value,key)=>url.searchParams.set(key,value));const response=await request(url,{signal});const value=await response.json();if(!Array.isArray(value))throw new Error("Некоректна сторінка каталогу");const total=Number(response.headers.get("X-Total-Count")??0);const totalPages=Math.max(1,Math.ceil(total/6));return {data:value.filter(isDisease).map(item=>({...item,id:String(item.id)})),page:Math.min(query.page,totalPages),perPage:6,total,totalPages};},
-  async createItem(item){const response=await request(buildUrl("diseases"),{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(item)},false);const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь POST");return {...value,id:String(value.id)};},
-  async updateItem(id,patch){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"PATCH",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(patch)},false);if(response.status===404)throw new Error("Позицію не знайдено");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь PATCH");return {...value,id:String(value.id)};},
-  async deleteItem(id){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"DELETE"},false);if(response.status===404)throw new Error("Позицію не знайдено");}
+  async createItem(item){const response=await request(buildUrl("diseases"),{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(item)},false);if(!response.ok)throw new Error("Не вдалося додати позицію (HTTP "+response.status+")");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь POST");return {...value,id:String(value.id)};},
+  async updateItem(id,patch){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"PATCH",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(patch)},false);if(response.status===404)throw new Error("Позицію не знайдено");if(!response.ok)throw new Error("Не вдалося оновити позицію (HTTP "+response.status+")");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь PATCH");return {...value,id:String(value.id)};},
+  async deleteItem(id){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"DELETE"},false);if(response.status===404)throw new Error("Позицію не знайдено");if(!response.ok)throw new Error("Не вдалося видалити позицію (HTTP "+response.status+")");}
  };
 }
 export function createMockService(seed){

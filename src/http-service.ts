@@ -27,7 +27,12 @@ export function createHttpService(fetchFn:FetchFn=fetch,base=API_BASE_URL,timeou
  }
  const root=base.endsWith("/")?base:base+"/";
  const isList=(value:unknown):value is Disease[]=>Array.isArray(value)&&value.every(isDisease);
- async function byId(id:string,method:HttpMethod,body?:unknown,signal?:AbortSignal):Promise<Response>{const response=await send(buildUrl(root,"diseases",id),method,body,signal);if(response.status===404)throw new NotFoundError(id);return response;}
+ async function byId(id:string,method:HttpMethod,body?:unknown,signal?:AbortSignal):Promise<Response>{
+  let response:Response;
+  try{response=await send(buildUrl(root,"diseases",id),method,body,signal);}
+  catch(error:unknown){if(error instanceof HttpError&&error.status===404)throw new NotFoundError(id);throw error;}
+  if(response.status===404)throw new NotFoundError(id);return response;
+ }
  return {
   async getDiseases(signal){return parseResponse(await send(buildUrl(root,"diseases"),"GET",undefined,signal),isList);},
   async getDisease(id,signal){const value=await parseResponse(await byId(id,"GET",undefined,signal),isDisease);return {...value,id:String(value.id)};},
