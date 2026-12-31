@@ -11,6 +11,7 @@ server.get("/diseases",async(req,res,next)=>{
   const where=typeof req.query._where==="string"?JSON.parse(req.query._where):null;
   const q=where&&Array.isArray(where.or)?where.or.flatMap(x=>Object.entries(x).map(([k,v])=>[k,typeof v==="object"&&v!==null&&"contains" in v?String(v.contains):""])):[];
   if(q.length)rows=rows.filter(item=>q.some(([field,value])=>String(item[field]??"").toLocaleLowerCase("uk-UA").includes(String(value).toLocaleLowerCase("uk-UA"))));
+  if(where&&where.category&&typeof where.category.equals==="string")rows=rows.filter(item=>item.category===where.category.equals);
   if(typeof req.query.category==="string"&&req.query.category)rows=rows.filter(item=>item.category===req.query.category);
   const sort=String(req.query._sort??"title");const order=req.query._order==="desc"?-1:1;
   rows=rows.slice().sort((a,b)=>String(a[sort]??"").localeCompare(String(b[sort]??""),"uk-UA")*order);
