@@ -9,6 +9,59 @@
     <title>Класифікації захворювань — НейроДовідник</title>
     <link rel="stylesheet" href="styles/style.css">
     <style>
+        .catalog-search {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+            padding: 1.15rem 1.25rem;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+        }
+
+        .catalog-search > label {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: #1e3a8a;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .catalog-search > p {
+            margin: 0 0 0.8rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .catalog-search-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .catalog-search-field .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            color: #64748b;
+            pointer-events: none;
+        }
+
+        .catalog-search-field input {
+            width: 100%;
+            min-height: 48px;
+            padding: 0.75rem 1rem 0.75rem 2.8rem;
+            border: 1px solid #94a3b8;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #0f172a;
+            font: inherit;
+        }
+
+        .catalog-search-field input:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.2);
+            border-color: #2563eb;
+        }
+
         .page-header-banner {
             background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
             color: #ffffff;
@@ -53,20 +106,11 @@
                 <ul>
                     <li><a href="index.html">Головна</a></li>
                     <li><a href="classifications.html" aria-current="page">Класифікації</a></li>
-                    <li><a href="disease-catalog.html">Асинхронний каталог</a></li>
                     <li><a href="about.html">Про проєкт</a></li>
                     <li><a href="contacts.html">Контакти</a></li>
                 </ul>
             </nav>
 
-            <!-- Інтерактивне поле пошуку -->
-            <div class="header-search">
-                <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="search" id="searchInput" placeholder="Шукати діагноз чи код МКХ-11..." aria-label="Швидкий пошук по довіднику">
-            </div>
         </div>
     </header>
 
@@ -81,6 +125,18 @@
 
         <section id="catalog">
             <h2>Групи захворювань</h2>
+
+            <div class="catalog-search" id="catalogSearch">
+                <label for="searchInput">Асинхронний пошук у неврологічному довіднику</label>
+                <p>Введіть назву захворювання, симптом або код МКХ-11. Результати з’являтимуться під час введення.</p>
+                <div class="catalog-search-field">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="searchInput" placeholder="Наприклад: мігрень, інсульт, 8A80..." aria-label="Асинхронний пошук захворювань і кодів МКХ-11" autocomplete="off">
+                </div>
+            </div>
 
             <div class="catalog-grid" id="catalogGrid">
 

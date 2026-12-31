@@ -1,9 +1,4 @@
-export interface LatestRequest {
-  run<T>(operation: (signal: AbortSignal) => Promise<T>): Promise<T>;
-  cancel(): void;
-}
-
-export function createLatestRequest(): LatestRequest {
+export function createLatestRequest() {
   let controller: AbortController | null = null;
   return {
     run<T>(operation: (signal: AbortSignal) => Promise<T>): Promise<T> {
@@ -17,7 +12,6 @@ export function createLatestRequest(): LatestRequest {
     }
   };
 }
-
 export async function withTimeout<T>(
   operation: (signal: AbortSignal) => Promise<T>,
   timeoutMs: number,
@@ -25,21 +19,18 @@ export async function withTimeout<T>(
 ): Promise<T> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const onParentAbort = (): void => {
-    controller.abort(parentSignal?.reason ?? new DOMException("Операцію скасовано", "AbortError"));
-  };
-
+  const onParentAbort = (): void => controller.abort(
+    parentSignal?.reason ?? new DOMException("Операцію скасовано", "AbortError")
+  );
   if (parentSignal?.aborted) onParentAbort();
   else parentSignal?.addEventListener("abort", onParentAbort, { once: true });
-
   const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => {
-      const error = new DOMException("Час очікування запиту вичерпано", "TimeoutError");
+      const error = new DOMException("Час очікування минув", "TimeoutError");
       controller.abort(error);
       reject(error);
     }, timeoutMs);
   });
-
   try {
     return await Promise.race([operation(controller.signal), timeout]);
   } finally {

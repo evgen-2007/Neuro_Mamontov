@@ -1,15 +1,11 @@
 export interface Disease {
   id: string;
+  url: string;
   title: string;
+  code: string;
   category: string;
-  icdCode: string;
-  summary: string;
-  description: string;
-  image: string;
-  updatedAt: string;
-  casesCount: number;
-  dalysMillions: number;
-  estimatedCostUah: number;
+  sectionUrl: string;
+  text: string;
+  rawText: string;
 }
-
 export type DiseasePredicate = (value: unknown) => value is Disease;

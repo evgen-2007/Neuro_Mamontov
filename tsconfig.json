@@ -1,9 +1,15 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "ES2022", "moduleResolution": "Bundler",
-    "strict": true, "noImplicitAny": true, "noUncheckedIndexedAccess": false,
-    "exactOptionalPropertyTypes": false, "allowJs": true, "checkJs": false,
-    "noEmit": true, "lib": ["ES2022", "DOM", "DOM.Iterable"], "skipLibCheck": true
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noImplicitAny": true,
+    "noUncheckedIndexedAccess": false,
+    "exactOptionalPropertyTypes": false,
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/catalog-data.js"]
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
 }
