@@ -1,15 +1,11 @@
 import type { CatalogQuery } from "./types/catalog-query.js";
 import { DEFAULT_QUERY } from "./types/catalog-query.js";
+function isSort(value:string):value is CatalogQuery["sort"]{return value==="title-asc"||value==="title-desc"||value==="code-asc"||value==="code-desc";}
 export function readQueryFromForm(form:HTMLFormElement,current:CatalogQuery):CatalogQuery{
- const data=new FormData(form); const q=String(data.get("q")??"").trim();
- const category=String(data.get("category")??"");
- const sort=String(data.get("sort")??DEFAULT_QUERY.sort);
- const validSort=["title-asc","title-desc","code-asc","code-desc"];
- return {q,category,sort:validSort.includes(sort)?sort as CatalogQuery["sort"]:DEFAULT_QUERY.sort,page:q!==current.q||category!==current.category||sort!==current.sort?1:current.page};
+ const d=new FormData(form);const q=String(d.get("q")??"").trim();const category=String(d.get("category")??"");const sort=String(d.get("sort")??DEFAULT_QUERY.sort);
+ return {q,category,sort:isSort(sort)?sort:DEFAULT_QUERY.sort,page:q!==current.q||category!==current.category||sort!==current.sort?1:current.page};
 }
 export function fillFilterForm(form:HTMLFormElement,query:CatalogQuery):void{
- const q=form.elements.namedItem("q"); const category=form.elements.namedItem("category"); const sort=form.elements.namedItem("sort");
- if(q instanceof HTMLInputElement)q.value=query.q;
- if(category instanceof HTMLSelectElement)category.value=query.category;
- if(sort instanceof HTMLSelectElement)sort.value=query.sort;
+ const q=form.elements.namedItem("q");const c=form.elements.namedItem("category");const s=form.elements.namedItem("sort");
+ if(q instanceof HTMLInputElement)q.value=query.q;if(c instanceof HTMLSelectElement)c.value=query.category;if(s instanceof HTMLSelectElement)s.value=query.sort;
 }
