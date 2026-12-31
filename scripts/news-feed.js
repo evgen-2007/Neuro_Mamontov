@@ -107,7 +107,7 @@
         heading.textContent = article.title || "Нова публікація з неврології";
 
         const summary = document.createElement("p");
-        const abstract = (article.abstractText || "").replace(/\\s+/g, " ").trim();
+        const abstract = (article.abstractText || "").replace(/\s+/g, " ").trim();
         summary.textContent = abstract
             ? (abstract.length > 520 ? abstract.slice(0, 517).trimEnd() + "…" : abstract)
             : "Відкрийте оригінальну бібліографічну картку, щоб переглянути анотацію та відомості про дослідження.";
@@ -115,7 +115,7 @@
         const link = document.createElement("a");
         link.className = "news-link";
         link.href = article.doi
-            ? `https://doi.org/${article.doi.replace(/^https?:\\/\\/doi.org\\//i, "")}`
+            ? `https://doi.org/${article.doi.replace(/^https?:\/\/doi.org\//i, "")}`
             : article.pmid
                 ? `https://europepmc.org/article/MED/${encodeURIComponent(article.pmid)}`
                 : "https://europepmc.org/";
@@ -137,7 +137,7 @@
 
         const fresh = articles.filter(article => {
             const key = article.doi
-                ? `https://doi.org/${article.doi.replace(/^https?:\\/\\/doi.org\\//i, "").toLowerCase()}`
+                ? `https://doi.org/${article.doi.replace(/^https?:\/\/doi.org\//i, "").toLowerCase()}`
                 : article.pmid
                     ? `https://europepmc.org/article/med/${article.pmid}`
                     : (article.title || "").toLowerCase();
