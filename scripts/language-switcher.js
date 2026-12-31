@@ -3,7 +3,11 @@
 
   const LANGUAGE_KEY = 'neuro_guide_language';
   const FLAGS = { uk: 'Українська', en: 'English', pl: 'Polski' };
-  const FLAG_BASE = new URL('../assets/flags/', document.currentScript.src);
+  const FLAG_SVGS = {
+    uk: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="20" fill="#0057b8"/><rect y="20" width="60" height="20" fill="#ffd700"/></svg>',
+    en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="9"/><path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="14"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>',
+    pl: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#dc143c"/></svg>'
+  };
   let googleScriptRequested = false;
 
   function readLanguage() {
@@ -31,10 +35,13 @@
     if (!container) return;
     const flag = document.createElement('img');
     flag.className = 'language-flag';
-    flag.src = new URL((language in FLAGS ? language : 'uk') + '.svg', FLAG_BASE).href;
-    flag.alt = '';
+    const selected = language in FLAG_SVGS ? language : 'uk';
+    flag.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(FLAG_SVGS[selected]);
+    flag.alt = FLAGS[selected];
     flag.setAttribute('aria-hidden', 'true');
+    flag.loading = 'eager';
     container.replaceChildren(flag);
+    container.classList.add('has-language-flag');
   }
 
   function renderLanguage() {
@@ -50,32 +57,45 @@
   }
 
   function suppressGoogleBanner() {
-    document.querySelectorAll('iframe.goog-te-banner-frame, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt')
-      .forEach(function (element) { element.remove(); });
-    function keepAtTop(element, property) {
-      if (element.style.getPropertyValue(property) !== '0px' ||
-          element.style.getPropertyPriority(property) !== 'important') {
-        element.style.setProperty(property, '0px', 'important');
+    const banners = document.querySelectorAll(
+      'iframe.goog-te-banner-frame, iframe.skiptranslate, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt'
+    );
+    banners.forEach(function (element) {
+      element.style.setProperty('display', 'none', 'important');
+      element.style.setProperty('visibility', 'hidden', 'important');
+      element.style.setProperty('height', '0', 'important');
+      element.style.setProperty('width', '0', 'important');
+      const wrapper = element.closest('body > .skiptranslate');
+      if (wrapper) wrapper.remove();
+      else if (element.matches('iframe.goog-te-banner-frame, .goog-te-banner-frame')) element.remove();
+    });
+
+    document.querySelectorAll('body > .skiptranslate').forEach(function (wrapper) {
+      if (wrapper.querySelector('iframe.goog-te-banner-frame, iframe.skiptranslate, .goog-te-banner-frame')) {
+        wrapper.remove();
       }
-    }
+    });
+
     if (document.body) {
-      keepAtTop(document.body, 'top');
-      keepAtTop(document.body, 'margin-top');
+      document.body.style.setProperty('top', '0px', 'important');
+      document.body.style.setProperty('margin-top', '0px', 'important');
+      document.body.style.setProperty('position', 'static', 'important');
     }
-    keepAtTop(document.documentElement, 'top');
-    keepAtTop(document.documentElement, 'margin-top');
+    document.documentElement.style.setProperty('top', '0px', 'important');
+    document.documentElement.style.setProperty('margin-top', '0px', 'important');
   }
 
   function watchGoogleBanner() {
     suppressGoogleBanner();
-    const observer = new MutationObserver(suppressGoogleBanner);
+    const observer = new MutationObserver(function () {
+      suppressGoogleBanner();
+    });
     observer.observe(document.documentElement, {
       childList: true, subtree: true, attributes: true,
       attributeFilter: ['style', 'class']
     });
     window.addEventListener('load', suppressGoogleBanner);
-    window.setTimeout(suppressGoogleBanner, 500);
-    window.setTimeout(suppressGoogleBanner, 1500);
+    window.setInterval(suppressGoogleBanner, 700);
   }
 
   function initGoogleTranslate() {

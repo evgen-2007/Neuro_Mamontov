@@ -1904,3 +1904,48 @@ iframe.goog-te-banner-frame, .goog-te-banner-frame,
 #goog-gt-tt, .goog-te-menu-frame {
   display: none !important; visibility: hidden !important;
 }
+
+
+/* Мовні прапорці у вигляді компактних «стікерів» */
+.site-header .language-current .language-flag,
+.site-header .language-options button .language-flag {
+  display: block !important;
+  flex: 0 0 auto;
+  width: 30px !important;
+  height: 22px !important;
+  object-fit: cover;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 22%);
+}
+.site-header .language-options button .language-flag {
+  width: 27px !important;
+  height: 20px !important;
+  border-radius: 5px;
+}
+.site-header .language-current.has-language-flag {
+  line-height: 0;
+}
+.site-header .language-options button span.has-language-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  min-width: 30px;
+}
+/* Приховуємо не лише iframe Google Translate, а й його верхню обгортку */
+body > .skiptranslate,
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html, html body {
+  top: 0 !important;
+  margin-top: 0 !important;
+}
