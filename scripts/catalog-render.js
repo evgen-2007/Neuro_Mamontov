@@ -109,11 +109,11 @@ export function renderCatalogList(listEl, templateEl, items, state = {}) {
     listEl.replaceChildren();
 
     if (!Array.isArray(items) || items.length === 0) {
-        const emptyLi = document.createElement('li');
-        emptyLi.className = 'catalog-empty-state';
-        emptyLi.setAttribute('role', 'status');
-        emptyLi.textContent = 'За обраними критеріями позицій каталогу не знайдено.';
-        listEl.appendChild(emptyLi);
+        const emptyState = document.createElement('div');
+        emptyState.className = 'catalog-empty-state';
+        emptyState.setAttribute('role', 'status');
+        emptyState.textContent = 'За обраними критеріями позицій каталогу не знайдено.';
+        listEl.appendChild(emptyState);
         return;
     }
 
