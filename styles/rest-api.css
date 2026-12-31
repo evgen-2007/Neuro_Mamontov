@@ -14,7 +14,7 @@
 .rest-state button,.rest-catalog-panel button,.rest-details-panel button{padding:.65rem 1rem;border:0;border-radius:7px;background:#1e40af;color:#fff;font:inherit;cursor:pointer}
 .rest-skeleton{height:170px;min-height:150px;border-radius:10px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 37%,#e2e8f0 63%);background-size:400% 100%;animation:rest-shimmer 1.4s ease infinite}
 @keyframes rest-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
-body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-section>.catalog-grid{display:none}
+body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-section .catalog-grid{display:none}
 [data-rest-details] h1{color:#1e3a8a}
 [data-rest-details] li{margin:.6rem 0;line-height:1.55}
 [hidden]{display:none!important}
