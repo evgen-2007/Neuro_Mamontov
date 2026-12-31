@@ -184,6 +184,26 @@
     </nav>
 
     <main class="details-container">
+        <section data-rest-details class="rest-details-panel" aria-live="polite">
+            <p data-details-loading role="status">Завантаження матеріалу…</p>
+            <section data-details-content hidden>
+                <h1 data-details-title></h1>
+                <p data-details-code></p>
+                <p data-details-description></p>
+                <h2>Додаткова інформація</h2>
+                <ul data-details-aux></ul>
+                <p><a href="cerebrovascular.html">← Повернутися до каталогу</a></p>
+            </section>
+            <section data-details-not-found hidden role="status">
+                <h1>Матеріал не знайдено</h1>
+                <p>Запис із таким ідентифікатором відсутній у каталозі.</p>
+                <a href="cerebrovascular.html">Повернутися до каталогу</a>
+            </section>
+            <section data-details-error hidden role="alert">
+                <p data-details-error-text></p>
+                <button type="button" data-details-retry>Спробувати ще раз</button>
+            </section>
+        </section>
         <article>
             <h1>Ішемічний інсульт (Код МКХ-11: 8B11)</h1>
             <p>Гостре порушення мозкового кровообігу, зумовлене критичним зниженням або повним припиненням кровопостачання певної ділянки головного мозку з розвитком вогнищевого інфаркту мозкової тканини.</p>
@@ -270,5 +290,6 @@
 
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
+    <script type="module" src="scripts/rest-pages.js"></script>
 </body>
 </html>
