@@ -113,6 +113,11 @@
         // offline illustration can still open after a reload without internet.
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register(new URL('../service-worker.js', scriptUrl).href)
+                .then(() => navigator.serviceWorker.ready)
+                .then(registration => {
+                    const worker = registration.active || registration.waiting;
+                    if (worker) worker.postMessage({ type: 'CACHE_CURRENT_PAGE', url: window.location.href });
+                })
                 .catch(error => console.warn('Не вдалося зареєструвати офлайн-кеш:', error));
         }
     }
