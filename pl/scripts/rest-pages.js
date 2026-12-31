@@ -12,7 +12,7 @@ class ParseError extends Error {
   constructor(message, cause) { super(message, { cause }); this.name = "ParseError"; }
 }
 class NotFoundError extends Error {
-  constructor(id) { super("Матеріал не знайдено: " + id); this.id = id; this.name = "NotFoundError"; }
+  constructor(id) { super("Nie znaleziono materiału: " + id); this.id = id; this.name = "NotFoundError"; }
 }
 
 function isRecord(value) {
@@ -30,16 +30,16 @@ function isAuxiliary(value) {
 }
 function parseList(value, guard, label) {
   if (!Array.isArray(value) || !value.every(guard)) {
-    throw new ParseError("Сервер повернув некоректний список: " + label);
+    throw new ParseError("Serwer zwrócił nieprawidłową listę: " + label);
   }
   return value;
 }
 function parseOne(value, guard, label) {
-  if (!guard(value)) throw new ParseError("Сервер повернув некоректний запис: " + label);
+  if (!guard(value)) throw new ParseError("Serwer zwrócił nieprawidłowy rekord: " + label);
   return value;
 }
 function parseDatabase(value) {
-  if (!isRecord(value)) throw new ParseError("Файл локальних даних має неправильний формат");
+  if (!isRecord(value)) throw new ParseError("Plik danych lokalnych ma nieprawidłowy format");
   return {
     diseases: parseList(value.diseases, isDisease, "diseases"),
     auxiliary: parseList(value.auxiliary, isAuxiliary, "auxiliary")
@@ -56,7 +56,7 @@ const source = sourceFromLocation();
 function sleep(ms, signal) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
-      reject(signal.reason || new DOMException("Скасовано", "AbortError"));
+      reject(signal.reason || new DOMException("Anulowano", "AbortError"));
       return;
     }
     const timer = setTimeout(() => {
@@ -65,7 +65,7 @@ function sleep(ms, signal) {
     }, ms);
     const abort = () => {
       clearTimeout(timer);
-      reject(signal?.reason || new DOMException("Скасовано", "AbortError"));
+      reject(signal?.reason || new DOMException("Anulowano", "AbortError"));
     };
     signal?.addEventListener("abort", abort, { once: true });
   });
@@ -78,13 +78,13 @@ function isRetryable(error) {
 async function request(url, parentSignal) {
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     if (parentSignal?.aborted) {
-      throw parentSignal.reason || new DOMException("Скасовано", "AbortError");
+      throw parentSignal.reason || new DOMException("Anulowano", "AbortError");
     }
     const controller = new AbortController();
     const abortParent = () => controller.abort(parentSignal.reason);
     parentSignal?.addEventListener("abort", abortParent, { once: true });
     const timer = setTimeout(() => {
-      controller.abort(new DOMException("Час очікування минув", "TimeoutError"));
+      controller.abort(new DOMException("Przekroczono limit czasu", "TimeoutError"));
     }, TIMEOUT_MS);
 
     try {
@@ -96,7 +96,7 @@ async function request(url, parentSignal) {
         });
       } catch (error) {
         if (controller.signal.aborted) throw controller.signal.reason || error;
-        throw new NetworkError("Мережева помилка", error);
+        throw new NetworkError("Błąd sieci", error);
       }
       if (!response.ok) throw new HttpError(response.status);
 
@@ -105,12 +105,12 @@ async function request(url, parentSignal) {
         body = await response.text();
       } catch (error) {
         if (controller.signal.aborted) throw controller.signal.reason || error;
-        throw new NetworkError("Не вдалося прочитати відповідь сервера", error);
+        throw new NetworkError("Nie udało się odczytać odpowiedzi serwera", error);
       }
       try {
         return JSON.parse(body);
       } catch (error) {
-        throw new ParseError("Сервер повернув некоректний JSON", error);
+        throw new ParseError("Serwer zwrócił nieprawidłowy JSON", error);
       }
     } catch (error) {
       if (parentSignal?.aborted || attempt === 3 || !isRetryable(error)) throw error;
@@ -120,7 +120,7 @@ async function request(url, parentSignal) {
       parentSignal?.removeEventListener("abort", abortParent);
     }
   }
-  throw new Error("Недосяжний стан повтору");
+  throw new Error("Nieosiągalny stan ponowienia");
 }
 
 function normalizePath(value, base = SITE_ROOT) {
@@ -131,13 +131,13 @@ function normalizeQuery(value) {
   return value.trim().toLocaleLowerCase("uk-UA").replace(/\s+/g, " ");
 }
 function messageFor(error) {
-  if (error instanceof NotFoundError) return "Матеріал не знайдено.";
-  if (error instanceof NetworkError) return "Не вдалося зв’язатися із сервером.";
-  if (error instanceof HttpError && (error.status === 429 || error.status >= 500)) return "Сервер тимчасово недоступний.";
-  if (error instanceof DOMException && error.name === "TimeoutError") return "Час очікування відповіді минув.";
-  if (error instanceof ParseError) return "Сервер повернув дані неправильного формату.";
-  if (error instanceof HttpError) return "Помилка запиту (HTTP " + error.status + ").";
-  return "Не вдалося завантажити дані.";
+  if (error instanceof NotFoundError) return "Nie znaleziono materiału.";
+  if (error instanceof NetworkError) return "Nie udało się połączyć z serwerem.";
+  if (error instanceof HttpError && (error.status === 429 || error.status >= 500)) return "Serwer jest tymczasowo niedostępny.";
+  if (error instanceof DOMException && error.name === "TimeoutError") return "Przekroczono limit czasu odpowiedzi.";
+  if (error instanceof ParseError) return "Serwer zwrócił dane w nieprawidłowym formacie.";
+  if (error instanceof HttpError) return "Błąd żądania (HTTP " + error.status + ").";
+  return "Nie udało się załadować danych.";
 }
 
 async function createService() {
@@ -262,19 +262,19 @@ function createCatalogControls(root) {
   const field = document.createElement("div");
   field.className = "rest-catalog-search-field";
   const label = document.createElement("label");
-  label.textContent = "Пошук у каталозі";
+  label.textContent = "Szukaj w katalogu";
   const input = document.createElement("input");
   input.type = "search";
-  input.placeholder = "Назва, код МКХ-11 або ключове слово";
+  input.placeholder = "Nazwa, kod ICD-11 lub słowo kluczowe";
   input.autocomplete = "off";
-  input.setAttribute("aria-label", "Пошук захворювань за назвою, кодом або описом");
+  input.setAttribute("aria-label", "Szukaj chorób według nazwy, kodu lub opisu");
   label.htmlFor = "restCatalogSearch";
   input.id = "restCatalogSearch";
   field.append(label, input);
 
   const clearButton = document.createElement("button");
   clearButton.type = "button";
-  clearButton.textContent = "Очистити пошук";
+  clearButton.textContent = "Wyczyść wyszukiwanie";
   clearButton.hidden = true;
   toolbar.append(field, clearButton);
 
@@ -286,7 +286,7 @@ function createCatalogControls(root) {
   const message = document.createElement("span");
   const retryButton = document.createElement("button");
   retryButton.type = "button";
-  retryButton.textContent = "Повторити";
+  retryButton.textContent = "Ponów";
   retryButton.hidden = true;
   status.append(message, retryButton);
 
@@ -369,7 +369,7 @@ async function initCatalog(root, service) {
       root.dataset.restCatalogSource = source;
 
       if (visibleCount === 0 && normalized) {
-        showStatus("За запитом «" + query.trim() + "» нічого не знайдено.", "empty");
+        showStatus("Nie znaleziono wyników dla „" + query.trim() + "”.", "empty");
       } else {
         controls.status.hidden = true;
         controls.clearButton.hidden = !normalized;
@@ -380,7 +380,7 @@ async function initCatalog(root, service) {
       root.setAttribute("aria-busy", "false");
       root.dataset.restCatalogFallback = "true";
       cards.forEach(card => { card.hidden = false; });
-      showStatus(messageFor(error) + " Показано повний локальний каталог.", "error");
+      showStatus(messageFor(error) + " Wyświetlono pełny katalog lokalny.", "error");
     }
   }
 
@@ -416,7 +416,7 @@ async function initDetails(root, service) {
       const disease = await service.one(id);
       const articleUrl = new URL(disease.url, SITE_ROOT);
       if (articleUrl.origin !== location.origin) {
-        throw new Error("Посилання на матеріал має вести на цей самий сайт.");
+        throw new Error("Link do materiału musi prowadzić do tej samej witryny.");
       }
       location.replace(articleUrl.href);
     } catch (error) {
@@ -446,7 +446,7 @@ function renderAuxiliary(article, records) {
   panel.className = "rest-auxiliary-panel";
   panel.dataset.restAuxiliary = "true";
   const heading = document.createElement("h2");
-  heading.textContent = "Додаткова інформація";
+  heading.textContent = "Dodatkowe informacje";
   panel.replaceChildren(heading);
 
   for (const record of records) {
@@ -474,19 +474,19 @@ async function syncExistingDetailPage(service) {
     article.dataset.restRecordLoaded = "true";
 
     const codeBadge = [...article.querySelectorAll("span")].find(node =>
-      node.textContent.trim().startsWith("МКХ-11:")
+      node.textContent.trim().startsWith("ICD-11:")
     );
-    if (codeBadge && disease.code) codeBadge.textContent = "МКХ-11: " + disease.code;
+    if (codeBadge && disease.code) codeBadge.textContent = "ICD-11: " + disease.code;
 
     try {
       addCatalogStyles();
       const auxiliary = await service.auxiliary(disease.id);
       renderAuxiliary(article, auxiliary);
     } catch (error) {
-      console.warn("Додаткові матеріали REST тимчасово недоступні:", error);
+      console.warn("Dodatkowe materiały REST są tymczasowo niedostępne:", error);
     }
   } catch (error) {
-    console.warn("Не вдалося синхронізувати метадані REST; збережену статтю залишено без змін:", error);
+    console.warn("Nie udało się zsynchronizować metadanych REST; zapisany artykuł pozostawiono bez zmian:", error);
   }
 }
 
