@@ -20,3 +20,6 @@ body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-s
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rest-skeleton{animation:none;background:#e2e8f0}}
 @media(max-width:600px){.rest-catalog-panel,.rest-details-panel{padding:1rem}.rest-skeleton{height:150px}}
+
+.rest-code-note{display:block;margin-top:.55rem;color:#64748b;font-size:.85rem;font-weight:400;line-height:1.5}
+.rest-details-panel .rest-code-note{font-size:.95rem}
