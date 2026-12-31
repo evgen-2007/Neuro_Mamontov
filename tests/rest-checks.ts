@@ -1,4 +1,4 @@
-import { createHttpService, buildUrl, buildSearchParams } from "../src/http-service.js";
+import { createHttpService, buildUrl, buildSearchParams, type FetchFn } from "../src/http-service.js";
 import { HttpError, NetworkError, NotFoundError, ParseError } from "../src/errors.js";
 import { retry, backoffDelay, isRetryable } from "../src/retry.js";
 import { toListState, describeError } from "../src/load-state.js";
@@ -7,9 +7,10 @@ import type { Disease } from "../src/types/disease.js";
 
 function assert(condition: boolean, message: string): void { if (!condition) throw new Error("Assertion failed: " + message); }
 const fixture: Disease = { id:"test", url:"/test.html", title:"Тест", code:"T01", category:"Тестова", sectionUrl:"/", text:"Тестова хвороба", rawText:"Опис" };
-function fakeFetch(handler: (url: URL, count: number) => Response | Promise<Response>): { fetch: typeof fetch; calls: number } {
+function fakeFetch(handler: (url: URL, count: number) => Response | Promise<Response>): { fetch: FetchFn; calls: number } {
  let calls = 0;
- return { fetch: (async (input: RequestInfo | URL) => { calls += 1; return handler(new URL(input.toString()), calls); }) as typeof fetch, get calls(){return calls;} };
+ const mock: FetchFn = async (input: RequestInfo | URL) => { calls += 1; return handler(new URL(input.toString()), calls); };
+ return { fetch: mock, get calls(){return calls;} };
 }
 async function expectError<T extends Error>(promise: Promise<unknown>, type: new (...args: never[]) => T, check: (error: T) => boolean): Promise<void> {
  try { await promise; } catch (error: unknown) { assert(error instanceof type && check(error), "очікувана помилка " + type.name); return; }
