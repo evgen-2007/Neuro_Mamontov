@@ -138,7 +138,7 @@
     ];
 
     function safeText(value) {
-        return String(value || "").replace(/\s+/g, " ").trim();
+        return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     }
 
     function makeCard(item) {
