@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
-    "checks": "npm run build && node build/src/checks.js",
+    "checks": "npm run build && node build/tests/checks.js && node build/tests/rest-checks.js",
     "api": "json-server api/db.json --host 0.0.0.0 --port 3000"
   },
   "devDependencies": {
