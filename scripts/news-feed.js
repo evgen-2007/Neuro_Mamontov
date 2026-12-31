@@ -107,7 +107,7 @@
         heading.textContent = article.title || "Нова публікація з неврології";
 
         const summary = document.createElement("p");
-        const abstract = (article.abstractText || "").replace(/\s+/g, " ").trim();
+        const abstract = (article.abstractText || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
         summary.textContent = abstract
             ? (abstract.length > 520 ? abstract.slice(0, 517).trimEnd() + "…" : abstract)
             : "Відкрийте оригінальну бібліографічну картку, щоб переглянути анотацію та відомості про дослідження.";
