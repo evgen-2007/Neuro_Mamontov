@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'neuro-guide-offline-v2';
+const CACHE_NAME = 'neuro-guide-offline-v3';
 const CORE_FILES = [
     './',
     './index.html',
@@ -34,6 +34,18 @@ self.addEventListener('fetch', event => {
 
     // This request deliberately bypasses the offline cache: it checks that
     // the hosted site is genuinely reachable, not merely that a cached file exists.
+    // Media requests (especially MP4/Range requests) must bypass Cache Storage.
+    // Cache.put() rejects partial 206 responses, which previously caused the
+    // catch block below to replace a valid video response with 503 Offline.
+    if (
+        request.destination === 'video' ||
+        request.destination === 'audio' ||
+        /\\.(mp4|webm|ogg|mp3|m4a|wav)$/i.test(url.pathname)
+    ) {
+        event.respondWith(fetch(request));
+        return;
+    }
+
     if (url.searchParams.has('__connection_check')) {
         event.respondWith(fetch(request, { cache: 'no-store' }));
         return;
