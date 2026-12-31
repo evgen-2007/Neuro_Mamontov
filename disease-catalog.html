@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Асинхронний каталог неврологічних захворювань за МКХ-11">
+  <title>Каталог захворювань — НейроДовідник</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <style>
+    .async-catalog { max-width: 1200px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+    .catalog-toolbar { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin:1.5rem 0; }
+    .catalog-toolbar label { display:grid; gap:.4rem; font-weight:600; }
+    .catalog-toolbar input,.catalog-toolbar select { width:100%; padding:.7rem .8rem; border:1px solid var(--border-subtle,#cbd5e1); border-radius:8px; background:var(--bg-surface,#fff); color:inherit; }
+    .catalog-status { min-height:1.5rem; margin:.75rem 0; color:var(--text-secondary,#475569); }
+    #catalogList[aria-busy="true"] { opacity:.6; }
+    .catalog-actions { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+    .catalog-actions button { padding:.7rem 1rem; border:1px solid var(--border-subtle,#cbd5e1); border-radius:8px; cursor:pointer; }
+    .review-card { border:1px solid var(--border-subtle,#cbd5e1); border-radius:10px; padding:1rem; margin:.75rem 0; }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-link"><img src="logo.png" alt="Логотип НейроДовідник" class="site-logo"><span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span></a>
+      <nav class="site-nav" aria-label="Основне меню"><ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="classifications.html">Класифікації</a></li>
+        <li><a href="disease-catalog.html" aria-current="page">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main class="async-catalog">
+    <nav aria-label="Хлібні крихти"><a href="classifications.html">← До класифікацій</a></nav>
+    <h1>Каталог неврологічних захворювань</h1>
+    <p>Асинхронне завантаження довідкових позицій за МКХ-11. Пошук виконується сервісом, фільтри й сортування — локально.</p>
+    <div class="catalog-toolbar">
+      <label for="diseaseSearch">Пошук за назвою, кодом або категорією
+        <input id="diseaseSearch" type="search" placeholder="Наприклад, інсульт або 8B11" autocomplete="off">
+      </label>
+      <label for="categoryFilter">Категорія
+        <select id="categoryFilter"><option value="all">Усі категорії</option>
+          <option>Цереброваскулярні захворювання</option>
+          <option>Нейродегенеративні захворювання</option>
+          <option>Демієлінізуючі захворювання ЦНС</option>
+          <option>Розлади з головним болем та епілепсія</option>
+          <option>Інфекційні захворювання нервової системи</option>
+        </select>
+      </label>
+      <label for="sortFilter">Сортування
+        <select id="sortFilter">
+          <option value="title-asc">Назва: А–Я</option>
+          <option value="title-desc">Назва: Я–А</option>
+          <option value="cases-desc">За кількістю випадків: спадання</option>
+          <option value="cases-asc">За кількістю випадків: зростання</option>
+        </select>
+      </label>
+    </div>
+    <div class="catalog-actions">
+      <button type="button" id="resetFilters">Скинути фільтри</button>
+      <span>У вибраному: <strong id="favoritesCount" aria-live="polite">0</strong></span>
+    </div>
+    <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite">Завантаження…</p>
+    <div id="catalogList" class="catalog-grid" aria-busy="true"></div>
+  </main>
+  <footer><p>&copy; 2026 НейроДовідник (МКХ-11)</p></footer>
+  <template id="catalogCardTemplate">
+    <article class="card" data-catalog-card>
+      <img data-field="image" src="" alt="">
+      <div class="card-content">
+        <h2><a data-field="title-link" href="detail.html"></a></h2>
+        <p data-field="icd"></p><p data-field="category"></p>
+        <p data-field="summary"></p>
+        <p>Випадки: <strong data-field="cases"></strong></p>
+        <p>Орієнтовна вартість: <strong data-field="cost"></strong></p>
+        <time data-field="updatedAt"></time>
+        <p data-field="description" hidden></p>
+        <div class="catalog-actions">
+          <button type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+          <button type="button" data-action="toggle-favorite" aria-pressed="false">☆ У вибране</button>
+        </div>
+      </div>
+    </article>
+  </template>
+  <script type="module" src="scripts/async/catalog-page.js"></script>
+</body>
+</html>
