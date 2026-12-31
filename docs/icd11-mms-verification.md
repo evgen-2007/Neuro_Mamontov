@@ -2,8 +2,8 @@
 
 Перевірку виконано за структурою ICD-11 MMS (реліз, що відображається в довіднику джерел — 2026-01). Для медичного використання слід повторно перевіряти код у браузері ВООЗ, оскільки код залежить від уточненого діагнозу, збудника, підтипу та правил посткоординації.
 
-- [Офіційний браузер ВООЗ ICD-11 MMS](https://icd.who.int/browse/2025-01/mms/en)
-- [Довідник WHO ICD-11 Reference Guide](https://icdcdn.who.int/icd11referenceguide/en-2025-01/refguide.pdf)
+- [Офіційний браузер ВООЗ ICD-11 MMS](https://icd.who.int/browse/2026-01/mms/en)
+- [Довідник WHO ICD-11 Reference Guide](https://icdcdn.who.int/icd11referenceguide/en-2026-01/refguide.pdf)
 
 ## Виправлені та підтверджені коди
 
