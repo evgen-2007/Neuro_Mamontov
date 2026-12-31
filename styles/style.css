@@ -800,50 +800,7 @@
         background-color: #93c5fd;
     }
 
-    @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-            --bg-page: #0b1120;
-            --bg-surface: #111827;
-            --bg-muted: #1e293b;
-            --bg-elevated: #172554;
 
-            --text-primary: #f1f5f9;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --text-inverse: #0f172a;
-
-            --accent-primary: #60a5fa;
-            --accent-primary-hover: #93c5fd;
-            --accent-soft: #1e3a8a;
-            --accent-badge-bg: rgba(56, 189, 248, 0.16);
-            --accent-badge-text: #7dd3fc;
-
-            --danger-bg: rgba(220, 38, 38, 0.16);
-            --danger-border: #f87171;
-            --danger-text: #fecaca;
-
-            --border-subtle: #334155;
-            --border-strong: #475569;
-            --header-bg: #020617;
-            --header-border: rgba(148, 163, 184, 0.22);
-            --header-text: #f8fafc;
-            --header-link: #e2e8f0;
-            --focus-ring: #93c5fd;
-            --focus-ring-offset: #0b1120;
-
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-            --shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.6);
-        }
-
-        :root:not([data-theme="light"]) .submit-btn {
-            color: #090d16;
-            background-color: #60a5fa;
-        }
-
-        :root:not([data-theme="light"]) .submit-btn:hover {
-            background-color: #93c5fd;
-        }
-    }
 
     .theme-toggle-btn {
         display: inline-flex;
@@ -920,23 +877,7 @@
         cursor: pointer;
     }
 
-    @media (max-width: 640px) {
-        main {
-            padding: 1.25rem 1rem 2.25rem;
-        }
 
-        .hero-banner,
-        .detail-article,
-        .form-container-card,
-        .contact-card {
-            padding: 1.2rem 1rem;
-        }
-
-        .submit-btn {
-            width: 100%;
-            text-align: center;
-        }
-    }
 }
 
 /* =========================================================
@@ -1159,15 +1100,7 @@
     gap: 0.45rem;
 }
 
-@media (max-width: 768px) {
-    .site-header .header-container {
-        padding: 0.75rem 1rem;
-    }
 
-    .site-header .header-search {
-        flex: 1 1 100%;
-    }
-}
 
 /* =========================================================
    ТЕМНА ТЕМА ДЛЯ КАРТОК, ПРИМІТОК ТА SCC-БЛОКІВ
@@ -1294,117 +1227,7 @@
 }
 
 /* Підтримка системної темної теми, якщо тема явно не задана як light */
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]),
-    :root:not([data-theme="light"]) body {
-        background-color: #0b1120;
-        color: #ffffff;
-    }
 
-    :root:not([data-theme="light"]) :is(
-        .home-panel,
-        .card,
-        .group-card,
-        .category-card,
-        .content-card,
-        .detail-article,
-        .detail-card,
-        .diagnosis-card,
-        .info-card,
-        .scc,
-        .scc-card,
-        .scc-box,
-        .scc-section,
-        [class*="scc"],
-        .form-container-card,
-        .contact-card,
-        .definition-list,
-        .faq-item,
-        .breadcrumb-nav,
-        .breadcrumbs,
-        .table-responsive,
-        .table-wrapper,
-        .media-box,
-        .about-content,
-        .page-toc
-    ) {
-        background-color: #111827;
-        color: #ffffff;
-        border-color: #334155;
-    }
-
-    :root:not([data-theme="light"]) :is(
-        .scc,
-        .scc-card,
-        .scc-box,
-        .scc-section,
-        [class*="scc"]
-    ) :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, span, strong, code) {
-        color: #ffffff;
-    }
-
-    :root:not([data-theme="light"]) :is(
-        .scc,
-        .scc-card,
-        .scc-box,
-        .scc-section,
-        [class*="scc"]
-    ) a {
-        color: #93c5fd;
-    }
-
-    :root:not([data-theme="light"]) :is(
-        .callout-box,
-        .note-box,
-        .coding-note,
-        .info-box,
-        .ref-callout,
-        [class*="note"],
-        [class*="callout"]
-    ):not(.callout-alert) {
-        background-color: #162232;
-        color: #ffffff;
-    }
-
-    :root:not([data-theme="light"]) :is(
-        .callout-box,
-        .note-box,
-        .coding-note,
-        .info-box,
-        .ref-callout,
-        [class*="note"],
-        [class*="callout"]
-    ):not(.callout-alert) :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, code) {
-        color: #ffffff;
-    }
-
-    :root:not([data-theme="light"]) :is(
-        .card-stats,
-        .card-stat,
-        .stat-box,
-        .stats-box,
-        [class*="stat"]
-    ) {
-        background-color: #1e293b;
-        color: #ffffff;
-        border-color: #3b82f6;
-    }
-
-    :root:not([data-theme="light"]) :is(
-        .icd-badge,
-        [class*="badge"]:not(.hero-badge)
-    ) {
-        background-color: #1e3a8a;
-        color: #ffffff;
-        border-color: #3b82f6;
-        text-decoration: none;
-    }
-
-    :root:not([data-theme="light"]) .filter-chip label {
-        border-color: var(--border-strong);
-        color: var(--text-primary);
-    }
-}
 
 
 /* Адаптивність (mobile first).
