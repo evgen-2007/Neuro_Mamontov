@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
       - name: Install Nu HTML Checker client
         run: python -m pip install html5validator
-      - name: Validate project HTML and CSS
+      - name: Validate project HTML
         shell: bash
         run: |
           set +e
