@@ -44,6 +44,19 @@
             <section class="catalog-section">
                 <h1 style="color: #1e293b; margin-bottom: 10px;">Цереброваскулярні захворювання (МКХ-11)</h1>
                 <p style="color: #64748b; margin-bottom: 30px;">Систематизований каталог нозологій за міжнародною класифікацією (МКХ-11 MMS), розділений за клінічними категоріями.</p>
+                <section class="rest-catalog-panel" data-rest-catalog aria-labelledby="rest-catalog-title">
+                    <h2 id="rest-catalog-title">Каталог захворювань</h2>
+                    <label for="rest-catalog-search">Пошук за назвою, кодом або категорією</label>
+                    <input id="rest-catalog-search" data-rest-search type="search" autocomplete="off" placeholder="Наприклад, інсульт або 8B11">
+                    <p class="rest-source-note">Джерело даних: <span>локальний REST API або імітація</span></p>
+                    <div data-rest-list class="rest-catalog-grid" aria-live="polite" aria-busy="true"></div>
+                    <div data-rest-empty hidden class="rest-state" role="status">
+                        <p data-rest-empty-text></p><button type="button" data-rest-reset>Скинути фільтри</button>
+                    </div>
+                    <div data-rest-error hidden class="rest-state" role="alert">
+                        <p data-rest-error-text></p><button type="button" data-rest-retry>Спробувати ще раз</button>
+                    </div>
+                </section>
 
                 <!-- БЛОК 1: Гострі порушення мозкового кровообігу -->
                 <h2 style="color: #1e3a8a; font-size: 22px; margin-top: 40px; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">1. Гострі порушення мозкового кровообігу (Гострі інсульти та ТІА)</h2>
@@ -231,5 +244,6 @@
 
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
+    <script type="module" src="scripts/rest-pages.js"></script>
 </body>
 </html>
