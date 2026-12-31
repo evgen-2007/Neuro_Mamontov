@@ -102,7 +102,9 @@ async function initCatalog(root, service) {
     const run = ++currentRun; controller?.abort(); controller = new AbortController();
     empty.hidden = true; errorBox.hidden = true; makeSkeletons(list);
     try {
-      const items = await service.list(query, controller.signal);
+      const fetchedItems = await service.list(query, controller.signal);
+      const sectionUrl = root.dataset.restCategory || "";
+      const items = sectionUrl ? fetchedItems.filter(item => item.sectionUrl === sectionUrl) : fetchedItems;
       if (run !== currentRun) return;
       if (!items.length) { list.replaceChildren(); list.setAttribute("aria-busy","false"); empty.hidden = false; root.querySelector("[data-rest-empty-text]").textContent = query ? "За запитом «" + query + "» нічого не знайдено." : "Каталог порожній."; return; }
       renderList(list, items);
