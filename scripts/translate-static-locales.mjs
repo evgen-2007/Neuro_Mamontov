@@ -6,34 +6,71 @@ const LOCALES = ["en", "pl"];
 const CYRILLIC = /[\u0400-\u04FF]/;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const LIBRE_ENDPOINTS = [
+  "https://libretranslate.de/translate",
+  "https://translate.mentality.rip/translate",
+  "https://translate.argosopentech.com/translate",
+  "https://translate.api.skitzen.com/translate",
+  "https://trans.zillyhuhn.com/translate",
+  "https://libretranslate.esmailelbob.xyz/translate",
+  "https://libretranslate.pussthecat.org/translate",
+  "https://translate.foxhaven.cyou/translate",
+  "https://lt.psf.lt/translate",
+  "https://translate.lotigara.ru/translate"
+];
+let activeLibreEndpoint = null;
+
 async function translateText(text, target) {
   if (!CYRILLIC.test(text)) return text;
-  const url = new URL("https://translate.googleapis.com/translate_a/single");
-  url.searchParams.set("client", "gtx");
-  url.searchParams.set("sl", "uk");
-  url.searchParams.set("tl", target);
-  url.searchParams.set("dt", "t");
-  url.searchParams.set("q", text);
-
+  const candidates = activeLibreEndpoint
+    ? [activeLibreEndpoint, ...LIBRE_ENDPOINTS.filter((endpoint) => endpoint !== activeLibreEndpoint)]
+    : LIBRE_ENDPOINTS;
   let lastError;
-  for (let attempt = 0; attempt < 4; attempt++) {
+
+  for (const endpoint of candidates) {
     try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ q: text, source: "uk", target, format: "text" })
+      });
+      if (!response.ok) throw new Error(endpoint + " returned HTTP " + response.status);
+      const data = await response.json();
+      if (!data.translatedText) throw new Error(endpoint + " returned no translatedText");
+      activeLibreEndpoint = endpoint;
+      return data.translatedText;
+    } catch (error) {
+      lastError = error;
+      await sleep(250);
+    }
+  }
+
+  for (const endpoint of [
+    "https://translate.google.com/translate_a/single",
+    "https://translate.googleapis.com/translate_a/single"
+  ]) {
+    try {
+      const url = new URL(endpoint);
+      url.searchParams.set("client", "gtx");
+      url.searchParams.set("sl", "uk");
+      url.searchParams.set("tl", target);
+      url.searchParams.set("dt", "t");
+      url.searchParams.set("q", text);
       const response = await fetch(url, {
         headers: { "User-Agent": "Mozilla/5.0 NeuroGuide-static-localisation/1.0" }
       });
-      if (!response.ok) { const error = new Error("Translation service returned HTTP " + response.status); error.status = response.status; throw error; }
+      if (!response.ok) throw new Error(endpoint + " returned HTTP " + response.status);
       const data = await response.json();
       const translated = Array.isArray(data[0])
         ? data[0].map((part) => part[0] || "").join("")
         : "";
-      if (!translated) throw new Error("Translation service returned an empty result");
+      if (!translated) throw new Error(endpoint + " returned an empty result");
       return translated;
     } catch (error) {
       lastError = error;
-      await sleep(error.status === 429 ? 15000 * (attempt + 1) : 1000 * (attempt + 1));
     }
   }
-  throw lastError || new Error("Translation failed");
+  throw lastError || new Error("All translation providers failed");
 }
 
 async function translateMany(values, target) {
