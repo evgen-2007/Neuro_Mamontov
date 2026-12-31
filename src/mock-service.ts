@@ -37,17 +37,17 @@ export function createMockService(diseases: readonly Disease[], options: MockOpt
   return {
     async getDiseases(signal?: AbortSignal): Promise<Disease[]> {
       await beforeRequest(signal);
-      return parseList(JSON.parse(JSON.stringify(diseases)) as unknown, isDisease);
+      return parseList(JSON.parse(JSON.stringify(diseases)), isDisease);
     },
     async getDisease(id: string, signal?: AbortSignal): Promise<Disease> {
       await beforeRequest(signal);
       const found = diseases.find(item => item.id === id || item.url === id);
       if (!found) throw new NotFoundError(id);
-      return parseOne(JSON.parse(JSON.stringify(found)) as unknown, isDisease);
+      return parseOne(JSON.parse(JSON.stringify(found)), isDisease);
     },
     async getDiseasesByCategory(category: string, signal?: AbortSignal): Promise<Disease[]> {
       await beforeRequest(signal);
-      return parseList(JSON.parse(JSON.stringify(diseases.filter(item => item.category === category))) as unknown, isDisease);
+      return parseList(JSON.parse(JSON.stringify(diseases.filter(item => item.category === category))), isDisease);
     },
     async searchDiseases(query: string, signal?: AbortSignal): Promise<Disease[]> {
       await beforeRequest(signal);
@@ -55,7 +55,7 @@ export function createMockService(diseases: readonly Disease[], options: MockOpt
       const found = normalized ? diseases.filter(item =>
         [item.title, item.code, item.category, item.text].some(value => value.toLocaleLowerCase("uk-UA").includes(normalized))
       ) : diseases;
-      return parseList(JSON.parse(JSON.stringify(found)) as unknown, isDisease);
+      return parseList(JSON.parse(JSON.stringify(found)), isDisease);
     }
   };
 }
