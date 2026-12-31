@@ -2,7 +2,7 @@ name: Async disease service checks
 
 on:
   push:
-    branches: [async-disease-service]
+    branches: [async-disease-service, rest-api-disease-catalog]
   pull_request:
     branches: [main]
 
