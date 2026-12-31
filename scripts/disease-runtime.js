@@ -1,5 +1,6 @@
 const API_BASE="http://localhost:3000/";
 const LOCAL=location.hostname==="localhost"||location.hostname==="127.0.0.1";
+class NotFoundError extends Error{constructor(id){super("Позицію не знайдено");this.name="NotFoundError";this.id=id;}}
 function isRecord(value){return typeof value==="object"&&value!==null&&!Array.isArray(value);}
 function isDisease(value){return isRecord(value)&&(typeof value.id==="string"||typeof value.id==="number")&&["url","title","code","category","sectionUrl","text","rawText"].every(key=>typeof value[key]==="string");}
 function clone(value){return structuredClone(value);}
@@ -24,13 +25,13 @@ async function request(url,init={},read=true){
  throw last;
 }
 export function createHttpService(){
- async function getDisease(id,signal){let response;try{response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{signal});}catch(error){if(error&&error.status===404)throw new Error("Позицію не знайдено");throw error;}const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь сервера");return {...value,id:String(value.id)};}
+ async function getDisease(id,signal){let response;try{response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{signal});}catch(error){if(error&&error.status===404)throw new NotFoundError(id);throw error;}const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь сервера");return {...value,id:String(value.id)};}
  return {
   async getDiseases(){const response=await request(buildUrl("diseases"));const value=await response.json();if(!Array.isArray(value)||!value.every(isDisease))throw new Error("Некоректний список захворювань");return value.map(item=>({...item,id:String(item.id)}));},
   getDisease:getDisease,
   async getPage(query,signal){const url=buildUrl("diseases");makeParams(query).forEach((value,key)=>url.searchParams.set(key,value));const response=await request(url,{signal});const value=await response.json();if(!Array.isArray(value))throw new Error("Некоректна сторінка каталогу");const total=Number(response.headers.get("X-Total-Count")??0);const totalPages=Math.max(1,Math.ceil(total/6));return {data:value.filter(isDisease).map(item=>({...item,id:String(item.id)})),page:Math.min(query.page,totalPages),perPage:6,total,totalPages};},
   async createItem(item){const response=await request(buildUrl("diseases"),{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(item)},false);if(!response.ok)throw new Error("Не вдалося додати позицію (HTTP "+response.status+")");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь POST");return {...value,id:String(value.id)};},
-  async updateItem(id,patch){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"PATCH",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(patch)},false);if(response.status===404)throw new Error("Позицію не знайдено");if(!response.ok)throw new Error("Не вдалося оновити позицію (HTTP "+response.status+")");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь PATCH");return {...value,id:String(value.id)};},
+  async updateItem(id,patch){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"PATCH",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(patch)},false);if(response.status===404)throw new NotFoundError(id);if(!response.ok)throw new Error("Не вдалося оновити позицію (HTTP "+response.status+")");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь PATCH");return {...value,id:String(value.id)};},
   async deleteItem(id){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"DELETE"},false);if(response.status===404)throw new Error("Позицію не знайдено");if(!response.ok)throw new Error("Не вдалося видалити позицію (HTTP "+response.status+")");}
  };
 }
@@ -47,7 +48,7 @@ export function createMockService(seed){
  };
 }
 export function describeError(error){
- if(error&&error.message==="Позицію не знайдено")return "Позицію не знайдено.";
+ if(error instanceof NotFoundError||error&&error.name==="NotFoundError")return "Позицію не знайдено.";
  if(error&&Number(error.status)===404)return "Позицію не знайдено.";
  if(error&&Number(error.status)>=500||error&&Number(error.status)===429)return "Сервер тимчасово недоступний. Спробуйте пізніше.";
  if(error instanceof TypeError||error&&error.name==="TimeoutError")return "Не вдалося зв’язатися із сервером. Перевірте підключення.";
