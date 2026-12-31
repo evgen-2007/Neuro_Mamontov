@@ -34,11 +34,11 @@ export function createHttpService(fetchFn:FetchFn=fetch,base=API_BASE_URL,timeou
   if(response.status===404)throw new NotFoundError(id);return response;
  }
  return {
-  async getDiseases(signal){return parseResponse(await send(buildUrl(root,"diseases"),"GET",undefined,signal),isList);},
+  async getDiseases(signal){const items=await parseResponse(await send(buildUrl(root,"diseases"),"GET",undefined,signal),isList);return items.map(item=>({...item,id:String(item.id)}));},
   async getDisease(id,signal){const value=await parseResponse(await byId(id,"GET",undefined,signal),isDisease);return {...value,id:String(value.id)};},
-  async getDiseasesByCategory(category,signal){const u=buildUrl(root,"diseases");u.searchParams.set("category",category);return parseResponse(await send(u,"GET",undefined,signal),isList);},
-  async searchDiseases(query,signal){const u=buildUrl(root,"diseases");buildSearchParams(query).forEach((v,k)=>u.searchParams.set(k,v));return parseResponse(await send(u,"GET",undefined,signal),isList);},
-  async getPage(query:CatalogQuery,signal):Promise<Page<Disease>>{const u=buildUrl(root,"diseases");buildCatalogParams(query).forEach((v,k)=>u.searchParams.set(k,v));const response=await send(u,"GET",undefined,signal);let value:unknown;try{value=await response.json();}catch(error:unknown){throw new ParseError("Некоректний JSON",{cause:error});}const total=Number(response.headers.get("X-Total-Count")??0);return parsePageResponse(value,isDisease,query.page,6,total);},
+  async getDiseasesByCategory(category,signal){const u=buildUrl(root,"diseases");u.searchParams.set("category",category);const items=await parseResponse(await send(u,"GET",undefined,signal),isList);return items.map(item=>({...item,id:String(item.id)}));},
+  async searchDiseases(query,signal){const u=buildUrl(root,"diseases");buildSearchParams(query).forEach((v,k)=>u.searchParams.set(k,v));const items=await parseResponse(await send(u,"GET",undefined,signal),isList);return items.map(item=>({...item,id:String(item.id)}));},
+  async getPage(query:CatalogQuery,signal):Promise<Page<Disease>>{const u=buildUrl(root,"diseases");buildCatalogParams(query).forEach((v,k)=>u.searchParams.set(k,v));const response=await send(u,"GET",undefined,signal);let value:unknown;try{value=await response.json();}catch(error:unknown){throw new ParseError("Некоректний JSON",{cause:error});}const total=Number(response.headers.get("X-Total-Count")??0);const page=parsePageResponse(value,isDisease,query.page,6,total);return {...page,data:page.data.map(item=>({...item,id:String(item.id)}))};},
   async createItem(item:NewDisease,signal){const value=await parseResponse(await send(buildUrl(root,"diseases"),"POST",item,signal),isDisease);return {...value,id:String(value.id)};},
   async updateItem(id,patch:DiseasePatch,signal){const value=await parseResponse(await byId(id,"PATCH",patch,signal),isDisease);return {...value,id:String(value.id)};},
   async deleteItem(id,signal){const response=await byId(id,"DELETE",undefined,signal);if(!response.ok)throw new HttpError(response.status);}

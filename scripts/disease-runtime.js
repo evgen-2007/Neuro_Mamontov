@@ -46,6 +46,13 @@ export function createMockService(seed){
   async deleteItem(id){find(id);items=items.filter(item=>String(item.id)!==String(id));}
  };
 }
+export function describeError(error){
+ if(error&&error.message==="Позицію не знайдено")return "Позицію не знайдено.";
+ if(error&&Number(error.status)===404)return "Позицію не знайдено.";
+ if(error&&Number(error.status)>=500||error&&Number(error.status)===429)return "Сервер тимчасово недоступний. Спробуйте пізніше.";
+ if(error instanceof TypeError||error&&error.name==="TimeoutError")return "Не вдалося зв’язатися із сервером. Перевірте підключення.";
+ return "Не вдалося виконати операцію. Перевірте дані та спробуйте ще раз.";
+}
 export async function createCatalogService(){
  const response=await fetch("api/db.seed.json");if(!response.ok)throw new Error("Не вдалося завантажити початковий каталог");
  const data=await response.json();const seed=Array.isArray(data.diseases)?data.diseases:[];
