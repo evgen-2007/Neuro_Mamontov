@@ -1,16 +1,18 @@
 import { NotFoundError } from "./errors.js";
+
 export async function loadDetails(service, id, signal) {
-  const [diseaseResult, reviewsResult] = await Promise.allSettled([
+  const [diseaseResult, listResult] = await Promise.allSettled([
     service.getDisease(id, signal),
-    service.getReviews(id, signal)
+    service.getDiseases(signal)
   ]);
   if (diseaseResult.status === "rejected") {
     if (diseaseResult.reason instanceof NotFoundError) throw diseaseResult.reason;
     throw diseaseResult.reason;
   }
   const disease = diseaseResult.value;
-  const reviews = reviewsResult.status === "fulfilled" ? reviewsResult.value : null;
+  const related = listResult.status === "fulfilled"
+    ? listResult.value.filter(item => item.url !== disease.url && item.category === disease.category).slice(0, 6)
+    : [];
   if (signal?.aborted) throw signal.reason ?? new DOMException("Операцію скасовано", "AbortError");
-  const related = await service.getDiseasesByCategory(disease.category, signal);
-  return { disease, reviews, related: related.filter(item => item.id !== disease.id).slice(0, 3) };
+  return { disease, related, relatedAvailable: listResult.status === "fulfilled" };
 }

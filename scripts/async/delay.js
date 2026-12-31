@@ -6,7 +6,12 @@ export function delay(ms, signal) {
     }
     let settled = false;
     const cleanup = () => signal?.removeEventListener("abort", onAbort);
-    const finish = () => { if (settled) return; settled = true; cleanup(); resolve(); };
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve();
+    };
     const onAbort = () => {
       if (settled) return;
       settled = true;
