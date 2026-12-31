@@ -26,7 +26,7 @@ async function run():Promise<void>{
  const invalidPage=readCatalogQuery("?page=-2");assert(invalidPage.page===1,"invalid page defaults");
  assert(writeCatalogQuery({q:"",category:"",sort:"title-asc",page:1})==="","default query writes empty string");
  assert(buildCatalogParams({q:"інсульт",category:"",sort:"title-asc",page:1}).has("_where"),"search uses one where param");
- assert(buildCatalogParams({q:"",category:fixture.category,sort:"title-desc",page:2}).get("category")===fixture.category,"category filter");
+ assert(buildCatalogParams({q:"",category:fixture.category,sort:"title-desc",page:2}).get("_where")?.includes(fixture.category)===true,"category filter is encoded into the single _where parameter");
  assert(!buildCatalogParams({q:"",category:"",sort:"title-asc",page:1}).has("_where"),"no where when query empty");
  assert(paginate([1,2,3],99,6).page===1,"out of range page clamps");
  assert(paginate([],1,6).totalPages===1,"empty page count");

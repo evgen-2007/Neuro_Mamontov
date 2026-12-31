@@ -46,4 +46,11 @@ export function createMockService(seed){
   async deleteItem(id){find(id);items=items.filter(item=>String(item.id)!==String(id));}
  };
 }
-export async function createCatalogService(){const response=await fetch("api/db.seed.json");if(!response.ok)throw new Error("Не вдалося завантажити початковий каталог");const data=await response.json();const seed=Array.isArray(data.diseases)?data.diseases:[];return LOCAL?createHttpService():createMockService(seed);}
+export async function createCatalogService(){
+ const response=await fetch("api/db.seed.json");if(!response.ok)throw new Error("Не вдалося завантажити початковий каталог");
+ const data=await response.json();const seed=Array.isArray(data.diseases)?data.diseases:[];
+ if(LOCAL)return createHttpService();
+ const handoff=sessionStorage.getItem("disease-mock-handoff");sessionStorage.removeItem("disease-mock-handoff");
+ if(handoff){try{const snapshot=JSON.parse(handoff);if(Array.isArray(snapshot)&&snapshot.every(isDisease))return createMockService(snapshot);}catch(error){console.warn("Тимчасовий стан імітації відкинуто",error);}}
+ return createMockService(seed);
+}
