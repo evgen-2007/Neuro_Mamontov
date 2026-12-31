@@ -62,10 +62,7 @@
             padding: 0.12rem 0.4rem; border: 1px solid var(--border-subtle);
             border-radius: 5px; background: var(--bg-elevated, var(--bg-surface)); font: inherit;
         }
-        @media (max-width: 640px) {
-            .catalog-search { border-radius: 15px; }
-            .catalog-search-field input { min-height: 54px; }
-        }
+        
 
         .page-header-banner {
             background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
@@ -90,11 +87,7 @@
             line-height: 1.6;
         }
 
-        @media (max-width: 768px) {
-            .page-header-banner {
-                padding: 1.3rem 1.15rem;
-            }
-        }
+        
     </style>
 </head>
 <body id="top">
@@ -107,7 +100,8 @@
                 <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
             </a>
 
-            <nav class="site-nav" aria-label="Основне меню">
+            <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation">Меню</button>
+            <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
                 <ul>
                     <li><a href="index.html">Головна</a></li>
                     <li><a href="classifications.html" aria-current="page">Класифікації</a></li>
