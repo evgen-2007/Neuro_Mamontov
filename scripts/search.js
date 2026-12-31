@@ -1,4 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const asyncToolsPromise = Promise.all([
+        import('./async/service-factory.js'),
+        import('./async/latest-request.js'),
+        import('./async/debounce.js'),
+        import('./async/details-loader.js')
+    ]).then(([factory, latest, debounceModule, detailsModule]) => ({
+        service: factory.createDiseaseServiceFromSearch(window.location.search),
+        createLatestRequest: latest.createLatestRequest,
+        withTimeout: latest.withTimeout,
+        debounce: debounceModule.debounce,
+        loadDetails: detailsModule.loadDetails,
+        searchRequests: latest.createLatestRequest()
+    }));
+    const crawlController = new AbortController();
+    window.addEventListener('pagehide', () => crawlController.abort(), { once: true });
     const searchInput = document.getElementById('searchInput');
     if (!searchInput) return;
 
@@ -371,10 +386,13 @@ document.addEventListener('DOMContentLoaded', () => {
             visited.add(targetUrl);
 
             try {
-                const response = await fetch(targetUrl);
-                if (!response.ok) continue;
-
-                const htmlText = await response.text();
+                const asyncTools = await asyncToolsPromise;
+                const page = await asyncTools.withTimeout(
+                    signal => asyncTools.service.getPage(targetUrl, signal),
+                    5000,
+                    crawlController.signal
+                );
+                const htmlText = page.html;
                 const parser = new DOMParser();
                 const parsedDoc = parser.parseFromString(htmlText, 'text/html');
 
@@ -411,8 +429,26 @@ document.addEventListener('DOMContentLoaded', () => {
         isIndexing = false;
         indexingDone = true;
 
+        const asyncTools = await asyncToolsPromise;
+        asyncTools.service.setIndex([...subItemIndex.values()]);
+        if (/\\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\\//i.test(window.location.pathname)) {
+            const startedAt = performance.now();
+            try {
+                const details = await asyncTools.withTimeout(
+                    signal => asyncTools.loadDetails(asyncTools.service, currentUrl, signal),
+                    5000,
+                    crawlController.signal
+                );
+                renderRelatedDiseaseTabs(details.related);
+                document.querySelector('main')?.setAttribute('data-async-details-loaded', 'true');
+                console.info('Час асинхронного завантаження матеріалу:', Math.round(performance.now() - startedAt), 'мс');
+            } catch (error) {
+                if (error?.name !== 'AbortError') console.error('Не вдалося асинхронно завантажити пов’язані матеріали:', error);
+            }
+        }
+
         if (searchInput.value.trim().length > 0) {
-            renderSearchResults();
+            void renderSearchResults();
         }
     };
 
@@ -525,7 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const renderSearchResults = () => {
+    const renderSearchResults = async () => {
         const words = normalizeSearchText(searchInput.value)
             .split(' ')
             .filter(Boolean);
@@ -533,9 +569,29 @@ document.addEventListener('DOMContentLoaded', () => {
         filterCurrentPageCards(words);
 
         if (words.length === 0) {
+            const asyncTools = await asyncToolsPromise;
+            asyncTools.searchRequests.cancel();
             renderHighlightedDiseaseTabs([], []);
             resultsContainer.style.display = 'none';
             resultsContainer.innerHTML = '';
+            return;
+        }
+
+        const asyncTools = await asyncToolsPromise;
+        let indexedDiseases;
+        try {
+            indexedDiseases = await asyncTools.searchRequests.run(signal =>
+                asyncTools.withTimeout(
+                    innerSignal => asyncTools.service.searchDiseases(words.join(' '), innerSignal),
+                    5000,
+                    signal
+                )
+            );
+        } catch (error) {
+            if (error?.name === 'AbortError') return;
+            console.error('Помилка пошуку в довіднику:', error);
+            resultsContainer.innerHTML = '<div style="padding:12px 15px;color:#991b1b;">Не вдалося виконати пошук. Спробуйте ще раз.</div>';
+            resultsContainer.style.display = 'block';
             return;
         }
 
@@ -543,7 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const pageMatches = [];
         const addedKeys = new Set();
 
-        subItemIndex.forEach((sub) => {
+        indexedDiseases.forEach((sub) => {
             const uniqueKey = `disease::${normalizeSearchText(sub.title)}::${sub.url}`;
             if (words.every((word) => sub.text.includes(word)) && !addedKeys.has(uniqueKey)) {
                 let score = 25;
@@ -611,14 +667,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const renderRelatedDiseaseTabs = (items) => {
+        if (!Array.isArray(items) || items.length === 0) return;
+        if (document.getElementById('relatedDiseaseTabs')) return;
+        const mainEl = document.querySelector('main');
+        if (!mainEl) return;
+
+        const section = document.createElement('section');
+        section.id = 'relatedDiseaseTabs';
+        section.setAttribute('aria-labelledby', 'relatedDiseaseTabsTitle');
+        section.style.cssText = 'margin:2rem auto;padding:1.25rem;max-width:1100px;border-top:1px solid #e2e8f0;';
+        const heading = document.createElement('h2');
+        heading.id = 'relatedDiseaseTabsTitle';
+        heading.textContent = 'Інші захворювання цього розділу';
+        heading.style.cssText = 'color:#1e3a8a;margin:0 0 1rem;';
+        const tabs = document.createElement('div');
+        tabs.style.cssText = 'display:flex;flex-wrap:wrap;gap:.65rem;';
+        items.forEach(item => {
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.textContent = item.code ? item.title + ' · ' + item.code : item.title;
+            link.style.cssText = 'display:inline-flex;padding:.65rem .9rem;border:1px solid #bfdbfe;border-radius:9px;background:#eff6ff;color:#1e3a8a;text-decoration:none;font-weight:600;';
+            tabs.append(link);
+        });
+        section.append(heading, tabs);
+        mainEl.append(section);
+    };
+
     indexCurrentDocument();
     crawlSitePages();
+
+    const scheduleSearch = (() => {
+        let timer;
+        return () => {
+            if (timer !== undefined) clearTimeout(timer);
+            timer = setTimeout(() => { void renderSearchResults(); }, 180);
+        };
+    })();
 
     searchInput.addEventListener('input', () => {
         if (!isIndexing && !indexingDone) {
             crawlSitePages();
         }
-        renderSearchResults();
+        scheduleSearch();
     });
 
     searchInput.addEventListener('focus', () => {
@@ -626,7 +717,7 @@ document.addEventListener('DOMContentLoaded', () => {
             crawlSitePages();
         }
         if (searchInput.value.trim().length > 0) {
-            renderSearchResults();
+            void renderSearchResults();
         }
     });
 
@@ -634,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') {
             if (searchInput.value) {
                 searchInput.value = '';
-                renderSearchResults();
+                void renderSearchResults();
             } else {
                 resultsContainer.style.display = 'none';
                 searchInput.blur();
