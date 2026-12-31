@@ -1,5 +1,3 @@
-import { CATALOG_ITEMS } from "../catalog-data.js";
-import { REVIEWS_DATA } from "./reviews-data.js";
 import { ServiceError, NotFoundError } from "./errors.js";
 import { delay } from "./delay.js";
 import { isDisease, isReview, parseList, parseOne } from "./parse.js";
@@ -21,7 +19,7 @@ export function readMockOptions(search) {
   return options;
 }
 function cloneJson(value) { return JSON.parse(JSON.stringify(value)); }
-export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
+export function createMockService(diseases, reviews, options = DEFAULT_MOCK_OPTIONS) {
   async function beforeRequest(signal) {
     const ms = options.delay ?? options.minDelay + options.random() * (options.maxDelay - options.minDelay);
     await delay(ms, signal);
@@ -30,29 +28,29 @@ export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
   return {
     async getDiseases(signal) {
       await beforeRequest(signal);
-      return parseList(cloneJson(CATALOG_ITEMS), isDisease);
+      return parseList(cloneJson(diseases), isDisease);
     },
     async getDisease(id, signal) {
       await beforeRequest(signal);
-      const found = CATALOG_ITEMS.find(item => item.id === id);
+      const found = diseases.find(item => item.id === id);
       if (!found) throw new NotFoundError(id);
       return parseOne(cloneJson(found), isDisease);
     },
     async getDiseasesByCategory(category, signal) {
       await beforeRequest(signal);
-      return parseList(cloneJson(CATALOG_ITEMS.filter(item => item.category === category)), isDisease);
+      return parseList(cloneJson(diseases.filter(item => item.category === category)), isDisease);
     },
     async searchDiseases(query, signal) {
       await beforeRequest(signal);
       const normalized = query.trim().toLocaleLowerCase("uk-UA");
       const found = normalized ? CATALOG_ITEMS.filter(item =>
         [item.title, item.icdCode, item.category, item.summary].some(field => field.toLocaleLowerCase("uk-UA").includes(normalized))
-      ) : CATALOG_ITEMS;
+      ) : diseases;
       return parseList(cloneJson(found), isDisease);
     },
     async getReviews(id, signal) {
       await beforeRequest(signal);
-      return parseList(cloneJson(REVIEWS_DATA.filter(review => review.diseaseId === id)), isReview);
+      return parseList(cloneJson(reviews.filter(review => review.diseaseId === id)), isReview);
     }
   };
 }
