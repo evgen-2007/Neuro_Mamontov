@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (catalogGrid) catalogGrid.setAttribute('aria-busy', 'true');
 
         const currentUrl = (normalizeUrl(window.location.href) || window.location.href).split('#')[0];
-        const isDiseasePage = /\\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\\//i.test(window.location.pathname);
+        const isDiseasePage = /\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\//i.test(window.location.pathname);
         const siteRoot = new URL(isDiseasePage ? '../' : './', window.location.href);
 
         try {
