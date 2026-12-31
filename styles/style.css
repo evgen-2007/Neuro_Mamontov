@@ -1949,3 +1949,64 @@ html, html body {
   top: 0 !important;
   margin-top: 0 !important;
 }
+
+
+/* HEADER CONTROLS — стабільне відображення трьох кнопок на всіх сторінках */
+.site-header .header-container > .menu-toggle,
+.site-header .header-container > .header-controls,
+.site-header .header-container .language-switcher,
+.site-header .header-container .language-current,
+.site-header .header-container .theme-toggle-btn {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-header .header-container > .menu-toggle {
+  display: grid !important;
+  place-items: center !important;
+}
+.site-header .header-container > .menu-toggle > .menu-toggle-icon {
+  display: block !important;
+  width: 26px !important;
+  height: 20px !important;
+  min-width: 26px !important;
+  min-height: 20px !important;
+  background:
+    linear-gradient(#fff,#fff) left top / 100% 2.5px no-repeat,
+    linear-gradient(#fff,#fff) left center / 100% 2.5px no-repeat,
+    linear-gradient(#fff,#fff) left bottom / 100% 2.5px no-repeat !important;
+}
+.site-header .header-container > .header-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: .5rem !important;
+}
+.site-header .header-container .language-switcher { position: relative !important; }
+.site-header .header-container .language-current {
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+.site-header .header-container .language-current > [data-current-flag] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.site-header .header-container .language-current .language-flag {
+  display: block !important;
+  width: 30px !important;
+  height: 22px !important;
+  object-fit: cover !important;
+}
+.site-header .header-container .theme-toggle-btn {
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+.site-header .header-container .theme-toggle-icon {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (min-width: 48rem) {
+  .site-header .header-container > .menu-toggle { display: grid !important; }
+}
