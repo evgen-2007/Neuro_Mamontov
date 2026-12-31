@@ -16,7 +16,9 @@ server.get("/diseases",async(req,res,next)=>{
   const sort=String(req.query._sort??"title");const order=req.query._order==="desc"?-1:1;
   rows=rows.slice().sort((a,b)=>String(a[sort]??"").localeCompare(String(b[sort]??""),"uk-UA")*order);
   const total=rows.length;const limit=Math.max(1,Math.min(100,Number(req.query._limit)||6));const requested=Math.max(1,Number(req.query._page)||1);const pages=Math.max(1,Math.ceil(total/limit));const page=Math.min(requested,pages);
-  res.setHeader("X-Total-Count",String(total));res.setHeader("X-Total-Pages",String(pages));res.setHeader("X-Current-Page",String(page));res.json(rows.slice((page-1)*limit,page*limit));
+  res.setHeader("X-Total-Count",String(total));res.setHeader("X-Total-Pages",String(pages));
+  if(req.query._page!==undefined||req.query._limit!==undefined){res.setHeader("X-Current-Page",String(page));res.json(rows.slice((page-1)*limit,page*limit));}
+  else{res.setHeader("X-Current-Page","1");res.json(rows);}
  }catch(error){next(error);}
 });
 server.use(router);
