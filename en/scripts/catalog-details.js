@@ -10,8 +10,8 @@ const descriptionMeta=document.querySelector('meta[name="description"]');
 const canonical=document.querySelector('link[rel="canonical"]');
 
 function updatePageMetadata(item){
-  const title=item.title+" — НейроДовідник (МКХ-11)";
-  const description=(item.text||item.rawText||"Детальна інформація про неврологічне захворювання за МКХ-11.").replace(/\s+/g," ").trim().slice(0,300);
+  const title=item.title+" — NeuroGuide (ICD-11)";
+  const description=(item.text||item.rawText||"Detailed information about a neurological condition according to ICD-11.").replace(/\s+/g," ").trim().slice(0,300);
   document.title=title;
   if(descriptionMeta) descriptionMeta.content=description;
   const url=new URL("details.html",location.href);
@@ -30,7 +30,7 @@ function createDiseaseJsonLd(item){
     "description":String(item.text||item.rawText||"").replace(/\s+/g," ").trim().slice(0,1000),
     "code":{"@type":"MedicalCode","codeValue":String(item.code||""),"codingSystem":"ICD-11"},
     "url":new URL("details.html?id="+encodeURIComponent(String(item.id)),location.href).href,
-    "inLanguage":"uk"
+    "inLanguage":"en"
   };
 }
 function renderDiseaseStructuredData(item){
@@ -41,7 +41,7 @@ function renderDiseaseStructuredData(item){
 function renderItem(item){
   titleElement.textContent=item.title;
   descriptionElement.textContent=String(item.rawText??item.text??"");
-  codeElement.textContent="Код МКХ-11: "+String(item.code??"");
+  codeElement.textContent="ICD-11 code: "+String(item.code??"");
   updatePageMetadata(item);
   renderDiseaseStructuredData(item);
   titleElement.focus();
@@ -49,7 +49,7 @@ function renderItem(item){
 function showStatus(message){status.textContent=message;status.hidden=false;status.focus();}
 const notice=params.get("notice");
 if(notice){
-  const known=["Позицію додано","Зміни збережено","Позицію видалено"];
+  const known=["Entry added","Changes saved","Entry deleted"];
   if(known.includes(notice)){status.textContent=notice;status.hidden=false;}
   params.delete("notice");
   const clean=new URL(location.href);clean.search=params.toString();history.replaceState(null,"",clean);
@@ -61,16 +61,16 @@ if(raw){
   try{
     const item=JSON.parse(raw);
     if(item&&typeof item==="object"&&typeof item.title==="string"&&typeof item.text==="string") renderItem(item);
-    else showStatus("Отримано некоректний запис.");
-  }catch{showStatus("Не вдалося прочитати запис.");}
+    else showStatus("An invalid record was received.");
+  }catch{showStatus("The record could not be read.");}
 }else{
   try{
-    if(!id) throw new Error("Не вказано ідентифікатор захворювання.");
+    if(!id) throw new Error("No disease identifier was provided.");
     const service=await createCatalogService();
     const item=await service.getDisease(id);
     renderItem(item);
   }catch(error){
-    console.error("Помилка завантаження сторінки захворювання:",error);
+    console.error("Error loading the disease page:",error);
     showStatus(describeError(error));
   }
 }
