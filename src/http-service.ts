@@ -19,11 +19,11 @@ async function requestText(fetchFn: FetchFn, url: URL, signal: AbortSignal): Pro
  try { return await response.text(); } catch (error: unknown) { if (signal.aborted) throw signal.reason ?? error; throw new NetworkError("Не вдалося прочитати відповідь сервера", { cause: error }); }
 }
 function parseJson<T>(text: string, guard: (value: unknown) => value is T): T {
- let value: unknown; try { value = JSON.parse(text) as unknown; } catch (error: unknown) { throw new ParseError("Відповідь сервера не є коректним JSON", { cause: error }); }
+ let value: unknown; try { value = JSON.parse(text); } catch (error: unknown) { throw new ParseError("Відповідь сервера не є коректним JSON", { cause: error }); }
  try { return parseOne(value, guard); } catch (error: unknown) { throw new ParseError("Сервер повернув дані невідомого формату", { cause: error }); }
 }
 function parseJsonList<T>(text: string, guard: (value: unknown) => value is T): T[] {
- let value: unknown; try { value = JSON.parse(text) as unknown; } catch (error: unknown) { throw new ParseError("Відповідь сервера не є коректним JSON", { cause: error }); }
+ let value: unknown; try { value = JSON.parse(text); } catch (error: unknown) { throw new ParseError("Відповідь сервера не є коректним JSON", { cause: error }); }
  if (!Array.isArray(value)) throw new ParseError("Сервер повернув не список");
  const parsed = parseList(value, guard); if (parsed.length !== value.length) throw new ParseError("Список містить записи невідомого формату"); return parsed;
 }
