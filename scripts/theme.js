@@ -37,6 +37,26 @@
             opacity: 1 !important;
         }
 
+        /* Явно исключаем баннер новостей из общих правил светлой темы,
+           которые иначе могут перекрашивать заголовок и описание в чёрный. */
+        html[data-theme="light"] main .news-page-banner,
+        html[data-theme="light"] main .news-page-banner :is(h1, p, span, strong) {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+
+        /* Текст на синих кнопках внешних книг всегда белый и видимый
+           в обеих темах; общие правила ссылок не должны его перекрашивать. */
+        html[data-theme] a.literature-single-btn,
+        html[data-theme] a.literature-single-btn:visited,
+        html[data-theme] a.literature-single-btn:hover,
+        html[data-theme] a.literature-single-btn:focus,
+        html[data-theme] a.literature-single-btn * {
+            color: #ffffff !important;
+            opacity: 1 !important;
+            text-decoration: none !important;
+        }
+
         html[data-theme] a.literature-cta-btn,
         html[data-theme] a.literature-cta-btn:hover,
         html[data-theme] a.literature-cta-btn:focus,
