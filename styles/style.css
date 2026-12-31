@@ -1877,3 +1877,11 @@ html[data-theme] .news-page-banner :is(h1, h2, h3, p, span, a, strong, em, small
   opacity: 1 !important;
 }
 html[data-theme] .news-page-banner p { color: #dbeafe !important; }
+
+
+/* WCAG: skip link, стабільний видимий фокус і контроль переповнення */
+.skip-link{position:absolute;z-index:10000;top:0.5rem;left:0.5rem;transform:translateY(-160%);padding:.75rem 1rem;background:#fff;color:#0f172a;border:2px solid #1d4ed8;border-radius:.5rem;font-weight:700}
+.skip-link:focus{transform:translateY(0);outline:3px solid #1d4ed8;outline-offset:3px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--focus-ring,#2563eb);outline-offset:3px}
+#main-content[tabindex="-1"]:focus{outline:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
