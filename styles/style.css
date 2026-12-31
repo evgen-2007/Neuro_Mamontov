@@ -1736,3 +1736,144 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   .site-header .menu-toggle-icon,
   .site-header .theme-toggle-btn { transition: none !important; }
 }
+
+
+/* Єдина адаптивна шапка на всіх сторінках */
+.site-header .header-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem .75rem;
+  padding: .65rem clamp(.75rem, 2vw, 1.5rem);
+}
+.site-header .logo-link {
+  flex: 1 1 13rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.site-header .brand-title {
+  min-width: 0;
+  font-size: clamp(.78rem, 1.15vw, 1rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.site-header .menu-toggle {
+  flex: 0 0 48px !important;
+  margin-left: auto !important;
+}
+.site-header .header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: .5rem;
+}
+.site-header .language-switcher {
+  position: relative;
+  flex: 0 0 auto;
+}
+.site-header .language-current {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  border: 1px solid #64748b;
+  border-radius: 12px;
+  background: rgb(148 163 184 / 12%);
+  color: #fff;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  list-style: none;
+}
+.site-header .language-current::-webkit-details-marker { display: none; }
+.site-header .language-current::marker { content: ""; }
+.site-header .language-current:hover,
+.site-header .language-switcher[open] .language-current {
+  background: #1e3a8a;
+  border-color: #bfdbfe;
+}
+.site-header .language-options {
+  position: absolute;
+  z-index: 1300;
+  top: calc(100% + .55rem);
+  right: 0;
+  display: grid;
+  gap: .25rem;
+  width: 11.5rem;
+  padding: .45rem;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: #0f172a;
+  box-shadow: 0 12px 30px rgb(2 6 23 / 35%);
+}
+.site-header .language-options button {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+}
+.site-header .language-options button span:first-child { font-size: 1.35rem; }
+.site-header .language-options button:hover,
+.site-header .language-options button:focus-visible,
+.site-header .language-options button[aria-pressed="true"] {
+  background: #1e3a8a;
+  color: #fff;
+}
+.translation-widget-host {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+.goog-te-banner-frame,
+.goog-te-gadget,
+.goog-logo-link,
+#goog-gt-tt,
+.goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+html[ data-translation-error="true"] .language-switcher::after {
+  content: "Переклад тимчасово недоступний";
+  position: absolute;
+  right: 0;
+  top: calc(100% + .4rem);
+  width: 13rem;
+  padding: .5rem .65rem;
+  border-radius: 8px;
+  background: #7f1d1d;
+  color: #fff;
+  font-size: .75rem;
+  z-index: 1400;
+}
+@media (max-width: 35rem) {
+  .site-header .header-container { gap: .5rem; }
+  .site-header .logo-link { flex-basis: 100%; }
+  .site-header .brand-title { font-size: .82rem; }
+  .site-header .menu-toggle { margin-left: 0 !important; }
+  .site-header .header-controls { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .language-current,
+  .site-header .language-options button { transition: none !important; }
+}
+
+/* На синьому банері новин текст завжди білий у світлій і темній темах. */
+html[data-theme] .news-page-banner,
+html[data-theme] .news-page-banner *,
+html[data-theme] .news-page-banner :is(h1, h2, h3, p, span, a, strong, em, small) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+html[data-theme] .news-page-banner p { color: #dbeafe !important; }
