@@ -4,13 +4,22 @@ import type { CatalogQuery, Page } from "./types/catalog-query.js";
 import type { DiseasePatch, NewDisease } from "./types/menu-item-patch.js";
 import { NotFoundError, ServiceError } from "./errors.js";
 import { paginate } from "./paginate.js";
-export interface MockOptions{delay?:number;randomId?:()=>string;random?:()=>number;failureRate?:number;}
-export function createMockService(seed:readonly Disease[],options:MockOptions={}):DiseaseService{
- let items=seed.map(item=>({...item}));const makeId=options.randomId??(()=>crypto.randomUUID());
+export interface MockOptions { minDelay?:number; maxDelay?:number; delay?:number; failureRate?:number; random?:()=>number; randomId?:()=>string; }
+export const DEFAULT_MOCK_OPTIONS:MockOptions={minDelay:300,maxDelay:1200,failureRate:0,random:Math.random};
+export function readMockOptions(search:string):MockOptions{
+ const params=new URLSearchParams(search);const options:MockOptions={...DEFAULT_MOCK_OPTIONS};
+ const delay=params.get("delay");const failure=params.get("failureRate");
+ if(delay!==null&&Number.isFinite(Number(delay))&&Number(delay)>=0&&Number(delay)<=60000)options.delay=Number(delay);
+ if(failure!==null&&Number.isFinite(Number(failure))&&Number(failure)>=0&&Number(failure)<=1)options.failureRate=Number(failure);
+ return options;
+}
+export function createMockService(seed:readonly Disease[],options:MockOptions=DEFAULT_MOCK_OPTIONS):DiseaseService{
+ let items=seed.map(item=>({...item}));const makeId=options.randomId??(()=>crypto.randomUUID());const random=options.random??Math.random;
  async function before(signal?:AbortSignal):Promise<void>{
   if(signal?.aborted)throw signal.reason??new DOMException("Скасовано","AbortError");
-  await new Promise<void>((resolve,reject)=>{const timer=setTimeout(resolve,options.delay??0);const abort=()=>{clearTimeout(timer);reject(signal?.reason??new DOMException("Скасовано","AbortError"));};signal?.addEventListener("abort",abort,{once:true});});
-  if((options.random?.()??0)>1-(options.failureRate??0))throw new ServiceError("Тимчасова помилка імітації");
+  const ms=options.delay??(options.minDelay??0)+random()*((options.maxDelay??0)-(options.minDelay??0));
+  await new Promise<void>((resolve,reject)=>{const timer=setTimeout(resolve,ms);const abort=()=>{clearTimeout(timer);reject(signal?.reason??new DOMException("Скасовано","AbortError"));};signal?.addEventListener("abort",abort,{once:true});});
+  if(random()<(options.failureRate??0))throw new ServiceError("Тимчасова помилка імітації");
  }
  function find(id:string):Disease{const item=items.find(value=>String(value.id)===id);if(!item)throw new NotFoundError(id);return item;}
  return {
