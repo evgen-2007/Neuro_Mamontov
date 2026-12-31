@@ -53,7 +53,7 @@ async function createService() {
     async list(query = "", signal) {
       const url = new URL("/diseases", API_BASE);
       const normalized = query.trim().toLocaleLowerCase("uk-UA").replace(/\s+/g, " ");
-      if (normalized) url.searchParams.set("_where", `title_like.${normalized}||code_like.${normalized}||category_like.${normalized}||text_like.${normalized}`);
+      if (normalized) url.searchParams.set("_where", JSON.stringify({ or: [{ title: { contains: normalized } }, { code: { contains: normalized } }, { category: { contains: normalized } }, { text: { contains: normalized } }] }));
       return request(url, signal);
     },
     async one(id, signal) { try { return await request(new URL("/diseases/" + encodeURIComponent(id), API_BASE), signal); } catch (error) { if (error instanceof HttpError && error.status === 404) throw new NotFoundError(id); throw error; } },
