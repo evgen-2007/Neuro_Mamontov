@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Новини неврології: актуальні наукові публікації, клінічні дослідження та огляди українською мовою з посиланнями на першоджерела.">
+    <title>Новини неврології — НейроДовідник</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/theme.js"></script>
+    <style>
+        .news-page-banner {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #1d4ed8 100%);
+            color: #fff;
+            border-radius: 14px;
+            padding: 1.8rem 2rem;
+            margin: 1.6rem auto 1.4rem;
+            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, .22);
+        }
+        .news-page-banner,
+        .news-page-banner h1,
+        .news-page-banner p { color: #fff !important; }
+        .news-page-banner p { color: #dbeafe !important; }
+        .news-page-banner h1 { margin: 0 0 .55rem; font-size: clamp(1.7rem, 3vw, 2.25rem); }
+        .news-page-banner p { margin: 0; max-width: 850px; line-height: 1.6; color: #dbeafe; }
+        .news-page-toolbar {
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: .8rem; margin: 1rem 0 1.2rem;
+        }
+        .news-page-toolbar input {
+            flex: 1 1 280px; max-width: 520px; padding: .7rem .9rem;
+            border: 1px solid var(--border-subtle); border-radius: 9px;
+            background: var(--bg-surface); color: var(--text-primary); font: inherit;
+        }
+        .news-page-status { color: var(--text-secondary); font-size: .88rem; margin: 0; }
+        .news-list { display: grid; gap: 1rem; margin-bottom: 2rem; }
+        .news-card {
+            background: var(--bg-surface); border: 1px solid var(--border-subtle);
+            border-radius: 13px; padding: 1.2rem 1.35rem; box-shadow: var(--shadow-sm);
+        }
+        .news-card-meta { display: block; color: var(--text-secondary); font-size: .84rem; margin-bottom: .45rem; }
+        .news-card h2 { font-size: 1.18rem; line-height: 1.4; margin: 0 0 .55rem; }
+        .news-card-summary { margin: 0 0 .85rem; line-height: 1.65; }
+        .news-card details { border-top: 1px solid var(--border-subtle); padding-top: .75rem; }
+        .news-card summary { cursor: pointer; font-weight: 700; color: var(--accent-primary); }
+        .news-card-body { padding-top: .65rem; line-height: 1.7; color: var(--text-primary); }
+        .news-card-body p { margin: 0 0 .65rem; }
+        .news-source {
+            margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--border-subtle);
+            color: var(--text-secondary); font-size: .86rem; line-height: 1.5;
+        }
+        .news-source a { color: var(--accent-primary); font-weight: 650; text-decoration: none; }
+        .news-source a:hover { text-decoration: underline; }
+        .news-empty { padding: 1.5rem; border: 1px dashed var(--border-subtle); border-radius: 12px; color: var(--text-secondary); }
+        .news-back-link { display: inline-flex; margin: 0 0 1.5rem; color: var(--accent-primary); font-weight: 650; text-decoration: none; }
+        .news-back-link:hover { text-decoration: underline; }
+        @media (max-width: 700px) {
+            .news-page-banner { padding: 1.35rem 1.15rem; }
+            .news-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body id="top">
+    <header class="site-header"><div class="header-container">
+<a href="index.html" class="logo-link"><img src="logo.png" alt="Логотип НейроДовідник" class="site-logo"><span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span></a>
+<button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true"><span class="menu-toggle-icon" aria-hidden="true"></span></button>
+<nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню"><ul><li><a href="index.html">Головна</a></li><li><a href="classifications.html">Класифікації</a></li><li><a href="news.html" aria-current="page">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html">Контакти</a></li></ul></nav>
+<div class="header-controls"><details class="language-switcher"><summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary><div class="language-options" aria-label="Доступні мови"><button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button><button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button><button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button></div></details><button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button></div>
+<div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div></div></header>
+
+    <main class="page-container">
+        <section class="news-page-banner" aria-labelledby="newsPageTitle">
+            <h1 id="newsPageTitle">Новини неврології</h1>
+            <p>Наукові дослідження, клінічні випробування та важливі оновлення. Кожна новина має короткий виклад українською, розгорнутий огляд і посилання на джерело.</p>
+        </section>
+
+        <div class="news-page-toolbar">
+            <input id="newsSearch" type="search" placeholder="Знайти новину за темою або назвою…" aria-label="Пошук новин">
+            <p class="news-page-status" id="newsPageStatus" aria-live="polite">Завантаження новин…</p>
+        </div>
+
+        <section class="news-list" id="newsList" aria-label="Усі новини неврології">
+            <p class="news-empty">Завантаження новин…</p>
+        </section>
+        <a class="news-back-link" href="index.html">← Повернутися на головну</a>
+    </main>
+
+    <footer><p>&copy; 2026 НейроДовідник (МКХ-11)</p></footer>
+    <script src="scripts/news-page.js" defer></script>
+    <script src="scripts/offline-images.js"></script>
+<script src="scripts/language-switcher.js"></script>
+</body>
+</html>

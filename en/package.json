@@ -1,0 +1,17 @@
+{
+  "name": "neuro-mamontov",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "checks": "npm run build && node build/tests/catalog-checks.js && node build/tests/checks.js && node build/tests/rest-checks.js && node scripts/validate-catalog.js",
+    "api": "node scripts/api-server.js",
+    "api:reset": "node scripts/reset-api-db.js",
+    "preapi": "npm run api:reset && npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "json-server": "0.17.4"
+  }
+}

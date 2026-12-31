@@ -1,0 +1,25 @@
+/* REST catalog and details */
+.rest-catalog-panel,.rest-details-panel{margin:2rem 0;padding:1.5rem;border:1px solid #dbe4f0;border-radius:12px;background:#fff}
+.rest-catalog-panel label{display:block;font-weight:600;margin-bottom:.5rem}
+.rest-catalog-panel input{width:100%;max-width:38rem;padding:.8rem 1rem;border:1px solid #94a3b8;border-radius:8px;font:inherit}
+.rest-source-note{color:#64748b;font-size:.9rem}
+.rest-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-top:1.25rem}
+.rest-disease-card{display:block;padding:1.25rem;border:1px solid #dbe4f0;border-radius:10px;background:#fff;color:#1e293b;text-decoration:none;box-shadow:0 2px 6px rgba(15,23,42,.05);min-height:150px}
+.rest-disease-card:hover,.rest-disease-card:focus-visible{border-color:#2563eb;outline:2px solid transparent;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.rest-disease-card h3{margin:0 0 .65rem;color:#1e3a8a}
+.rest-disease-card p{color:#475569;line-height:1.55}
+.rest-disease-card span{font-size:.9rem;color:#0369a1;font-weight:700}
+.rest-state{margin-top:1rem;padding:1rem;border-radius:8px;background:#f1f5f9}
+.rest-state[role=alert]{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239}
+.rest-state button,.rest-catalog-panel button,.rest-details-panel button{padding:.65rem 1rem;border:0;border-radius:7px;background:#1e40af;color:#fff;font:inherit;cursor:pointer}
+.rest-skeleton{height:170px;min-height:150px;border-radius:10px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 37%,#e2e8f0 63%);background-size:400% 100%;animation:rest-shimmer 1.4s ease infinite}
+@keyframes rest-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-section .catalog-grid{display:none}
+[data-rest-details] h1{color:#1e3a8a}
+[data-rest-details] li{margin:.6rem 0;line-height:1.55}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.rest-skeleton{animation:none;background:#e2e8f0}}
+@media(max-width:600px){.rest-catalog-panel,.rest-details-panel{padding:1rem}.rest-skeleton{height:150px}}
+
+.rest-code-note{display:block;margin-top:.55rem;color:#64748b;font-size:.85rem;font-weight:400;line-height:1.5}
+.rest-details-panel .rest-code-note{font-size:.95rem}

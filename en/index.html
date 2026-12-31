@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Клінічний довідник неврологічних захворювань за стандартом МКХ-11 (ICD-11): огляд проєкту, навігація за класифікаціями, література та довідкові матеріали">
+    <title>НейроДовідник — Клінічний довідник з неврології (МКХ-11)</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/theme.js"></script>
+    <style>
+        .hero-banner {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #1d4ed8 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 2.25rem 2.25rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.22);
+            border: 1px solid rgba(147, 197, 253, 0.25);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(147, 197, 253, 0.18);
+            color: #dbeafe;
+            border: 1px solid rgba(147, 197, 253, 0.4);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-banner h1 {
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .hero-lead {
+            color: #e2e8f0;
+            font-size: 1.02rem;
+            max-width: 780px;
+            margin-bottom: 1.4rem;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-btn-primary,
+        .hero-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.93rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .hero-btn-primary {
+            background-color: #ffffff;
+            color: #172554;
+        }
+
+        .hero-btn-primary:hover {
+            background-color: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .hero-btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .hero-btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+
+        .hero-btn-primary:focus-visible,
+        .hero-btn-secondary:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .hero-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.85rem;
+            padding-top: 1.15rem;
+            border-top: 1px solid rgba(191, 219, 254, 0.22);
+        }
+
+        .hero-highlight-item {
+            background-color: rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(147, 197, 253, 0.2);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+        }
+
+        .hero-highlight-item strong {
+            display: block;
+            font-size: 0.96rem;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-highlight-item span {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+            display: block;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        /* Блок новин неврології з автоперегортанням */
+        .news-ticker-section {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .news-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .news-tag {
+            background-color: rgba(37, 99, 235, 0.12);
+            color: var(--accent-primary-hover);
+            border: 1px solid rgba(37, 99, 235, 0.28);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .news-header h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .news-feed-status { margin: 0; color: var(--text-secondary); font-size: 0.82rem; }
+
+        .news-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .news-nav-btn {
+            padding: 0.38rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background-color: transparent;
+            color: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .news-nav-btn:hover,
+        .news-nav-btn:focus-visible {
+            background-color: rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .news-slide {
+            display: none;
+            animation: newsFadeIn 0.35s ease;
+        }
+
+        .news-slide.is-active {
+            display: block;
+        }
+
+        @keyframes newsFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .news-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .news-slide h3 {
+            margin: 0 0 0.45rem;
+            font-size: 1.08rem;
+        }
+
+        .news-slide p {
+            margin: 0 0 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            font-size: 0.95rem;
+        }
+
+        .news-link {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: var(--accent-primary);
+        }
+
+        .news-link:hover {
+            text-decoration: underline;
+        }
+
+        .news-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1rem;
+        }
+
+        .news-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            border: none;
+            padding: 0;
+            background-color: #94a3b8;
+            opacity: 0.45;
+            cursor: pointer;
+            transition: width 0.2s ease, opacity 0.2s ease;
+        }
+
+        .news-dot[aria-selected="true"] {
+            width: 24px;
+            opacity: 1;
+            background-color: #2563eb;
+        }
+
+        /* Виразна кнопка переходу до літератури */
+        .home-literature-cta {
+            margin: 2rem 0 1.75rem;
+            text-align: center;
+        }
+
+        .literature-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.9rem 1.85rem;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            box-shadow: 0 10px 22px -6px rgba(29, 78, 216, 0.45);
+            transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .literature-cta-btn:hover,
+        .literature-cta-btn:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px -6px rgba(29, 78, 216, 0.6);
+            filter: brightness(1.06);
+        }
+
+        .literature-cta-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-banner {
+                padding: 1.45rem 1.2rem;
+            }
+
+            .news-ticker-section {
+                padding: 1.1rem 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Сучасна шапка сайту -->
+    <header class="site-header"><div class="header-container">
+<a href="index.html" class="logo-link"><img src="logo.png" alt="Логотип НейроДовідник" class="site-logo"><span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span></a>
+<button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true"><span class="menu-toggle-icon" aria-hidden="true"></span></button>
+<nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню"><ul><li><a href="index.html" aria-current="page">Головна</a></li><li><a href="classifications.html">Класифікації</a></li><li><a href="news.html">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html">Контакти</a></li></ul></nav>
+<div class="header-controls"><details class="language-switcher"><summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary><div class="language-options" aria-label="Доступні мови"><button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button><button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button><button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button></div></details><button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button></div>
+<div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div></div></header>
+
+    <!-- Основний вміст -->
+    <main>
+        <section class="hero-banner" aria-labelledby="heroTitle">
+            <span class="hero-badge">Міжнародна класифікація хвороб • Блок 08 (МКХ-11)</span>
+            <h1 id="heroTitle">НейроДовідник: клінічний довідник з неврології</h1>
+            <p class="hero-lead">
+                Навчальний клінічний каталог, побудований за логікою МКХ-11. На сайті доступні групи неврологічних захворювань, повна таблиця рубрик, аналітика та добірка корисної літератури з можливістю вибрати й завантажити потрібні матеріали.
+            </p>
+
+            <div class="hero-actions">
+                <a href="icd11-table.html" class="hero-btn-primary">📋 Повна таблиця МКХ-11 →</a>
+                <a href="./news.html" class="hero-btn-secondary">📰 Новини →</a>
+                <a href="./about.html" class="hero-btn-secondary">📊 Про проєкт та статистика →</a>
+                <a href="contacts.html" class="hero-btn-secondary">Контакти</a>
+            </div>
+
+            <div class="hero-highlights">
+                <div class="hero-highlight-item">
+                    <strong>Стандарт МКХ-11</strong>
+                    <span>Систематизація за актуальними кодами та клінічними групами</span>
+                </div>
+                <div class="hero-highlight-item">
+                    <strong>Повна таблиця МКХ-11</strong>
+                    <span>Зведений перелік неврологічних станів із пошуком і фільтром за розділом</span>
+                </div>
+                <div class="hero-highlight-item">
+                    <strong>Окремий каталог</strong>
+                    <span>6 груп захворювань зібрані на сторінці «Класифікації»</span>
+                </div>
+                <div class="hero-highlight-item">
+                    <strong>📚 Корисна література</strong>
+                    <span>Навчальні файли на сайті з вибором одразу кількох матеріалів для завантаження</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Стрічка реальних неврологічних новин з автоматичним перегортанням -->
+        <!-- Останні наукові новини неврології: джерела — JAMA Neurology та WashU Medicine -->
+        <section class="news-ticker-section" id="newsTicker" aria-labelledby="newsHeading" aria-roledescription="carousel">
+            <div class="news-header">
+                <div class="news-title-wrap">
+                    <span class="news-tag">Новини неврології • автоматичне оновлення</span>
+                    <h2 id="newsHeading">Наукові публікації та клінічні оновлення</h2>
+                </div>
+                <p class="news-feed-status" id="newsFeedStatus" aria-live="polite">Завантаження найновіших наукових публікацій…</p>
+                <div class="news-controls">
+                    <button type="button" class="news-nav-btn" id="newsPrev" aria-label="Попередня новина">←</button>
+                    <button type="button" class="news-nav-btn" id="newsNext" aria-label="Наступна новина">→</button>
+                </div>
+            </div>
+
+            <article class="news-slide is-active" data-news-slide data-source-url="https://doi.org/10.1001/jamaneurol.2026.4884">
+                <span class="news-meta">Хвороба Альцгеймера • 28 грудня 2026 • JAMA Neurology</span>
+                <h3>Аналіз крові на амілоїдну патологію: нові дані щодо діагностичної точності</h3>
+                <p>Дослідження оцінює тест PrecivityAD2 для виявлення амілоїдної патології у людей із когнітивними симптомами. У поєднанні з клінічною оцінкою тест може допомогти точніше визначити подальший діагностичний крок.</p>
+                <span class="news-meta">Джерело: JAMA Neurology</span>
+                <a href="news.html#alzheimers-blood-test" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide data-source-url="https://doi.org/10.1001/jamaneurol.2026.4932">
+                <span class="news-meta">Нейроофтальмологія • 28 грудня 2026 • JAMA Neurology</span>
+                <h3>Уточнено визначення та класифікацію даун-біт ністагму</h3>
+                <p>Консенсусна публікація пропонує точніше описувати підтипи downbeat nystagmus. Уніфікована термінологія важлива для клінічного обстеження та порівняння досліджень.</p>
+                <span class="news-meta">Джерело: JAMA Neurology</span>
+                <a href="news.html#downbeat-nystagmus" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide data-source-url="https://doi.org/10.1001/jamaneurol.2026.4996">
+                <span class="news-meta">Нервово-м’язові захворювання • 28 грудня 2026 • JAMA Neurology</span>
+                <h3>Описано випадки міопатії після застосування агоністів рецептора GLP‑1</h3>
+                <p>Дослідницький лист описує клінічні випадки міопатії після експозиції до препаратів GLP‑1. Це сигнал для подальшого вивчення, але не доказ причинно-наслідкового зв’язку.</p>
+                <span class="news-meta">Джерело: JAMA Neurology</span>
+                <a href="news.html#glp1-myopathy" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide data-source-url="https://doi.org/10.1001/jamaneurol.2026.4835">
+                <span class="news-meta">Нейроімунологія • 21 грудня 2026 • JAMA Neurology</span>
+                <h3>Зникнення AQP4-IgG та ризик рецидиву при NMOSD</h3>
+                <p>Когортне дослідження оцінює, чи пов’язана серореверсія антитіл до аквапорину‑4 зі зміною ризику рецидиву при розладі спектра оптичного нейромієліту.</p>
+                <span class="news-meta">Джерело: JAMA Neurology</span>
+                <a href="news.html#aqp4-nmosd" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide data-source-url="https://doi.org/10.1001/jamaneurol.2026.4622">
+                <span class="news-meta">Мігрень • 9 грудня 2026 • JAMA Neurology</span>
+                <h3>Ін’єкції онаботулотоксину A з прицілом на крилопіднебінний вузол при хронічній мігрені</h3>
+                <p>Рандомізоване клінічне дослідження оцінює ефективність і безпеку двобічних ін’єкцій онаботулотоксину A у людей із хронічною мігренню.</p>
+                <span class="news-meta">Джерело: JAMA Neurology</span>
+                <a href="news.html#migraine-sphenopalatine" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide>
+                <span class="news-meta">Мігрень • Грудень 2026 • Програма ESTABLISH</span>
+                <h3>Анти-PACAP антитіло бокунебарт переходить до III фази досліджень</h3>
+                <p>Клінічна програма вивчає бокунебарт (Lu AG09222) — моноклональне антитіло проти PACAP, іншої мішені, ніж CGRP, у профілактиці хронічної мігрені.</p>
+                <span class="news-meta">Джерело: Lundbeck</span>
+                <a href="news.html#pacap-bocunebart" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide>
+                <span class="news-meta">Цереброваскулярні захворювання • 2026</span>
+                <h3>Асундексіан та інгібування фактора XIa у вторинній профілактиці інсульту</h3>
+                <p>Дослідження OCEANIC-STROKE оцінювало інгібітор фактора XIa асундексіан як потенційний підхід до профілактики повторних ішемічних подій.</p>
+                <span class="news-meta">Джерело: The New England Journal of Medicine</span>
+                <a href="news.html#oceanic-stroke" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide>
+                <span class="news-meta">Розсіяний склероз • 2026</span>
+                <h3>Нові дані щодо інгібіторів BTK та терапій CD40L</h3>
+                <p>Клінічні програми досліджують інгібітори тирозинкінази Брутона та інші імунологічні мішені для різних фенотипів розсіяного склерозу.</p>
+                <span class="news-meta">Джерело: Roche</span>
+                <a href="news.html#multiple-sclerosis-btk" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <article class="news-slide" data-news-slide>
+                <span class="news-meta">Хвороба Паркінсона • Листопад 2026</span>
+                <h3>Тривала ефективність інфузії апоморфіну та дані щодо IPX203</h3>
+                <p>Довгострокові спостереження за інфузійною терапією апоморфіном і дослідження пролонгованої форми леводопи IPX203 розширюють дані про лікування моторних флуктуацій.</p>
+                <span class="news-meta">Джерело: Movement Disorders</span>
+                <a href="news.html#parkinsons-infuson" class="news-link">Читати новину на сайті →</a>
+            </article>
+
+            <div class="news-dots" id="newsDots" role="tablist" aria-label="Вибір новини"></div>
+        </section>
+
+        <!-- Виразна кнопка переходу до сторінки корисної літератури -->
+        <section class="home-literature-cta" aria-label="Перехід до корисної літератури">
+            <a href="literature.html" class="literature-cta-btn">
+                📚 Корисна література →
+            </a>
+        </section>
+    </main>
+
+    <!-- Футер сайту -->
+    <footer>
+        <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
+    </footer>
+
+    <!-- Підключення скриптів -->
+
+    <script src="scripts/offline-images.js"></script>
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/news-feed.js" defer></script>
+<script src="scripts/language-switcher.js"></script>
+</body>
+</html>

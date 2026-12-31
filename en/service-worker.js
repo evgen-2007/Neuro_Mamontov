@@ -1,0 +1,103 @@
+'use strict';
+
+const CACHE_NAME = 'neuro-guide-offline-v8';
+const CORE_FILES = [
+    './',
+    './index.html',
+    './styles/style.css',
+    './scripts/offline-images.js',
+    './scripts/theme.js',
+    './scripts/language-switcher.js',
+    './no_internet.png'
+];
+
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(CORE_FILES))
+            .then(() => self.skipWaiting())
+    );
+});
+
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys()
+            .then(keys => Promise.all(keys.filter(key => key.startsWith('neuro-guide-offline-') && key !== CACHE_NAME).map(key => caches.delete(key))))
+            .then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener('fetch', event => {
+    const request = event.request;
+    if (request.method !== 'GET') return;
+
+    const url = new URL(request.url);
+    if (url.origin !== self.location.origin) return;
+
+    // This request deliberately bypasses the offline cache: it checks that
+    // the hosted site is genuinely reachable, not merely that a cached file exists.
+    // Media requests (especially MP4/Range requests) must bypass Cache Storage.
+    // Cache.put() rejects partial 206 responses, which previously caused the
+    // catch block below to replace a valid video response with 503 Offline.
+    if (
+        request.destination === 'video' ||
+        request.destination === 'audio' ||
+        /\.(mp4|webm|ogg|mp3|m4a|wav)$/i.test(url.pathname)
+    ) {
+        event.respondWith(fetch(request));
+        return;
+    }
+
+    if (url.searchParams.has('__connection_check')) {
+        event.respondWith(fetch(request, { cache: 'no-store' }));
+        return;
+    }
+
+    event.respondWith((async () => {
+        const cache = await caches.open(CACHE_NAME);
+
+        if (request.mode === 'navigate') {
+            try {
+                const response = await fetch(request);
+                if (response && response.ok) await cache.put(request, response.clone());
+                return response;
+            } catch (_) {
+                return (await cache.match(request)) ||
+                    (await cache.match('./index.html')) ||
+                    new Response('Немає доступу до збереженої сторінки. Відкрийте сайт один раз із підключенням до інтернету.', {
+                        status: 503,
+                        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+                    });
+            }
+        }
+
+        const cached = await cache.match(request);
+        if (cached) return cached;
+
+        try {
+            const response = await fetch(request);
+            if (response && response.ok) await cache.put(request, response.clone());
+            return response;
+        } catch (_) {
+            return new Response('', { status: 503, statusText: 'Offline' });
+        }
+    })());
+});
+
+self.addEventListener('message', event => {
+    const data = event.data || {};
+    if (data.type !== 'CACHE_CURRENT_PAGE' || typeof data.url !== 'string') return;
+    const pageUrl = new URL(data.url);
+    if (pageUrl.origin !== self.location.origin) return;
+    event.waitUntil((async () => {
+        try {
+            const response = await fetch(pageUrl.href, { cache: 'no-store' });
+            if (response && response.ok) {
+                const cache = await caches.open(CACHE_NAME);
+                await cache.put(pageUrl.href, response.clone());
+            }
+        } catch (_) {
+            // The page may already be available from cache; do not fail setup.
+        }
+    })());
+});

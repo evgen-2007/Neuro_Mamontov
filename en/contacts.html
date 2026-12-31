@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Контакти та зворотний зв'язок — Клінічний довідник МКХ-11">
+    <title>Контакти — НейроДовідник (МКХ-11)</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body id="top">
+
+    <!-- Сучасна шапка сайту -->
+    <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+        <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
+        <ul><li><a href="index.html">Головна</a></li><li><a href="classifications.html">Класифікації</a></li><li><a href="news.html">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html" aria-current="page">Контакти</a></li></ul>
+      </nav>
+      <div class="header-controls">
+        <details class="language-switcher">
+          <summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
+          <div class="language-options" aria-label="Доступні мови">
+            <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
+            <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
+            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+          </div>
+        </details>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+          <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div>
+    </div>
+  </header>
+
+    <!-- Основний вміст -->
+    <main>
+        <section class="contacts-section">
+            <h2>Контакти та підтримка</h2>
+            <p>Якщо у вас є пропозиції щодо покращення довідника, виявлені неточності в класифікаціях МКХ-11 чи інші питання, ви можете зв'язатися з розробником або залишити повідомлення через форму нижче.</p>
+
+            <div class="contact-card">
+                <h3>Інформація про розробника</h3>
+                <p><strong>Розробник:</strong> Мамонтов Євген Олександрович</p>
+                <p><strong>Навчальний заклад:</strong> Сумський державний університет (СумДУ)</p>
+                <p><strong>Електронна пошта:</strong> <a href="mailto:mamontovevgen2007@gmail.com">mamontovevgen2007@gmail.com</a></p>
+                <p><strong>GitHub репозиторій:</strong> <a href="https://github.com/evgen-2007/Neuro_Mamontov.git" target="_blank" rel="noopener noreferrer">Перейти до репозиторію</a></p>
+            </div>
+
+            <!-- Форма зворотного зв'язку для відправки на сервер -->
+            <div class="form-container-card">
+                <h3>Повідомити про проблему чи неточність</h3>
+                <form id="issueForm" class="feedback-form" novalidate>
+                    <div class="form-group">
+                        <label for="userName">Ваше ім'я:</label>
+                        <input type="text" id="userName" name="name" required placeholder="Введіть ваше ім'я"
+                               oninvalid="this.setCustomValidity('Будь ласка, заповніть це поле.')"
+                               oninput="this.setCustomValidity('')">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">Електронна пошта для зв'язку:</label>
+                        <input type="email" id="userEmail" name="email" required placeholder="example@gmail.com"
+                               oninvalid="this.setCustomValidity('Будь ласка, введіть коректну електронну пошту.')"
+                               oninput="this.setCustomValidity('')">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueText">Опис проблеми або пропозиції (код МКХ-11, текст тощо):</label>
+                        <textarea id="issueText" name="message" rows="5" required placeholder="Опишіть детально зауваження..."
+                                  oninvalid="this.setCustomValidity('Будь ласка, напишіть текст повідомлення.')"
+                                  oninput="this.setCustomValidity('')"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Надіслати</button>
+                </form>
+                <div id="formResponse" class="form-response"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер сайту -->
+    <footer>
+        <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
+    </footer>
+
+    <!-- Скрипт асинхронної відправки форми на хмарний бекенд Render з перевіркою заповненості -->
+    <script>
+        document.getElementById('issueForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const message = document.getElementById('issueText').value.trim();
+
+            const responseDiv = document.getElementById('formResponse');
+
+            if (!name || !email || !message) {
+                responseDiv.textContent = 'Будь ласка, заповніть усі поля форми перед відправкою!';
+                responseDiv.style.color = '#dc2626';
+                return;
+            }
+
+            const formData = {
+                name: name,
+                email: email,
+                message: message,
+                date: new Date().toISOString()
+            };
+
+            responseDiv.textContent = 'Відправка даних на сервер...';
+            responseDiv.style.color = '#1e3a8a';
+
+            try {
+                const response = await fetch('https://neuro-mamontov.onrender.com/api/report', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    responseDiv.textContent = 'Дякуємо! Ваше повідомлення успішно надіслано в Telegram.';
+                    responseDiv.style.color = '#16a34a';
+                    document.getElementById('issueForm').reset();
+                } else {
+                    throw new Error('Помилка сервера');
+                }
+            } catch (error) {
+                responseDiv.textContent = 'Помилка мережі: не вдалося зв\'язатися з хмарним сервером.';
+                responseDiv.style.color = '#dc2626';
+            }
+        });
+    </script>
+
+    <script src="scripts/offline-images.js"></script>
+    <script src="scripts/theme.js"></script>
+<script src="scripts/language-switcher.js"></script>
+</body>
+</html>

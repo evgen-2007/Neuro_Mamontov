@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог шести клінічних груп неврологічних захворювань за МКХ-11: огляд, коди та переходи до сторінок окремих нозологій."><meta name="robots" content="index,follow"><link rel="canonical" href="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="НейроДовідник"><meta property="og:title" content="Класифікації неврологічних захворювань — НейроДовідник"><meta property="og:description" content="Шість клінічних груп неврологічних захворювань за МКХ-11."><meta property="og:url" content="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:image" content="https://evgen-2007.github.io/Neuro_Mamontov/assets/social-preview.svg"><meta name="twitter:card" content="summary_large_image">
+    <title>Класифікації захворювань — НейроДовідник</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <style>
+        .catalog-search {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto 1.75rem;
+            padding: clamp(1rem, 2.5vw, 1.5rem);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            background: var(--bg-surface);
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+        }
+        .catalog-search > label {
+            display: block;
+            margin-bottom: 0.45rem;
+            color: var(--text-primary);
+            font-size: 1.08rem;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+        }
+        .catalog-search > p {
+            margin: 0 0 1rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            font-size: 0.94rem;
+        }
+        .catalog-search-field {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+        .catalog-search-field .search-icon {
+            position: absolute;
+            z-index: 1;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: block;
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .catalog-search-field > label {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+        .catalog-search-field input {
+            display: block;
+            box-sizing: border-box;
+        }
+        .catalog-search-field input {
+            width: 100%; min-height: 58px;
+            padding: 0.9rem 3.25rem 0.9rem 3.15rem;
+            border: 1px solid var(--border-subtle); border-radius: 14px;
+            background: var(--bg-elevated, var(--bg-surface));
+            color: var(--text-primary); font: inherit; font-size: 1rem;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.035);
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+        .catalog-search-field input::placeholder { color: var(--text-muted); opacity: 0.85; }
+        .catalog-search-field input:focus {
+            outline: none; border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-primary) 16%, transparent);
+        }
+        .catalog-search-field input::-webkit-search-cancel-button { cursor: pointer; }
+        .catalog-search-hint {
+            display: flex; justify-content: space-between; gap: 0.75rem;
+            flex-wrap: wrap; margin-top: 0.65rem;
+            color: var(--text-muted); font-size: 0.8rem;
+        }
+        .catalog-search-hint kbd {
+            padding: 0.12rem 0.4rem; border: 1px solid var(--border-subtle);
+            border-radius: 5px; background: var(--bg-elevated, var(--bg-surface)); font: inherit;
+        }
+        
+
+        .page-header-banner {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 60%, #1d4ed8 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.2);
+            border: 1px solid rgba(147, 197, 253, 0.25);
+        }
+
+        .page-header-banner h1 {
+            font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+            margin-bottom: 0.55rem;
+            color: #ffffff;
+        }
+
+        .page-header-banner p {
+            color: #e2e8f0;
+            max-width: 780px;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        
+    </style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Класифікації неврологічних захворювань","description":"Каталог шести клінічних груп неврологічних захворювань за МКХ-11.","inLanguage":"uk","url":"https://evgen-2007.github.io/Neuro_Mamontov/classifications.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Цереброваскулярні захворювання","url":"https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular.html"},{"@type":"ListItem","position":2,"name":"Демієлінізуючі захворювання","url":"https://evgen-2007.github.io/Neuro_Mamontov/demyelinating.html"},{"@type":"ListItem","position":3,"name":"Головний біль та епілепсія","url":"https://evgen-2007.github.io/Neuro_Mamontov/headache-epilepsy.html"},{"@type":"ListItem","position":4,"name":"Інфекційні захворювання","url":"https://evgen-2007.github.io/Neuro_Mamontov/infectious.html"},{"@type":"ListItem","position":5,"name":"Нейродегенеративні захворювання","url":"https://evgen-2007.github.io/Neuro_Mamontov/neurodegenerative.html"},{"@type":"ListItem","position":6,"name":"Травматичні ураження","url":"https://evgen-2007.github.io/Neuro_Mamontov/traumatic.html"},{"@type":"ListItem","position":7,"name":"Ішемічний інсульт (інфаркт мозку)","url":"https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular/ischemic-stroke.html"},{"@type":"ListItem","position":8,"name":"Транзиторна ішемічна атака","url":"https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular/tia.html"},{"@type":"ListItem","position":9,"name":"Внутрішньомозковий крововилив","url":"https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular/intracerebral-hemorrhage.html"}]}}
+</script>
+</head>
+<body id="top">
+
+    <!-- Сучасна шапка сайту -->
+    <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+        <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
+        <ul><li><a href="index.html">Головна</a></li><li><a href="classifications.html" aria-current="page">Класифікації</a></li><li><a href="news.html">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html">Контакти</a></li></ul>
+      </nav>
+      <div class="header-controls">
+        <details class="language-switcher">
+          <summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
+          <div class="language-options" aria-label="Доступні мови">
+            <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
+            <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
+            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+          </div>
+        </details>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+          <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div>
+    </div>
+  </header>
+
+    <!-- Основний вміст -->
+    <main id="main-content" tabindex="-1">
+        <section class="page-header-banner" aria-labelledby="classPageTitle">
+            <h1 id="classPageTitle">Класифікації неврологічних захворювань (МКХ-11)</h1>
+            <p>
+                Шість базових груп нозологій із блоку 08 Міжнародної класифікації хвороб 11-го перегляду: приклади клінічних станів, діапазони кодів, епідеміологічні орієнтири та швидкий перехід до деталей.
+            </p>
+        </section>
+
+        <section id="catalog">
+            <h2>Групи захворювань</h2>
+
+            <div class="catalog-search" id="catalogSearch">
+                <label for="searchInput">Асинхронний пошук у неврологічному довіднику</label>
+                <p>Шукайте за назвою, симптомом або кодом МКХ-11. Результати з’являються під час введення.</p>
+                <div class="catalog-search-field">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <label for="searchInput">Пошук захворювання або коду МКХ-11</label><input type="search" id="searchInput" placeholder="Знайти захворювання або код…" aria-label="Асинхронний пошук захворювань і кодів МКХ-11" autocomplete="off">
+                </div>
+                <div class="catalog-search-hint">
+                    <span>Пошук по всьому неврологічному довіднику</span>
+                    <span>Порада: введіть код, наприклад <kbd>8A80</kbd></span>
+                </div>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid">
+
+                <!-- Картка 1: Цереброваскулярні захворювання -->
+                <a href="cerebrovascular.html" class="card">
+                    <article>
+                        <img src="Asset/1_img.jpg" alt="МРТ знімок головного мозку при судинній патології" width="640" height="360" fetchpriority="high" loading="eager" decoding="async">
+                        <div class="card-content">
+                            <h3>Цереброваскулярні захворювання</h3>
+                            <p>Гострі або хронічні розлади мозкового кровообігу, що призводять до структурних ушкоджень тканини мозку.</p>
+                            <p><strong>Приклади нозологій:</strong></p>
+                            <ul>
+                                <li>Ішемічний інсульт</li>
+                                <li>Геморагічний інсульт</li>
+                                <li>Транзиторна ішемічна атака (ТІА)</li>
+                            </ul>
+                            <p class="card-stats"><strong>Статистика (ВООЗ / GBD):</strong> один із провідних внесків у неврологічний тягар інвалідності (~42 % неврологічних DALYs; понад 156 млн DALYs через інсульт у 2023 р.).</p>
+                            <div class="card-meta">
+                                <span>Код МКХ-11: <data value="8B00-8B6Z">8B00–8B6Z</data></span>
+                                <span>Оновлено: <time datetime="2026-09-23">23.09.2026</time></span>
+                            </div>
+                            <span class="card-open-hint">Відкрити розділ →</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Картка 2: Нейродегенеративні захворювання -->
+                <a href="neurodegenerative.html" class="card">
+                    <article>
+                        <img src="Asset/2_img.jpg" alt="Схематичне зображення нейродегенеративного процесу" width="640" height="360" loading="lazy" decoding="async">
+                        <div class="card-content">
+                            <h3>Нейродегенеративні захворювання</h3>
+                            <p>Група прогресуючих захворювань нервової системи, пов’язаних із поступовим ураженням нейронів. Прояви залежать від уражених ділянок мозку та конкретного діагнозу.</p>
+                            <p><strong>Приклади нозологій:</strong></p>
+                            <ul>
+                                <li>Хвороба Альцгеймера</li>
+                                <li>Хвороба Паркінсона</li>
+                                <li>Хвороба Гантінгтона</li>
+                            </ul>
+                            <p class="card-stats"><strong>Статистика (ВООЗ / GBD):</strong> хвороба Альцгеймера та інші деменції — ~2,2 млн смертей у 2023 р.; поширеність хвороби Паркінсона зростає зі старінням населення.</p>
+                            <div class="card-meta">
+                                <span>Код МКХ-11: <data value="8A00-8A0Z">8A00–8A0Z</data></span>
+                                <span>Оновлено: <time datetime="2026-09-23">23.09.2026</time></span>
+                            </div>
+                            <span class="card-open-hint">Відкрити розділ →</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Картка 3: Демієлінізуючі захворювання -->
+                <a href="demyelinating.html" class="card">
+                    <article>
+                        <img src="Asset/3_img.jpeg" alt="МРТ-сканування з вогнищами демієлінізації" width="640" height="360" loading="lazy" decoding="async">
+                        <div class="card-content">
+                            <h3>Демієлінізуючі захворювання ЦНС</h3>
+                            <p>Патології, за яких уражається мієлінова оболонка нервових волокон із порушенням проведення імпульсів.</p>
+                            <p><strong>Приклади нозологій:</strong></p>
+                            <ul>
+                                <li>Розсіяний склероз</li>
+                                <li>Гострий дисемінований енцефаломієліт (ADEM)</li>
+                                <li>Розлади спектра оптиконейромієліту (NMOSD)</li>
+                            </ul>
+                            <p class="card-stats"><strong>Статистика (GBD):</strong> розсіяний склероз має меншу глобальну частку DALYs порівняно з інсультом і мігренню, але частіше реєструється у жінок та в регіонах із вищою діагностичною доступністю.</p>
+                            <div class="card-meta">
+                                <span>Код МКХ-11: <data value="8A40-8A4Z">8A40–8A4Z</data></span>
+                                <span>Оновлено: <time datetime="2026-09-23">23.09.2026</time></span>
+                            </div>
+                            <span class="card-open-hint">Відкрити розділ →</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Картка 4: Розлади з головним болем та епілепсія -->
+                <a href="headache-epilepsy.html" class="card">
+                    <article>
+                        <img src="Asset/4_img.png" alt="Електроенцефалограма з параксизмальною активністю" width="640" height="360" loading="lazy" decoding="async">
+                        <div class="card-content">
+                            <h3>Розлади з головним болем та епілепсія</h3>
+                            <p>Оновлена група розладів: первинні цефалгії виділені в окремий великий клас разом з епілептичними синдромами.</p>
+                            <p><strong>Приклади нозологій:</strong></p>
+                            <ul>
+                                <li>Мігрень (різні форми)</li>
+                                <li>Головний біль напруги</li>
+                                <li>Епілепсія та епілептичні синдроми</li>
+                            </ul>
+                            <p class="card-stats"><strong>Статистика (ВООЗ / GBD):</strong> цефалгії (зокрема мігрень) — серед наймасовіших неврологічних станів за поширеністю; епілепсія охоплює десятки мільйонів людей у світі та входить до топ-10 за DALYs.</p>
+                            <div class="card-meta">
+                                <span>Код МКХ-11: <data value="8A80-8A8Z">8A80–8A8Z</data></span>
+                                <span>Оновлено: <time datetime="2026-09-23">23.09.2026</time></span>
+                            </div>
+                            <span class="card-open-hint">Відкрити розділ →</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Картка 5: Інфекційні захворювання нервової системи -->
+                <a href="infectious.html" class="card">
+                    <article>
+                        <img src="Asset/5_img.jpg" alt="Візуалізація запальних процесів ЦНС" width="640" height="360" loading="lazy" decoding="async">
+                        <div class="card-content">
+                            <h3>Інфекційні захворювання ЦНС</h3>
+                            <p>Запальні ураження головного і спинного мозку, спричинені специфічними вірусними, бактеріальними чи паразитарними агентами.</p>
+                            <p><strong>Приклади нозологій:</strong></p>
+                            <ul>
+                                <li>Бактеріальний менінгіт</li>
+                                <li>Кліщовий енцефаліт</li>
+                                <li>Нейросифіліс</li>
+                            </ul>
+                            <p class="card-stats"><strong>Статистика (GBD):</strong> менінгіт і енцефаліт формують мільйони випадків щорічно та входять до переліку ключових причин неврологічного тягаря (особливо у дітей та в країнах із низьким рівнем вакцинації).</p>
+                            <div class="card-meta">
+                                <span>Код МКХ-11: <data value="8C10-8C4Z">8C10–8C4Z</data></span>
+                                <span>Оновлено: <time datetime="2026-09-23">23.09.2026</time></span>
+                            </div>
+                            <span class="card-open-hint">Відкрити розділ →</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Картка 6: Травматичні ураження нервової системи -->
+                <a href="traumatic.html" class="card">
+                    <article>
+                        <img src="Asset/6_img.jpg" alt="Знімок при черепно-мозковій травмі" width="640" height="360" loading="lazy" decoding="async">
+                        <div class="card-content">
+                            <h3>Травматичні ураження ЦНС</h3>
+                            <p>Наслідки зовнішніх механічних впливів на череп, головний мозок та його оболонки.</p>
+                            <p><strong>Приклади нозологій:</strong></p>
+                            <ul>
+                                <li>Струс головного мозку</li>
+                                <li>Забій головного мозку</li>
+                                <li>Травматичний субарахноїдальний крововилив</li>
+                            </ul>
+                            <p class="card-stats"><strong>Статистика (ВООЗ / GBD):</strong> черепно-мозкові травми — одна з провідних причин травматичної інвалідності та смертності у світі, особливо внаслідок ДТП і падінь.</p>
+                            <div class="card-meta">
+                                <span>Код МКХ-11: <data value="NA00-NA0Z">NA00–NA0Z</data></span>
+                                <span>Оновлено: <time datetime="2026-09-23">23.09.2026</time></span>
+                            </div>
+                            <span class="card-open-hint">Відкрити розділ →</span>
+                        </div>
+                    </article>
+                </a>
+
+                <!-- Повідомлення, якщо нічого не знайдено -->
+                <div class="no-results" id="noResults" style="display: none;">За вашим запитом нічого не знайдено. Спробуйте змінити пошуковий ключ.</div>
+
+            </div>
+        </section>
+    </main>
+
+    <section class="form-container-card" aria-labelledby="reviewFormTitle" style="margin-top: 2rem;">
+    <h2 id="reviewFormTitle">Відгук та зауваження щодо матеріалу</h2>
+    <p class="detail-paragraph">
+        Поділіться коментарем або пропозицією щодо уточнення клінічного опису. Форма надсилається методом <strong>GET</strong>.
+    </p>
+
+    <form id="itemReviewForm" class="feedback-form" action="concussion-mild-tbi.html" method="get" novalidate>
+        <input type="hidden" name="item_id" value="concussion-mild-tbi">
+
+        <div class="form-group">
+            <label for="reviewerName">Ваше ім'я</label>
+            <input
+                type="text"
+                id="reviewerName"
+                name="reviewer_name"
+                required
+                minlength="2"
+                maxlength="80"
+                autocomplete="name"
+                aria-describedby="reviewerNameHint"
+                placeholder="Наприклад: Олена Коваленко"
+            >
+            <small id="reviewerNameHint" class="field-hint">Від 2 до 80 символів.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="reviewerEmail">Електронна пошта</label>
+            <input
+                type="email"
+                id="reviewerEmail"
+                name="reviewer_email"
+                required
+                autocomplete="email"
+                aria-describedby="reviewerEmailHint"
+                placeholder="name@example.com"
+            >
+            <small id="reviewerEmailHint" class="field-hint">Вкажіть коректну адресу електронної пошти.</small>
+        </div>
+
+        <fieldset class="form-fieldset">
+            <legend>Оцінка корисності матеріалу (1–5)</legend>
+            <label class="radio-option"><input type="radio" name="rating" value="1" required> 1</label>
+            <label class="radio-option"><input type="radio" name="rating" value="2"> 2</label>
+            <label class="radio-option"><input type="radio" name="rating" value="3"> 3</label>
+            <label class="radio-option"><input type="radio" name="rating" value="4"> 4</label>
+            <label class="radio-option"><input type="radio" name="rating" value="5"> 5</label>
+        </fieldset>
+
+        <div class="form-group">
+            <label for="reviewComment">Коментар або пропозиція</label>
+            <textarea
+                id="reviewComment"
+                name="comment"
+                required
+                minlength="10"
+                maxlength="1000"
+                aria-describedby="reviewCommentHint"
+                placeholder="Напишіть ваш відгук (не менше 10 символів)..."
+            ></textarea>
+            <small id="reviewCommentHint" class="field-hint">Від 10 до 1000 символів.</small>
+        </div>
+
+        <button type="submit" class="submit-btn">Надіслати відгук (GET)</button>
+        <div id="reviewFormStatus" class="form-response" role="status" aria-live="polite"></div>
+    </form>
+</section>
+
+    <!-- Футер сайту -->
+    <footer>
+        <p>&copy; 2026 НейроДовідник (МКХ-11)</p>
+    </footer>
+
+    <!-- Підключення централізованого скрипта пошуку -->
+    <script src="scripts/search.js"></script>
+    <script src="scripts/offline-images.js"></script>
+    <script src="scripts/forms-inspector.js"></script>
+    <script src="scripts/theme.js"></script>
+<script src="scripts/language-switcher.js"></script>
+</body>
+</html>
