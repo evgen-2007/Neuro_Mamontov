@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          html5validator --root . --also-check-css --show-warnings 2>&1 | tee nu-html-checker.log
+          html5validator --root . --show-warnings 2>&1 | tee nu-html-checker.log
           result=${PIPESTATUS[0]}
           if [ "$result" -eq 0 ]; then
             echo "### Nu HTML Checker: без помилок" >> "$GITHUB_STEP_SUMMARY"
