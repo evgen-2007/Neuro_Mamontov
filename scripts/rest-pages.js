@@ -85,7 +85,7 @@ function makeSkeletons(list) {
 function renderList(list, items) {
   list.replaceChildren(); list.setAttribute("aria-busy", "false");
   for (const item of items) {
-    const card = document.createElement("a"); card.className = "rest-disease-card"; card.href = "details.html?id=" + encodeURIComponent(item.id);
+    const card = document.createElement("a"); card.className = "rest-disease-card"; card.href = item.url;
     const title = document.createElement("h3"); title.textContent = item.title;
     const text = document.createElement("p"); text.textContent = item.text;
     const code = document.createElement("span"); code.textContent = "МКХ-11: " + item.code;
@@ -150,10 +150,39 @@ async function initDetails(root, service) {
   retryButton.addEventListener("click", load);
   await load();
 }
+async function syncExistingDetailPage(service) {
+  const currentPath = decodeURI(location.pathname).replace(/\\/+$/, "");
+  try {
+    const diseases = await service.list();
+    const disease = diseases.find(item => {
+      const itemPath = new URL(item.url, document.baseURI).pathname;
+      return decodeURI(itemPath).replace(/\\/+$/, "") === currentPath;
+    });
+    if (!disease) return;
+    const article = document.querySelector("main article");
+    if (!article) return;
+    // Keep the author's complete HTML article and its original layout intact.
+    // REST supplies only structured metadata; it never replaces the article body.
+    article.dataset.restDiseaseId = disease.id;
+    article.dataset.restRecordLoaded = "true";
+    const codeBadge = [...article.querySelectorAll("span")].find(node =>
+      node.textContent.trim().startsWith("МКХ-11:")
+    );
+    if (codeBadge && disease.code) {
+      const prefix = codeBadge.textContent.trim().startsWith("МКХ-11: код")
+        ? "МКХ-11: " : "МКХ-11: ";
+      codeBadge.textContent = prefix + disease.code;
+    }
+  } catch (error) {
+    // The original static page remains fully readable when the API is unavailable.
+    console.warn("Не вдалося синхронізувати метадані REST для сторінки:", error);
+  }
+}
 document.addEventListener("DOMContentLoaded", async () => {
   const service = await createService();
   const catalog = document.querySelector("[data-rest-catalog]");
   const details = document.querySelector("[data-rest-details]");
   if (catalog) { document.body.classList.add("rest-catalog-active"); await initCatalog(catalog, service); }
-  if (details && new URLSearchParams(location.search).has("id")) { details.hidden = false; const article = document.querySelector("main article"); if (article) article.hidden = true; await initDetails(details, service); }
+  if (details && new URLSearchParams(location.search).has("id")) { details.hidden = false; await initDetails(details, service); }
+  else if (!catalog) await syncExistingDetailPage(service);
 });
