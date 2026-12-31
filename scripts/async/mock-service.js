@@ -43,7 +43,7 @@ export function createMockService(diseases, reviews, options = DEFAULT_MOCK_OPTI
     async searchDiseases(query, signal) {
       await beforeRequest(signal);
       const normalized = query.trim().toLocaleLowerCase("uk-UA");
-      const found = normalized ? CATALOG_ITEMS.filter(item =>
+      const found = normalized ? diseases.filter(item =>
         [item.title, item.icdCode, item.category, item.summary].some(field => field.toLocaleLowerCase("uk-UA").includes(normalized))
       ) : diseases;
       return parseList(cloneJson(found), isDisease);
