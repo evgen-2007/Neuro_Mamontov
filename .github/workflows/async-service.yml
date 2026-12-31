@@ -27,16 +27,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install Nu HTML Checker client
-        run: python -m pip install html5validator
+      - name: Download current Nu HTML Checker
+        run: curl -fsSL https://github.com/validator/validator/releases/download/latest/vnu.jar -o vnu.jar
       - name: Validate project HTML
         shell: bash
         run: |
           set +e
-          html5validator --root . --show-warnings 2>&1 | tee nu-html-checker.log
+          java -jar vnu.jar --skip-non-html --format gnu . 2>&1 | tee nu-html-checker.log
           result=${PIPESTATUS[0]}
           if [ "$result" -eq 0 ]; then
             echo "### Nu HTML Checker: без помилок" >> "$GITHUB_STEP_SUMMARY"
