@@ -724,9 +724,6 @@ document.addEventListener('DOMContentLoaded', () => {
         mainEl.append(section);
     };
 
-    indexCurrentDocument();
-    startIndexing();
-
     const reportAsyncError = error => {
         if (error?.name !== 'AbortError') console.error('Помилка асинхронної роботи пошуку:', error);
     };
@@ -739,6 +736,9 @@ document.addEventListener('DOMContentLoaded', () => {
             reportAsyncError(error);
         });
     };
+    indexCurrentDocument();
+    startIndexing();
+
     const scheduleSearch = asyncToolsPromise.then(asyncTools =>
         asyncTools.debounce(() => { void renderSearchResults().catch(reportAsyncError); }, 180)
     );
