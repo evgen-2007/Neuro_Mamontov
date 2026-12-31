@@ -22,9 +22,8 @@ function saveFavorites(ids) {
 }
 function pluralize(count) {
   const ten = count % 10, hundred = count % 100;
-  if (ten === 1 && hundred !== 11) return "позицію";
-  if (ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14)) return "позиції";
-  return "позицій";
+  if (ten >= 1 && ten <= 4 && (hundred < 12 || hundred > 14)) return "захворювання";
+  return "захворювань";
 }
 function init() {
   const list = document.getElementById("catalogList");
