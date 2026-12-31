@@ -699,19 +699,15 @@ document.addEventListener('DOMContentLoaded', () => {
     indexCurrentDocument();
     crawlSitePages();
 
-    const scheduleSearch = (() => {
-        let timer;
-        return () => {
-            if (timer !== undefined) clearTimeout(timer);
-            timer = setTimeout(() => { void renderSearchResults(); }, 180);
-        };
-    })();
+    const scheduleSearch = asyncToolsPromise.then(asyncTools =>
+        asyncTools.debounce(() => { void renderSearchResults(); }, 180)
+    );
 
     searchInput.addEventListener('input', () => {
         if (!isIndexing && !indexingDone) {
             crawlSitePages();
         }
-        scheduleSearch();
+        void scheduleSearch.then(schedule => schedule());
     });
 
     searchInput.addEventListener('focus', () => {
