@@ -8,7 +8,7 @@ export type FetchFn = (input: RequestInfo | URL, init?: RequestInit) => Promise<
 export function buildUrl(base: string, resource: string, id?: string): URL { const root = new URL(base.endsWith("/") ? base : base + "/"); return new URL(id === undefined ? resource : resource + "/" + encodeURIComponent(id), root); }
 export function buildSearchParams(query: string): URLSearchParams {
  const params = new URLSearchParams(); const normalized = query.trim().toLocaleLowerCase("uk-UA").replace(/\s+/g, " ");
- if (normalized) params.set("_where", `title_like.${normalized}||code_like.${normalized}||category_like.${normalized}||text_like.${normalized}`);
+ if (normalized) params.set("_where", JSON.stringify({ or: [{ title: { contains: normalized } }, { code: { contains: normalized } }, { category: { contains: normalized } }, { text: { contains: normalized } }] }));
  return params;
 }
 async function requestText(fetchFn: FetchFn, url: URL, signal: AbortSignal): Promise<string> {
