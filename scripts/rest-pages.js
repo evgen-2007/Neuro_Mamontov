@@ -147,5 +147,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   const catalog = document.querySelector("[data-rest-catalog]");
   const details = document.querySelector("[data-rest-details]");
   if (catalog) { document.body.classList.add("rest-catalog-active"); await initCatalog(catalog, service); }
-  if (details && new URLSearchParams(location.search).has("id")) { const article = document.querySelector("main article"); if (article) article.hidden = true; await initDetails(details, service); }
+  if (details && new URLSearchParams(location.search).has("id")) { details.hidden = false; const article = document.querySelector("main article"); if (article) article.hidden = true; await initDetails(details, service); }
 });
