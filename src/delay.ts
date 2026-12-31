@@ -4,11 +4,8 @@ export function delay(ms: number, signal?: AbortSignal): Promise<void> {
       reject(signal.reason ?? new DOMException("Операцію скасовано", "AbortError"));
       return;
     }
-
     let settled = false;
-    const cleanup = (): void => {
-      signal?.removeEventListener("abort", onAbort);
-    };
+    const cleanup = (): void => signal?.removeEventListener("abort", onAbort);
     const finish = (): void => {
       if (settled) return;
       settled = true;

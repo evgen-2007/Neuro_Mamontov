@@ -1,25 +1,29 @@
 import type { Disease } from "./types/disease.js";
-import type { Review } from "./types/review.js";
 import type { DiseaseService } from "./disease-service.js";
 import { NotFoundError } from "./errors.js";
-
 export interface DetailsData {
   disease: Disease;
-  reviews: Review[] | null;
   related: Disease[];
+  relatedAvailable: boolean;
 }
-
-export async function loadDetails(service: DiseaseService, id: string, signal?: AbortSignal): Promise<DetailsData> {
-  const [diseaseResult, reviewsResult] = await Promise.allSettled([
-    service.getDisease(id, signal), service.getReviews(id, signal)
+export async function loadDetails(
+  service: DiseaseService,
+  id: string,
+  signal?: AbortSignal
+): Promise<DetailsData> {
+  const [diseaseResult, listResult] = await Promise.allSettled([
+    service.getDisease(id, signal),
+    service.getDiseases(signal)
   ]);
   if (diseaseResult.status === "rejected") {
     if (diseaseResult.reason instanceof NotFoundError) throw diseaseResult.reason;
     throw diseaseResult.reason;
   }
   const disease = diseaseResult.value;
-  const reviews = reviewsResult.status === "fulfilled" ? reviewsResult.value : null;
+  const relatedAvailable = listResult.status === "fulfilled";
+  const related = relatedAvailable
+    ? listResult.value.filter(item => item.url !== disease.url && item.category === disease.category).slice(0, 6)
+    : [];
   if (signal?.aborted) throw signal.reason ?? new DOMException("Операцію скасовано", "AbortError");
-  const related = await service.getDiseasesByCategory(disease.category, signal);
-  return { disease, reviews, related: related.filter((item) => item.id !== disease.id).slice(0, 3) };
+  return { disease, related, relatedAvailable };
 }
