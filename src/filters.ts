@@ -7,9 +7,7 @@ export interface CatalogState {
 }
 
 export const DEFAULT_STATE: CatalogState = {
-  query: "",
-  category: "all",
-  sort: "title-asc"
+  query: "", category: "all", sort: "title-asc"
 };
 
 export function filterByCategory(items: readonly Disease[], category: string): Disease[] {

@@ -14,10 +14,7 @@ export interface MockOptions {
 }
 
 export const DEFAULT_MOCK_OPTIONS: MockOptions = {
-  minDelay: 300,
-  maxDelay: 1200,
-  failureRate: 0,
-  random: Math.random
+  minDelay: 300, maxDelay: 1200, failureRate: 0, random: Math.random
 };
 
 export function readMockOptions(search: string): MockOptions {
@@ -25,20 +22,22 @@ export function readMockOptions(search: string): MockOptions {
   const options: MockOptions = { ...DEFAULT_MOCK_OPTIONS };
   const delayValue = params.get("delay");
   const failureValue = params.get("failureRate");
-
   if (delayValue !== null && delayValue.trim() !== "") {
     const parsed = Number(delayValue);
-    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 60000) {
-      options.delay = parsed;
-    }
+    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 60000) options.delay = parsed;
   }
   if (failureValue !== null && failureValue.trim() !== "") {
     const parsed = Number(failureValue);
-    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) {
-      options.failureRate = parsed;
-    }
+    if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) options.failureRate = parsed;
   }
   return options;
+}
+
+function cloneJson(value: unknown): unknown {
+  const serialized = JSON.stringify(value);
+  if (serialized === undefined) throw new TypeError("Неможливо серіалізувати дані");
+  const parsed: unknown = JSON.parse(serialized);
+  return parsed;
 }
 
 export function createMockService(
@@ -55,24 +54,20 @@ export function createMockService(
     }
   }
 
-  function parseDiseases(data: unknown): Disease[] {
-    return parseList(JSON.parse(JSON.stringify(data)) as unknown, isDisease);
-  }
-
   return {
     async getDiseases(signal?: AbortSignal): Promise<Disease[]> {
       await beforeRequest(signal);
-      return parseDiseases(diseases);
+      return parseList(cloneJson(diseases), isDisease);
     },
     async getDisease(id: string, signal?: AbortSignal): Promise<Disease> {
       await beforeRequest(signal);
       const found = diseases.find((disease) => disease.id === id);
       if (!found) throw new NotFoundError(id);
-      return parseOne(JSON.parse(JSON.stringify(found)) as unknown, isDisease);
+      return parseOne(cloneJson(found), isDisease);
     },
     async getDiseasesByCategory(category: string, signal?: AbortSignal): Promise<Disease[]> {
       await beforeRequest(signal);
-      return parseDiseases(diseases.filter((disease) => disease.category === category));
+      return parseList(cloneJson(diseases.filter((disease) => disease.category === category)), isDisease);
     },
     async searchDiseases(query: string, signal?: AbortSignal): Promise<Disease[]> {
       await beforeRequest(signal);
@@ -81,12 +76,11 @@ export function createMockService(
         [disease.title, disease.icdCode, disease.category, disease.summary]
           .some((field) => field.toLocaleLowerCase("uk-UA").includes(normalized))
       );
-      return parseDiseases(result);
+      return parseList(cloneJson(result), isDisease);
     },
     async getReviews(diseaseId: string, signal?: AbortSignal): Promise<Review[]> {
       await beforeRequest(signal);
-      const result = reviews.filter((review) => review.diseaseId === diseaseId);
-      return parseList(JSON.parse(JSON.stringify(result)) as unknown, isReview);
+      return parseList(cloneJson(reviews.filter((review) => review.diseaseId === diseaseId)), isReview);
     }
   };
 }

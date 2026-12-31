@@ -1,0 +1,11 @@
+{
+  "name": "neuro-mamontov",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "checks": "npm run build && node build/src/checks.js"
+  },
+  "devDependencies": { "typescript": "^5.8.3" }
+}

@@ -1,7 +1,7 @@
-export function debounce<T extends (...args: never[]) => void>(callback: T, waitMs: number): T {
+export function debounce(callback: () => void, waitMs: number): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
-  return ((...args: never[]) => {
+  return (): void => {
     if (timer !== undefined) clearTimeout(timer);
-    timer = setTimeout(() => callback(...args), waitMs);
-  }) as T;
+    timer = setTimeout(callback, waitMs);
+  };
 }
