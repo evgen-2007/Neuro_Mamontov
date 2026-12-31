@@ -155,7 +155,7 @@
     <main>
         <section class="page-header-banner" aria-labelledby="litPageTitle">
             <h1 id="litPageTitle">Корисна література</h1>
-            <p>Оберіть один або кілька PDF-файлів із каталогу <code>doc/</code> та натисніть «Завантажити вибрані», щоб зберегти їх на комп'ютер.</p>
+            <p>Завантажуйте наявні в каталозі PDF-файли або відкривайте додаткові безкоштовні підручники й документи з офіційних джерел. Зовнішні видання відкриваються безпосередньо у видавця або ВООЗ.</p>
         </section>
 
         <form id="literatureDownloadForm" aria-label="Завантаження PDF-файлів на комп'ютер">
@@ -173,6 +173,58 @@
 
             <div id="literatureStatus" class="literature-status" role="status" aria-live="polite"></div>
         </form>
+
+        <section aria-labelledby="openAccessHeading" style="margin-top:2rem;">
+            <div class="page-header-banner" style="background:linear-gradient(135deg,#064e3b 0%,#047857 60%,#059669 100%);">
+                <h2 id="openAccessHeading">Додаткові підручники та відкриті PDF</h2>
+                <p>Добірка матеріалів із відкритим доступом. PDF відкриваються або завантажуються з офіційних сайтів видавців і ВООЗ; файли не перепубліковано на цьому сайті.</p>
+            </div>
+            <ul class="literature-list">
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Textbook of Neurology I: From Symptoms to Diagnosis in Central Nervous System Diseases and Basic Neurology</strong><br><small>Інститутська університетська преса Istanbul University-Cerrahpaşa • 2024 • 271 сторінка • відкритий доступ</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://www.iuc-universitypress.org/index.php?download_id=36&amp;route=product%2Fdownload" target="_blank" rel="noopener noreferrer">⬇ PDF підручника</a>
+                </li>
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Neurology Textbook II: Central Nervous System Diseases and Treatments</strong><br><small>Istanbul University-Cerrahpaşa • 2024 • 352 сторінки • відкритий доступ</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://www.iuc-universitypress.org/index.php?download_id=35&amp;route=product%2Fdownload" target="_blank" rel="noopener noreferrer">⬇ PDF підручника</a>
+                </li>
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Global status report on neurology</strong><br><small>Всесвітня організація охорони здоров’я • 2025 • 285 сторінок • глобальний огляд неврологічної допомоги</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://www.who.int/publications/i/item/9789240116139" target="_blank" rel="noopener noreferrer">Відкрити сторінку PDF ВООЗ</a>
+                </li>
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Integrating stroke services in health-care systems: A practical approach</strong><br><small>ВООЗ • 2025 • 90 сторінок • організація допомоги при інсульті</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://iris.who.int/bitstream/handle/10665/336231/9789290228134-eng.pdf" target="_blank" rel="noopener noreferrer">⬇ Відкрити PDF</a>
+                </li>
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Package of interventions for rehabilitation: Module 3 — Neurological conditions</strong><br><small>ВООЗ • 2023 • 192 сторінки • реабілітація після інсульту, при хворобі Паркінсона, деменції, ДЦП, ЧМТ та ураженні спинного мозку</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://iris.who.int/bitstream/handle/10665/370504/9789240071131-eng.pdf" target="_blank" rel="noopener noreferrer">⬇ Відкрити PDF</a>
+                </li>
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Package of interventions for rehabilitation: Module 3 — Web annex</strong><br><small>ВООЗ • 2023 • огляди літератури, клінічні настанови та таблиці доказів для неврологічної реабілітації</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://www.who.int/publications/i/item/9789240071155" target="_blank" rel="noopener noreferrer">Відкрити PDF ВООЗ</a>
+                </li>
+                <li class="literature-item">
+                    <div class="literature-item-main">
+                        <div><strong>Neurobiology of Stroke Recovery: Clinical Pathways in Stroke Rehabilitation</strong><br><small>Springer Nature • 2021 • книга у відкритому доступі на NCBI Bookshelf</small></div>
+                    </div>
+                    <a class="literature-single-btn" href="https://www.ncbi.nlm.nih.gov/books/NBK585590/" target="_blank" rel="noopener noreferrer">Читати / PDF</a>
+                </li>
+            </ul>
+            <p class="literature-status">Примітка: посилання ведуть до першоджерел. Для підручників IUC і матеріалів ВООЗ дотримуйтеся умов ліцензії, зазначених видавцем.</p>
+        </section>
     </main>
 
     <footer>
@@ -195,7 +247,7 @@
                 {
                     id: 'doc-emergency-neurology',
                     title: 'Невідкладні стани в неврології',
-                    fileName: 'Невідкладні стани в неврології.pdf'
+                    fileName: 'Невідкладні стани в неврлогії.pdf'
                 },
                 {
                     id: 'doc-child-neurology',
