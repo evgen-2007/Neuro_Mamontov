@@ -5,5 +5,5 @@
     "exactOptionalPropertyTypes": false, "allowJs": true, "checkJs": false,
     "noEmit": true, "lib": ["ES2022", "DOM", "DOM.Iterable"], "skipLibCheck": true
   },
-  "include": ["src/**/*.ts", "scripts/catalog-data.js"]
+  "include": ["src/**/*.ts", "tests/**/*.ts", "scripts/catalog-data.js"]
 }
