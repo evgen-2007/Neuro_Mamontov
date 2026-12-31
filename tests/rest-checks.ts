@@ -3,6 +3,7 @@ import { HttpError, NetworkError, NotFoundError, ParseError } from "../src/error
 import { retry, backoffDelay, isRetryable } from "../src/retry.js";
 import { toListState, describeError } from "../src/load-state.js";
 import { readDataSource } from "../src/config.js";
+import { isRecord } from "../src/parse.js";
 import type { Disease } from "../src/types/disease.js";
 
 function assert(condition: boolean, message: string): void { if (!condition) throw new Error("Assertion failed: " + message); }
@@ -52,6 +53,14 @@ async function run(): Promise<void> {
  assert(readDataSource("", "evgen-2007.github.io") === "mock", "GitHub Pages використовує mock");
  assert(readDataSource("?source=mock", "localhost") === "mock", "параметр source має пріоритет");
  assert(readDataSource("?source=api", "evgen-2007.github.io") === "api", "source=api має пріоритет");
+
+ const validPrice = await new Response('{"price":65}', { status:200 }).json();
+ const malformedPrice = await new Response('{"price":"65"}', { status:200 }).json();
+ const hasNumericPrice = (value: unknown): value is { price: number } =>
+  isRecord(value) && typeof value.price === "number";
+ assert(hasNumericPrice(validPrice), "JSON number price passes the numeric type guard");
+ assert(isRecord(malformedPrice) && typeof malformedPrice.price === "string", "JSON decoding preserves a string price");
+ assert(!hasNumericPrice(malformedPrice), 'the string value "65" is rejected by the numeric type guard');
  console.log("Успішно виконано перевірок REST API.");
 }
 await run();
