@@ -39,7 +39,11 @@ export function createDiseaseService(options = {}) {
   }
 
   function setIndex(items) {
-    index = parseList(items, isDisease);
+    const unique = new Map();
+    for (const item of parseList(items, isDisease)) {
+      if (!unique.has(item.url)) unique.set(item.url, item);
+    }
+    index = [...unique.values()];
   }
 
   return {
