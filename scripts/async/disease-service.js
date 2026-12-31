@@ -40,7 +40,12 @@ export function createDiseaseService(options = {}) {
 
   function setIndex(items) {
     const unique = new Map();
-    for (const item of parseList(items, isDisease)) {
+    // Пошукові записи формуються з HTML-сторінок і мають url, але не завжди окремий id.
+    // URL є стабільним ідентифікатором такого запису.
+    const candidates = Array.isArray(items)
+      ? items.map(item => ({ ...item, id: item?.id || item?.url || "" }))
+      : [];
+    for (const item of parseList(candidates, isDisease)) {
       if (!unique.has(item.url)) unique.set(item.url, item);
     }
     index = [...unique.values()];
