@@ -1,4 +1,3 @@
-import type { DiseaseService } from "./disease-service.js";
 export const API_BASE_URL = "http://localhost:3000";
 export const REQUEST_TIMEOUT_MS = 5000;
 export type DataSource = "api" | "mock";
