@@ -1,22 +1,26 @@
 (function () {
-    const SUBDIR_PATTERN = /\/(infectious|traumatic|demyelinating|cerebrovascular|neurodegenerative|epilepsy|headache)\//;
-    const OFFLINE_IMAGE_NAME = 'no_internet.png';
+    'use strict';
+
     const OVERLAY_ID = 'offline-fullscreen-overlay';
+    const STORAGE_KEY = 'neuro-guide-offline';
+    const PROBE_TIMEOUT = 5000;
+    const scriptUrl = document.currentScript && document.currentScript.src
+        ? new URL(document.currentScript.src)
+        : new URL('scripts/offline-images.js', window.location.href);
+    const siteRoot = new URL('../', scriptUrl);
+    const offlineImageUrl = new URL('no_internet.png', siteRoot).href;
+    let checking = false;
 
-    function getPrefix() {
-        const path = window.location.pathname.replace(/\\/g, '/');
-        return SUBDIR_PATTERN.test(path) ? '../' : '';
-    }
-
-    function getOfflineSrc() {
-        return getPrefix() + OFFLINE_IMAGE_NAME;
+    function setOfflineFlag(value) {
+        try {
+            if (value) localStorage.setItem(STORAGE_KEY, '1');
+            else localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
     }
 
     function ensureOverlay() {
         let overlay = document.getElementById(OVERLAY_ID);
-        if (overlay) {
-            return overlay;
-        }
+        if (overlay) return overlay;
 
         overlay = document.createElement('div');
         overlay.id = OVERLAY_ID;
@@ -24,64 +28,98 @@
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
         overlay.setAttribute('aria-label', "Немає з'єднання з інтернетом");
-        overlay.hidden = true;
 
         const img = document.createElement('img');
-        img.src = getOfflineSrc();
+        img.src = offlineImageUrl;
         img.alt = "Немає з'єднання з інтернетом";
         img.className = 'offline-fullscreen-img';
+
+        const message = document.createElement('p');
+        message.className = 'offline-message';
+        message.textContent = "З’єднання з інтернетом відсутнє. Перевірте мережу та спробуйте ще раз.";
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'offline-retry-btn';
-        retryBtn.textContent = 'Перевірити з’єднання та оновити';
-        retryBtn.addEventListener('click', function () {
-            window.location.reload();
+        retryBtn.textContent = 'Перевірити з’єднання';
+        retryBtn.addEventListener('click', async function () {
+            retryBtn.disabled = true;
+            retryBtn.textContent = 'Перевіряємо…';
+            const connected = await checkInternet();
+            retryBtn.disabled = false;
+            retryBtn.textContent = connected ? 'З’єднання відновлено — оновити' : 'Немає з’єднання — повторити';
+            if (connected) window.location.reload();
         });
 
         overlay.appendChild(img);
+        overlay.appendChild(message);
         overlay.appendChild(retryBtn);
-
-        const targetParent = document.body || document.documentElement;
-        targetParent.appendChild(overlay);
+        (document.body || document.documentElement).appendChild(overlay);
         return overlay;
     }
 
-    function showFullscreenOffline() {
-        const overlay = ensureOverlay();
-        const img = overlay.querySelector('img');
-        if (img) {
-            const desiredSrc = getOfflineSrc();
-            if (img.getAttribute('src') !== desiredSrc) {
-                img.setAttribute('src', desiredSrc);
-            }
-        }
-        overlay.hidden = false;
+    function showOffline() {
+        setOfflineFlag(true);
+        ensureOverlay().hidden = false;
         document.documentElement.classList.add('is-offline-locked');
     }
 
-    function hideFullscreenOffline() {
+    function hideOffline() {
         const overlay = document.getElementById(OVERLAY_ID);
-        if (overlay) {
-            overlay.hidden = true;
-        }
+        if (overlay) overlay.hidden = true;
         document.documentElement.classList.remove('is-offline-locked');
+        setOfflineFlag(false);
     }
 
-    function syncOfflineState() {
-        if (navigator.onLine === false) {
-            showFullscreenOffline();
-        } else {
-            hideFullscreenOffline();
+    async function checkInternet() {
+        if (checking) return false;
+        checking = true;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), PROBE_TIMEOUT);
+        try {
+            const probeUrl = new URL('no_internet.png', siteRoot);
+            probeUrl.searchParams.set('__connection_check', String(Date.now()));
+            const response = await fetch(probeUrl.href, {
+                method: 'GET',
+                cache: 'no-store',
+                credentials: 'same-origin',
+                signal: controller.signal
+            });
+            if (!response.ok) throw new Error('Network probe failed');
+            hideOffline();
+            return true;
+        } catch (_) {
+            showOffline();
+            return false;
+        } finally {
+            clearTimeout(timeout);
+            checking = false;
+        }
+    }
+
+    function start() {
+        let wasOffline = false;
+        try { wasOffline = localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) {}
+        if (wasOffline || navigator.onLine === false) showOffline();
+        checkInternet();
+
+        window.addEventListener('offline', showOffline);
+        window.addEventListener('online', checkInternet);
+        window.setInterval(function () {
+            if (navigator.onLine !== false) checkInternet();
+        }, 15000);
+
+        // Install a same-origin cache so a previously visited page and its
+        // offline illustration can still open after a reload without internet.
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(new URL('../service-worker.js', scriptUrl).href)
+                .catch(error => console.warn('Не вдалося зареєструвати офлайн-кеш:', error));
         }
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', syncOfflineState);
+        document.addEventListener('DOMContentLoaded', start, { once: true });
     } else {
-        syncOfflineState();
+        start();
     }
-
-    window.addEventListener('offline', showFullscreenOffline);
-    window.addEventListener('online', hideFullscreenOffline);
 })();
