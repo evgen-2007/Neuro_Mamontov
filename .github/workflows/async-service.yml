@@ -19,6 +19,14 @@ jobs:
       - run: npm run checks
       - name: Check browser REST script syntax
         run: node --check scripts/rest-pages.js
+      - name: Check new browser and API module syntax
+        run: |
+          node --check scripts/disease-runtime.js
+          node --check scripts/catalog-page.js
+          node --check scripts/catalog-admin.js
+          node --check scripts/catalog-edit.js
+          node --check scripts/catalog-details.js
+          node --check scripts/api-server.js
       - name: Verify live REST API endpoints
         shell: bash
         run: |
