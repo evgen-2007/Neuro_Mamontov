@@ -52,12 +52,18 @@
   function suppressGoogleBanner() {
     document.querySelectorAll('iframe.goog-te-banner-frame, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt')
       .forEach(function (element) { element.remove(); });
-    if (document.body) {
-      document.body.style.setProperty('top', '0px', 'important');
-      document.body.style.setProperty('margin-top', '0px', 'important');
+    function keepAtTop(element, property) {
+      if (element.style.getPropertyValue(property) !== '0px' ||
+          element.style.getPropertyPriority(property) !== 'important') {
+        element.style.setProperty(property, '0px', 'important');
+      }
     }
-    document.documentElement.style.setProperty('top', '0px', 'important');
-    document.documentElement.style.setProperty('margin-top', '0px', 'important');
+    if (document.body) {
+      keepAtTop(document.body, 'top');
+      keepAtTop(document.body, 'margin-top');
+    }
+    keepAtTop(document.documentElement, 'top');
+    keepAtTop(document.documentElement, 'margin-top');
   }
 
   function watchGoogleBanner() {
