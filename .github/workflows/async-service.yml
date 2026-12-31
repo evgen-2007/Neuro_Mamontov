@@ -17,6 +17,25 @@ jobs:
       - run: npm install
       - run: npm run typecheck
       - run: npm run checks
+      - name: Verify live REST API endpoints
+        shell: bash
+        run: |
+          npm run api > json-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/diseases > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat json-server.log
+            exit 1
+          fi
+          node scripts/api-smoke-test.js
 
   html-validation:
     name: W3C Nu HTML Checker
