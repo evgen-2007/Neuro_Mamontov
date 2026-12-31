@@ -2,6 +2,7 @@ import type { DiseaseService } from "./disease-service.js";
 import type { NewDisease } from "./types/menu-item-patch.js";
 import { setPending } from "./form-state.js";
 import { NOTICES } from "./notice.js";
+import { describeError } from "./errors.js";
 export function initCreatePage(service:DiseaseService,form:HTMLFormElement):void{
  const status=form.querySelector<HTMLElement>('[role="status"]');if(!status)return;
  form.addEventListener("submit",async event=>{
@@ -10,7 +11,7 @@ export function initCreatePage(service:DiseaseService,form:HTMLFormElement):void
   const item:NewDisease={url:"details.html",title,code,category,sectionUrl:sections[category]??"classifications.html",text,rawText:text};
   setPending(form,true,status,"Додавання позиції…");
   try{const created=await service.createItem(item);const target=new URL("details.html",location.href);target.searchParams.set("id",created.id);target.searchParams.set("notice",NOTICES.created);target.searchParams.set("record",JSON.stringify(created));location.assign(target.href);}
-  catch(error:unknown){status.textContent=error instanceof Error?error.message:"Не вдалося додати позицію. Спробуйте ще раз.";}
+  catch(error:unknown){status.textContent=describeError(error);}
   finally{setPending(form,false,status,status.textContent??"");}
  });
 }
