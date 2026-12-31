@@ -66,11 +66,16 @@ export function createDiseaseService(options = {}) {
         .filter(item => normalize(item.category) === target);
     },
     async getDisease(id, signal) {
-      const indexed = index.find(item => item.id === id || item.url === id ||
-        decodeURIComponent(item.url).endsWith("/" + id));
+      const indexed = index.find(item => item.id === id || item.url === id || item.url.endsWith("/" + id));
       const url = indexed?.url ?? id;
       if (!url || typeof url !== "string") throw new NotFoundError(String(id));
-      const page = await getPage(url, signal);
+      let page;
+      try {
+        page = await getPage(url, signal);
+      } catch (error) {
+        if (error instanceof ServiceError && error.message.includes("HTTP 404")) throw new NotFoundError(id);
+        throw error;
+      }
       const doc = new DOMParser().parseFromString(page.html, "text/html");
       const main = doc.querySelector("main") ?? doc.body;
       if (!main) throw new NotFoundError(id);
