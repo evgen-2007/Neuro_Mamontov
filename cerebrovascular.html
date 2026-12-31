@@ -14,26 +14,33 @@
 
     <!-- Сучасна шапка сайту -->
     <header class="site-header">
-        <div class="header-container">
-            <a href="index.html" class="logo-link">
-                <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
-                <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
-            </a>
-
-            <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true"><span class="menu-toggle-icon" aria-hidden="true"></span></button><nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
-                <ul>
-                    <li><a href="index.html">Головна</a></li>
-                    <li><a href="classifications.html" aria-current="page">Класифікації</a></li>
-                    <li><a href="about.html">Про проєкт</a></li>
-                    <li><a href="contacts.html">Контакти</a></li>
-                </ul>
-            </nav>
-            <div class="header-controls"><button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button></div>
-
-            <!-- Інтерактивне поле пошуку -->
-
-        </div>
-    </header>
+    <div class="header-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+        <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
+        <ul><li><a href="index.html">Головна</a></li><li><a href="classifications.html">Класифікації</a></li><li><a href="news.html">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html">Контакти</a></li></ul>
+      </nav>
+      <div class="header-controls">
+        <details class="language-switcher">
+          <summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
+          <div class="language-options" aria-label="Доступні мови">
+            <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
+            <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
+            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+          </div>
+        </details>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+          <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div>
+    </div>
+  </header>
 
     <!-- Основний вміст -->
     <main>
@@ -233,5 +240,6 @@
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
     <script type="module" src="scripts/rest-pages.js"></script>
+<script src="scripts/language-switcher.js"></script>
 </body>
 </html>
