@@ -2,7 +2,8 @@
   'use strict';
 
   const LANGUAGE_KEY = 'neuro_guide_language';
-  const FLAGS = { uk: '🇺🇦', en: '🇬🇧', pl: '🇵🇱' };
+  const FLAGS = { uk: 'Українська', en: 'English', pl: 'Polski' };
+  const FLAG_BASE = new URL('../assets/flags/', document.currentScript.src);
   let googleScriptRequested = false;
 
   function readLanguage() {
@@ -26,15 +27,49 @@
     try { localStorage.setItem(LANGUAGE_KEY, language); } catch (_) {}
   }
 
+  function renderFlag(container, language) {
+    if (!container) return;
+    const flag = document.createElement('img');
+    flag.className = 'language-flag';
+    flag.src = new URL((language in FLAGS ? language : 'uk') + '.svg', FLAG_BASE).href;
+    flag.alt = '';
+    flag.setAttribute('aria-hidden', 'true');
+    container.replaceChildren(flag);
+  }
+
   function renderLanguage() {
     const language = readLanguage();
     document.querySelectorAll('[data-current-flag]').forEach(function (node) {
-      node.textContent = FLAGS[language] || FLAGS.uk;
+      renderFlag(node, language);
     });
     document.querySelectorAll('[data-translate-lang]').forEach(function (button) {
-      const selected = button.getAttribute('data-translate-lang') === language;
-      button.setAttribute('aria-pressed', String(selected));
+      const selectedLanguage = button.getAttribute('data-translate-lang');
+      button.setAttribute('aria-pressed', String(selectedLanguage === language));
+      renderFlag(button.querySelector('span[aria-hidden="true"]'), selectedLanguage);
     });
+  }
+
+  function suppressGoogleBanner() {
+    document.querySelectorAll('iframe.goog-te-banner-frame, .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt')
+      .forEach(function (element) { element.remove(); });
+    if (document.body) {
+      document.body.style.setProperty('top', '0px', 'important');
+      document.body.style.setProperty('margin-top', '0px', 'important');
+    }
+    document.documentElement.style.setProperty('top', '0px', 'important');
+    document.documentElement.style.setProperty('margin-top', '0px', 'important');
+  }
+
+  function watchGoogleBanner() {
+    suppressGoogleBanner();
+    const observer = new MutationObserver(suppressGoogleBanner);
+    observer.observe(document.documentElement, {
+      childList: true, subtree: true, attributes: true,
+      attributeFilter: ['style', 'class']
+    });
+    window.addEventListener('load', suppressGoogleBanner);
+    window.setTimeout(suppressGoogleBanner, 500);
+    window.setTimeout(suppressGoogleBanner, 1500);
   }
 
   function initGoogleTranslate() {
@@ -80,5 +115,6 @@
   });
 
   renderLanguage();
+  watchGoogleBanner();
   if (readLanguage() !== 'uk') loadGoogleTranslate();
 })();

@@ -1885,3 +1885,22 @@ html[data-theme] .news-page-banner p { color: #dbeafe !important; }
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--focus-ring,#2563eb);outline-offset:3px}
 #main-content[tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Прапори мов: справжні SVG-зображення замість текстових кодів країн */
+.site-header .language-current .language-flag {
+  display: block; width: 30px; height: 22px; object-fit: cover;
+  border-radius: 3px; box-shadow: 0 0 0 1px rgb(148 163 184 / 35%);
+}
+.site-header .language-options button .language-flag {
+  display: block; flex: 0 0 25px; width: 25px; height: 19px;
+  object-fit: cover; border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(148 163 184 / 35%);
+}
+/* Приховуємо верхній банер Google Translate «Показати оригінал» */
+html body { top: 0 !important; margin-top: 0 !important; }
+iframe.goog-te-banner-frame, .goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate, .goog-te-balloon-frame,
+#goog-gt-tt, .goog-te-menu-frame {
+  display: none !important; visibility: hidden !important;
+}
