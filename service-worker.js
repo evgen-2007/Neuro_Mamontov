@@ -69,3 +69,21 @@ self.addEventListener('fetch', event => {
         }
     })());
 });
+
+self.addEventListener('message', event => {
+    const data = event.data || {};
+    if (data.type !== 'CACHE_CURRENT_PAGE' || typeof data.url !== 'string') return;
+    const pageUrl = new URL(data.url);
+    if (pageUrl.origin !== self.location.origin) return;
+    event.waitUntil((async () => {
+        try {
+            const response = await fetch(pageUrl.href, { cache: 'no-store' });
+            if (response && response.ok) {
+                const cache = await caches.open(CACHE_NAME);
+                await cache.put(pageUrl.href, response.clone());
+            }
+        } catch (_) {
+            // The page may already be available from cache; do not fail setup.
+        }
+    })());
+});
