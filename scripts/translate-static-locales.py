@@ -9,7 +9,7 @@ import torch
 # Argos/Stanza language models use trusted legacy PyTorch checkpoints.
 _original_torch_load = torch.load
 def _load_trusted_argos_checkpoint(*args, **kwargs):
-    kwargs.setdefault('weights_only', False)
+    kwargs['weights_only'] = False
     return _original_torch_load(*args, **kwargs)
 torch.load = _load_trusted_argos_checkpoint
 
