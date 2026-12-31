@@ -319,199 +319,66 @@ document.addEventListener('DOMContentLoaded', () => {
         extractListDiseasesFromCurrentCards();
     };
 
+    // Індекс пошуку завантажує лише метадані з REST API / локального JSON.
+    // HTML-файли інших розділів і захворювань не обходяться та не завантажуються.
     const crawlSitePages = async () => {
         if (isIndexing || indexingDone) return;
         isIndexing = true;
         if (catalogGrid) catalogGrid.setAttribute('aria-busy', 'true');
 
         const currentUrl = (normalizeUrl(window.location.href) || window.location.href).split('#')[0];
-        const visited = new Set([currentUrl]);
-        const queue = [];
+        const isDiseasePage = /\\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\\//i.test(window.location.pathname);
+        const siteRoot = new URL(isDiseasePage ? '../' : './', window.location.href);
 
-        const cardUrls = [];
-        cards.forEach((card) => {
-            const cardUrl = normalizeUrl(card.getAttribute('href') || card.getAttribute('data-href'));
-            if (cardUrl) {
-                const cleanCardUrl = cardUrl.split('#')[0];
-                cardUrls.push(cleanCardUrl);
-                if (!visited.has(cleanCardUrl) && !queue.includes(cleanCardUrl)) {
-                    queue.push(cleanCardUrl);
-                }
+        try {
+            const asyncTools = await asyncToolsPromise;
+            const isLocalApi = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+            const dataUrl = isLocalApi
+                ? 'http://localhost:3000/diseases'
+                : new URL('api/db.json', siteRoot).href;
+
+            const response = await asyncTools.withTimeout(
+                signal => fetch(dataUrl, {
+                    signal,
+                    headers: { Accept: 'application/json' }
+                }),
+                5000,
+                crawlController.signal
+            );
+            if (!response.ok) {
+                throw new Error('Не вдалося завантажити індекс захворювань (HTTP ' + response.status + ').');
             }
-        });
 
-        const isInSubdir = /\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\//i.test(window.location.pathname);
-        const prefix = isInSubdir ? '../' : '';
-
-        if (isInSubdir) {
-            const mainEl = document.querySelector('main');
-            if (mainEl) {
-                mainEl.setAttribute('aria-busy', 'true');
-                if (!document.getElementById('relatedDiseaseLoading')) {
-                    const loading = document.createElement('p');
-                    loading.id = 'relatedDiseaseLoading';
-                    loading.setAttribute('role', 'status');
-                    loading.textContent = 'Завантаження пов’язаних матеріалів…';
-                    mainEl.append(loading);
-                }
+            const payload = await response.json();
+            const diseases = Array.isArray(payload) ? payload : payload?.diseases;
+            if (!Array.isArray(diseases)) {
+                throw new Error('REST API повернув некоректний список захворювань.');
             }
-        }
 
-        const extraSeeds = [
-            `${prefix}about.html`,
-            `${prefix}admin.html`,
-            `${prefix}cerebrovascular.html`,
-            `${prefix}cerebrovascular/arterial-dissection.html`,
-            `${prefix}cerebrovascular/arterial-stenosis.html`,
-            `${prefix}cerebrovascular/cns-vasculitis.html`,
-            `${prefix}cerebrovascular/intracerebral-hemorrhage.html`,
-            `${prefix}cerebrovascular/ischemic-stroke.html`,
-            `${prefix}cerebrovascular/moyamoya.html`,
-            `${prefix}cerebrovascular/pres.html`,
-            `${prefix}cerebrovascular/rcvs.html`,
-            `${prefix}cerebrovascular/small-vessel-disease.html`,
-            `${prefix}cerebrovascular/stroke-sequelae.html`,
-            `${prefix}cerebrovascular/subarachnoid-hemorrhage.html`,
-            `${prefix}cerebrovascular/tia.html`,
-            `${prefix}cerebrovascular/ubarachnoid-hemorrhage.html`,
-            `${prefix}cerebrovascular/unruptured-aneurysms.html`,
-            `${prefix}cerebrovascular/vascular-dementia.html`,
-            `${prefix}cerebrovascular/venous-sinus-thrombosis.html`,
-            `${prefix}classifications.html`,
-            `${prefix}contacts.html`,
-            `${prefix}demyelinating.html`,
-            `${prefix}demyelinating/adem.html`,
-            `${prefix}demyelinating/mogad.html`,
-            `${prefix}demyelinating/multiple-sclerosis.html`,
-            `${prefix}demyelinating/nmosd.html`,
-            `${prefix}demyelinating/optic-neuritis.html`,
-            `${prefix}demyelinating/osmotic-demyelination-syndrome.html`,
-            `${prefix}demyelinating/transverse-myelitis.html`,
-            `${prefix}details.html`,
-            `${prefix}edit-item.html`,
-            `${prefix}headache-epilepsy.html`,
-            `${prefix}headache-epilepsy/cluster-headache.html`,
-            `${prefix}headache-epilepsy/focal-epilepsy.html`,
-            `${prefix}headache-epilepsy/generalized-epilepsy.html`,
-            `${prefix}headache-epilepsy/medication-overuse-headache.html`,
-            `${prefix}headache-epilepsy/migraine.html`,
-            `${prefix}headache-epilepsy/status-epilepticus.html`,
-            `${prefix}headache-epilepsy/tension-type-headache.html`,
-            `${prefix}icd11-table.html`,
-            `${prefix}index.html`,
-            `${prefix}infectious.html`,
-            `${prefix}infectious/arboviral-viral-encephalitis.html`,
-            `${prefix}infectious/bacterial-meningitis.html`,
-            `${prefix}infectious/brain-abscess.html`,
-            `${prefix}infectious/cns-toxoplasmosis.html`,
-            `${prefix}infectious/fungal-meningitis.html`,
-            `${prefix}infectious/herpes-simplex-encephalitis.html`,
-            `${prefix}infectious/infectious-myelitis.html`,
-            `${prefix}infectious/neuroborreliosis.html`,
-            `${prefix}infectious/neurocysticercosis.html`,
-            `${prefix}infectious/neurosyphilis.html`,
-            `${prefix}infectious/post-infectious-encephalomyelitis.html`,
-            `${prefix}infectious/progressive-multifocal-leukoencephalopathy.html`,
-            `${prefix}infectious/subdural-epidural-empyema.html`,
-            `${prefix}infectious/tetanus-botulism-rabies.html`,
-            `${prefix}infectious/tuberculous-meningitis.html`,
-            `${prefix}infectious/viral-meningitis.html`,
-            `${prefix}literature.html`,
-            `${prefix}neurodegenerative.html`,
-            `${prefix}neurodegenerative/alzheimers-disease.html`,
-            `${prefix}neurodegenerative/amyotrophic-lateral-sclerosis.html`,
-            `${prefix}neurodegenerative/corticobasal-syndrome.html`,
-            `${prefix}neurodegenerative/dementia-with-lewy-bodies.html`,
-            `${prefix}neurodegenerative/friedreich-ataxia.html`,
-            `${prefix}neurodegenerative/frontotemporal-dementia.html`,
-            `${prefix}neurodegenerative/huntingtons-disease.html`,
-            `${prefix}neurodegenerative/leukodystrophies.html`,
-            `${prefix}neurodegenerative/multiple-system-atrophy.html`,
-            `${prefix}neurodegenerative/nbia.html`,
-            `${prefix}neurodegenerative/neuronal-ceroid-lipofuscinosis.html`,
-            `${prefix}neurodegenerative/parkinsons-disease-dementia.html`,
-            `${prefix}neurodegenerative/parkinsons-disease.html`,
-            `${prefix}neurodegenerative/prion-diseases.html`,
-            `${prefix}neurodegenerative/progressive-supranuclear-palsy.html`,
-            `${prefix}neurodegenerative/spinobulbar-muscular-atrophy.html`,
-            `${prefix}neurodegenerative/spinocerebellar-ataxias.html`,
-            `${prefix}traumatic.html`,
-            `${prefix}traumatic/brain-contusion-dai.html`,
-            `${prefix}traumatic/concussion-mild-tbi.html`,
-            `${prefix}traumatic/epidural-subdural-hematoma.html`,
-            `${prefix}traumatic/post-traumatic-syndrome.html`,
-            `${prefix}traumatic/spinal-cord-injury.html`,
-            `${prefix}traumatic/traumatic-ich-sah.html`
-        ];
+            const searchRecords = diseases
+                .filter(item => item && typeof item.id === 'string' && typeof item.url === 'string')
+                .map(item => ({
+                    ...item,
+                    url: new URL(item.url, siteRoot).href,
+                    sectionUrl: new URL(item.sectionUrl || '', siteRoot).href,
+                    rawText: item.rawText || item.text || item.title || '',
+                    text: normalizeSearchText([
+                        item.title,
+                        item.code,
+                        item.category,
+                        item.text,
+                        item.rawText
+                    ].filter(Boolean).join(' '))
+                }));
 
-        document.querySelectorAll('a[href], [data-href]').forEach((el) => {
-            const rawHref = el.getAttribute('href') || el.getAttribute('data-href');
-            const normalized = normalizeUrl(rawHref, window.location.href, false);
-            if (normalized) {
-                const clean = normalized.split('#')[0];
-                if (!visited.has(clean) && !queue.includes(clean)) {
-                    queue.push(clean);
-                }
+            asyncTools.service.setIndex(searchRecords);
+            console.info('Пошуковий індекс завантажено з REST API:', searchRecords.length, 'записів; HTML-сторінки інших захворювань не завантажувалися.');
+        } catch (error) {
+            if (error?.name !== 'AbortError') {
+                console.error('Не вдалося завантажити метадані для пошуку:', error);
             }
-        });
-
-        extraSeeds.forEach((relPath) => {
-            const normalized = normalizeUrl(relPath, window.location.href, false);
-            if (normalized) {
-                const clean = normalized.split('#')[0];
-                if (!visited.has(clean) && !queue.includes(clean)) {
-                    queue.push(clean);
-                }
-            }
-        });
-
-        let processedCount = 0;
-        const maxPages = 220;
-
-        while (queue.length > 0 && processedCount < maxPages) {
-            const targetUrl = queue.shift();
-            if (!targetUrl || visited.has(targetUrl)) continue;
-            visited.add(targetUrl);
-
-            try {
-                const asyncTools = await asyncToolsPromise;
-                const page = await asyncTools.withTimeout(
-                    signal => asyncTools.service.getPage(targetUrl, signal),
-                    5000,
-                    crawlController.signal
-                );
-                const htmlText = page.html;
-                const parser = new DOMParser();
-                const parsedDoc = parser.parseFromString(htmlText, 'text/html');
-
-                const parentSectionUrl = findParentSectionUrl(targetUrl, cardUrls);
-
-                const pageData = extractPageData(parsedDoc, targetUrl, parentSectionUrl);
-                if (pageData) {
-                    pageIndex.set(targetUrl, pageData);
-                }
-
-                parsedDoc.querySelectorAll('a[href], [data-href]').forEach((subEl) => {
-                    const rawSubHref = subEl.getAttribute('href') || subEl.getAttribute('data-href');
-                    const subUrl = normalizeUrl(rawSubHref, targetUrl, false);
-                    if (!subUrl) return;
-                    const cleanSubUrl = subUrl.split('#')[0];
-
-                    if (cardUrls.includes(parentSectionUrl)) {
-                        const relatedSet = sectionRelatedUrls.get(parentSectionUrl) || new Set([parentSectionUrl]);
-                        relatedSet.add(cleanSubUrl);
-                        sectionRelatedUrls.set(parentSectionUrl, relatedSet);
-                    }
-
-                    if (!visited.has(cleanSubUrl) && !queue.includes(cleanSubUrl) && queue.length + processedCount < maxPages) {
-                        queue.push(cleanSubUrl);
-                    }
-                });
-
-                processedCount += 1;
-            } catch {
-                // Ігноруємо помилки доступу до окремих файлів
-            }
+            const asyncTools = await asyncToolsPromise;
+            asyncTools.service.setIndex([]);
         }
 
         isIndexing = false;
@@ -519,9 +386,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (catalogGrid) catalogGrid.setAttribute('aria-busy', 'false');
 
         const asyncTools = await asyncToolsPromise;
-        asyncTools.service.setIndex([...subItemIndex.values()]);
-        const isDiseasePage = ['/cerebrovascular/', '/neurodegenerative/', '/demyelinating/', '/headache-epilepsy/', '/infectious/', '/traumatic/']
-            .some(segment => window.location.pathname.includes(segment));
         if (isDiseasePage) {
             const startedAt = performance.now();
             try {
@@ -530,15 +394,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     5000,
                     crawlController.signal
                 );
-                document.getElementById('relatedDiseaseLoading')?.remove();
                 renderRelatedDiseaseTabs(details.related);
                 document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 document.querySelector('main')?.setAttribute('data-async-details-loaded', 'true');
                 console.info('Час асинхронного завантаження матеріалу:', Math.round(performance.now() - startedAt), 'мс');
             } catch (error) {
-                document.getElementById('relatedDiseaseLoading')?.remove();
                 document.querySelector('main')?.setAttribute('aria-busy', 'false');
-                if (error?.name !== 'AbortError') console.error('Не вдалося асинхронно завантажити пов’язані матеріали:', error);
+                if (error?.name !== 'AbortError') {
+                    console.error('Не вдалося завантажити матеріал поточної сторінки:', error);
+                }
             }
         }
 
