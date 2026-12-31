@@ -2,6 +2,17 @@
   'use strict';
   const dictionaries = {
     en: {
+"← Назад до демієлінізуючих хвороб ЦНС": "← Back to CNS demyelinating diseases",
+"← Назад до демієлінізуючих захворювань": "← Back to demyelinating diseases",
+"← Назад до нейродегенеративних захворювань": "← Back to neurodegenerative diseases",
+"← Назад до розладів з головним болем та епілепсії": "← Back to headache disorders and epilepsy",
+"дисемінації у просторі (DIS)": "dissemination in space (DIS)",
+"дисемінації у часі (DIT)": "dissemination in time (DIT)",
+"демієлінізуючих вогнищ.": "of demyelinating lesions.",
+"та": "and",
+"або": "or",
+"МКХ-11": "ICD-11",
+
 "Українська": "Ukrainian",
 "Визначення": "Definition",
 "Механізм розвитку": "Mechanism",
@@ -64,6 +75,17 @@
       'Позицію видалено': 'Entry deleted'
     },
     pl: {
+"← Назад до демієлінізуючих хвороб ЦНС": "← Wróć do chorób demielinizacyjnych OUN",
+"← Назад до демієлінізуючих захворювань": "← Wróć do chorób demielinizacyjnych",
+"← Назад до нейродегенеративних захворювань": "← Wróć do chorób neurodegeneracyjnych",
+"← Назад до розладів з головним болем та епілепсії": "← Wróć do bólów głowy i padaczki",
+"дисемінації у просторі (DIS)": "rozsianie w przestrzeni (DIS)",
+"дисемінації у часі (DIT)": "rozsianie w czasie (DIT)",
+"демієлінізуючих вогнищ.": "ognisk demielinizacyjnych.",
+"та": "i",
+"або": "lub",
+"МКХ-11": "ICD-11",
+
       'Клінічний довідник: Неврологія (МКХ-11)': 'Kliniczny poradnik neurologiczny (ICD-11)',
       'Головна': 'Strona główna', 'Класифікації': 'Klasyfikacje', 'Новини': 'Aktualności',
       'Про проєкт': 'O projekcie', 'Література': 'Literatura', 'Контакти': 'Kontakt',
@@ -140,6 +162,10 @@
     for (const node of nodes) {
       const original = node.nodeValue;
       const trimmed = original.trim();
+      if (trimmed.startsWith('МКХ-11:')) {
+        node.nodeValue = original.replace('МКХ-11:', 'ICD-11:');
+        continue;
+      }
       if (Object.prototype.hasOwnProperty.call(dictionary, trimmed)) {
         node.nodeValue = original.replace(trimmed, dictionary[trimmed]);
       }
