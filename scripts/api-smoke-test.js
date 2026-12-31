@@ -20,6 +20,12 @@ async function run() {
   const collection = await collectionResponse.json();
   assert(Array.isArray(collection) && collection.length === 68, "collection contains all 68 diseases");
   console.log("✓ GET /diseases — 68 records; JSON and CORS headers");
+  const pageResponse = await get("/diseases?_page=1&_limit=6");
+  const page = await pageResponse.json();
+  assert(pageResponse.status === 200, "paginated endpoint responds with HTTP 200");
+  assert(Array.isArray(page.data) && page.data.length === 6 && page.page === 1 && page.total === 68,
+    "paginated endpoint returns a Page object with six items and totals");
+  console.log("✓ GET /diseases?_page=1&_limit=6 — Page object with six records");
 
   const singleResponse = await get("/diseases/ischemic-stroke");
   assert(singleResponse.status === 200, "single item responds with HTTP 200");

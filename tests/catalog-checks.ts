@@ -30,7 +30,7 @@ async function run():Promise<void>{
  assert(!buildCatalogParams({q:"",category:"",sort:"title-asc",page:1}).has("_where"),"no where when query empty");
  assert(paginate([1,2,3],99,6).page===1,"out of range page clamps");
  assert(paginate([],1,6).totalPages===1,"empty page count");
- const parsed=parsePageResponse([fixture,null],(v):v is Disease=>typeof v==="object"&&v!==null&&"id" in v,1,6,2);assert(parsed.data.length===1&&parsed.totalPages===1,"page parser drops invalid rows");
+ const guard=(v:unknown):v is Disease=>typeof v==="object"&&v!==null&&"id" in v;const parsed=parsePageResponse({data:[fixture,null],page:2,total:12},guard,1,6,12);assert(parsed!==null&&parsed.data.length===1&&parsed.page===2&&parsed.totalPages===2,"page parser calculates page and drops invalid rows");assert(parsePageResponse([fixture],guard,1,6,1)===null,"page parser returns null for an array");
  assert(isEmptyPatch(diffItem(fixture,fixture)),"diff unchanged");
  assert(diffItem(fixture,{...fixture,title:"Інша"}).title==="Інша","diff one field");
  assert(EDITABLE_FIELDS.length===6&&EDITABLE_FIELDS.includes("sectionUrl"),"editable field list complete");
