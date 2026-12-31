@@ -6,7 +6,7 @@ on:
     paths:
       - "en/**"
       - "pl/**"
-      - "scripts/translate-static-locales.mjs"
+      - "scripts/translate-static-locales.py"
       - ".github/workflows/translate-locales.yml"
   workflow_dispatch:
 
@@ -22,12 +22,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "20"
-      - name: Translate remaining Ukrainian text in static copies
-        run: node scripts/translate-static-locales.mjs
+          python-version: "3.11"
+      - name: Install Argos Translate
+        run: python -m pip install --upgrade pip argostranslate
+      - name: Translate all remaining Ukrainian text
+        run: python scripts/translate-static-locales.py
       - name: Commit translated files
         run: |
           git config user.name "github-actions[bot]"

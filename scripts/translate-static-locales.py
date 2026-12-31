@@ -1,0 +1,177 @@
+import json
+import re
+import tempfile
+import urllib.request
+from pathlib import Path
+
+import argostranslate.package
+import argostranslate.translate
+
+ROOT = Path.cwd()
+CYRILLIC = re.compile(r"[\u0400-\u04FF]")
+CACHE = {"en": {}, "pl": {}}
+TRANSLATABLE_KEYS = {
+    "title", "text", "category", "description", "summary", "body",
+    "content", "details", "subtitle", "keywords", "label", "name"
+}
+SKIP_KEYS = {
+    "id", "code", "url", "sectionUrl", "image", "icon", "slug",
+    "date", "updatedAt", "createdAt", "version", "type"
+}
+
+MODELS = [
+    "https://argos-net.com/v1/translate-uk_en-1_9.argosmodel",
+    "https://argos-net.com/v1/translate-en_pl-1_9.argosmodel",
+]
+
+def install_models():
+    installed = {language.code for language in argostranslate.translate.get_installed_languages()}
+    if "uk" in installed and "en" in installed and "pl" in installed:
+        # Still verify that the required translation packages are installed.
+        pass
+    for url in MODELS:
+        with tempfile.NamedTemporaryFile(suffix=".argosmodel", delete=False) as temp:
+            path = Path(temp.name)
+        request = urllib.request.Request(url, headers={"User-Agent": "NeuroGuide-static-localisation/1.0"})
+        with urllib.request.urlopen(request, timeout=180) as response, path.open("wb") as output:
+            output.write(response.read())
+        argostranslate.package.install_from_path(str(path))
+        path.unlink(missing_ok=True)
+
+    test_en = argostranslate.translate.translate("Ішемічний інсульт", "uk", "en")
+    test_pl = argostranslate.translate.translate("Ішемічний інсульт", "uk", "pl")
+    if CYRILLIC.search(test_en) or CYRILLIC.search(test_pl):
+        raise RuntimeError("Argos translation models did not produce complete test translations.")
+    print("Argos models installed and Ukrainian → English/Polish test passed.")
+
+def translate_text(value, target):
+    if not CYRILLIC.search(value):
+        return value
+    cached = CACHE[target].get(value)
+    if cached is not None:
+        return cached
+    translated = argostranslate.translate.translate(value, "uk", target)
+    if translated:
+        CACHE[target][value] = translated
+        return translated
+    CACHE[target][value] = value
+    return value
+
+def whitespace_parts(value):
+    leading = re.match(r"\s*", value).group(0)
+    trailing = re.search(r"\s*$", value).group(0)
+    end = len(value) - len(trailing) if trailing else len(value)
+    return leading, value[len(leading):end], trailing
+
+def translate_html(path, target):
+    html = path.read_text(encoding="utf-8")
+    protected = []
+
+    def protect(match):
+        token = "__NEURO_PROTECTED_" + str(len(protected)) + "__"
+        protected.append(match.group(0))
+        return token
+
+    html = re.sub(r"<(script|style|pre|code)\b[^>]*>[\s\S]*?</\1\s*>", protect, html, flags=re.I)
+
+    text_values = set()
+    for match in re.finditer(r">([^<>]+)<", html):
+        _, core, _ = whitespace_parts(match.group(1))
+        if CYRILLIC.search(core):
+            text_values.add(core)
+
+    attr_pattern = re.compile(
+        r"\b(aria-label|title|placeholder|alt|content|data-label|data-title|data-description)\s*=\s*([\"'])(.*?)\2",
+        re.I | re.S
+    )
+    attr_values = {match.group(3) for match in attr_pattern.finditer(html) if CYRILLIC.search(match.group(3))}
+    for value in text_values | attr_values:
+        translate_text(value, target)
+
+    def replace_text(match):
+        original = match.group(1)
+        leading, core, trailing = whitespace_parts(original)
+        if core not in CACHE[target]:
+            return match.group(0)
+        return ">" + leading + CACHE[target][core] + trailing + "<"
+
+    html = re.sub(r">([^<>]+)<", replace_text, html)
+
+    def replace_attribute(match):
+        name, quote, value = match.group(1), match.group(2), match.group(3)
+        translated = CACHE[target].get(value)
+        if translated is None:
+            return match.group(0)
+        translated = translated.replace(quote, "&quot;" if quote == '"' else "&#39;")
+        return name + "=" + quote + translated + quote
+
+    html = attr_pattern.sub(replace_attribute, html)
+    html = re.sub(r"\blang=(['\"])uk(?:-UA)?\1", 'lang="' + target + '"', html, count=1, flags=re.I)
+    html = re.sub(
+        r"__NEURO_PROTECTED_(\d+)__",
+        lambda match: protected[int(match.group(1))],
+        html
+    )
+    path.write_text(html, encoding="utf-8")
+    return len(text_values | attr_values)
+
+def translate_json(path, target):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+    values = set()
+
+    def collect(node, key=""):
+        if isinstance(node, str):
+            if key not in SKIP_KEYS and (key in TRANSLATABLE_KEYS or CYRILLIC.search(node)):
+                if CYRILLIC.search(node):
+                    values.add(node)
+        elif isinstance(node, list):
+            for item in node:
+                collect(item, key)
+        elif isinstance(node, dict):
+            for child_key, value in node.items():
+                collect(value, child_key)
+
+    collect(data)
+    for value in values:
+        translate_text(value, target)
+
+    def apply(node, key=""):
+        if isinstance(node, str):
+            return CACHE[target].get(node, node)
+        if isinstance(node, list):
+            return [apply(item, key) for item in node]
+        if isinstance(node, dict):
+            return {
+                child_key: (value if child_key in SKIP_KEYS else apply(value, child_key))
+                for child_key, value in node.items()
+            }
+        return node
+
+    path.write_text(json.dumps(apply(data), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return len(values)
+
+def main():
+    install_models()
+    for locale in ("en", "pl"):
+        locale_root = ROOT / locale
+        html_files = sorted(locale_root.rglob("*.html"))
+        seed_file = locale_root / "api" / "db.seed.json"
+        count = 0
+        for file_path in html_files:
+            count += translate_html(file_path, locale)
+        json_count = translate_json(seed_file, locale) if seed_file.exists() else 0
+        remaining = 0
+        for file_path in html_files:
+            remaining += len(CYRILLIC.findall(file_path.read_text(encoding="utf-8")))
+        print(
+            locale + ": processed " + str(len(html_files)) +
+            " HTML pages; translated " + str(count) +
+            " unique HTML values and " + str(json_count) +
+            " database values; remaining Cyrillic characters in HTML: " + str(remaining)
+        )
+
+if __name__ == "__main__":
+    main()
