@@ -21,7 +21,7 @@ async function translateText(text, target) {
       const response = await fetch(url, {
         headers: { "User-Agent": "Mozilla/5.0 NeuroGuide-static-localisation/1.0" }
       });
-      if (!response.ok) throw new Error("Translation service returned HTTP " + response.status);
+      if (!response.ok) { const error = new Error("Translation service returned HTTP " + response.status); error.status = response.status; throw error; }
       const data = await response.json();
       const translated = Array.isArray(data[0])
         ? data[0].map((part) => part[0] || "").join("")
@@ -30,7 +30,7 @@ async function translateText(text, target) {
       return translated;
     } catch (error) {
       lastError = error;
-      await sleep(500 * (attempt + 1));
+      await sleep(error.status === 429 ? 15000 * (attempt + 1) : 1000 * (attempt + 1));
     }
   }
   throw lastError || new Error("Translation failed");
@@ -43,7 +43,7 @@ async function translateMany(values, target) {
   while (offset < unique.length) {
     const batch = [];
     let size = 0;
-    while (offset < unique.length && size + unique[offset].length < 2600 && batch.length < 24) {
+    while (offset < unique.length && size + unique[offset].length < 4200 && batch.length < 50) {
       batch.push(unique[offset]);
       size += unique[offset].length + 24;
       offset++;
@@ -73,10 +73,10 @@ async function translateMany(values, target) {
     } else {
       for (const value of batch) {
         result.set(value, await translateText(value, target));
-        await sleep(100);
+        await sleep(1000);
       }
     }
-    await sleep(120);
+    await sleep(1500);
   }
   return result;
 }
