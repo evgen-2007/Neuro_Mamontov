@@ -76,13 +76,18 @@
       }
     });
 
-    if (document.body) {
-      document.body.style.setProperty('top', '0px', 'important');
-      document.body.style.setProperty('margin-top', '0px', 'important');
-      document.body.style.setProperty('position', 'static', 'important');
+    function setZero(element, property) {
+      if (element.style.getPropertyValue(property) !== '0px' ||
+          element.style.getPropertyPriority(property) !== 'important') {
+        element.style.setProperty(property, '0px', 'important');
+      }
     }
-    document.documentElement.style.setProperty('top', '0px', 'important');
-    document.documentElement.style.setProperty('margin-top', '0px', 'important');
+    if (document.body) {
+      setZero(document.body, 'top');
+      setZero(document.body, 'margin-top');
+    }
+    setZero(document.documentElement, 'top');
+    setZero(document.documentElement, 'margin-top');
   }
 
   function watchGoogleBanner() {
