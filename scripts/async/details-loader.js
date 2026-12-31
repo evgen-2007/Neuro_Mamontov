@@ -11,7 +11,7 @@ export async function loadDetails(service, id, signal) {
   }
   const disease = diseaseResult.value;
   const related = listResult.status === "fulfilled"
-    ? listResult.value.filter(item => item.url !== disease.url && item.category === disease.category).slice(0, 6)
+    ? listResult.value.filter(item => item.url !== disease.url && item.sectionUrl === disease.sectionUrl).slice(0, 6)
     : [];
   if (signal?.aborted) throw signal.reason ?? new DOMException("Операцію скасовано", "AbortError");
   return { disease, related, relatedAvailable: listResult.status === "fulfilled" };
