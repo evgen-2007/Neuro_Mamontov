@@ -22,7 +22,7 @@ export async function loadDetails(
   const disease = diseaseResult.value;
   const relatedAvailable = listResult.status === "fulfilled";
   const related = relatedAvailable
-    ? listResult.value.filter(item => item.url !== disease.url && item.category === disease.category).slice(0, 6)
+    ? listResult.value.filter(item => item.url !== disease.url && item.sectionUrl === disease.sectionUrl).slice(0, 6)
     : [];
   if (signal?.aborted) throw signal.reason ?? new DOMException("Операцію скасовано", "AbortError");
   return { disease, related, relatedAvailable };
