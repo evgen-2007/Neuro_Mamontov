@@ -3,10 +3,10 @@ import { ServiceError, NotFoundError } from "./errors.js";
 import { isDisease, parseList, parseOne } from "./parse.js";
 
 function normalize(value) {
-  return String(value ?? "").toLocaleLowerCase("uk-UA").replace(/[–—−-]/g, "-").replace(/\\s+/g, " ").trim();
+  return String(value ?? "").toLocaleLowerCase("uk-UA").replace(/[–—−-]/g, "-").replace(/\s+/g, " ").trim();
 }
 function extractCode(text) {
-  const match = String(text ?? "").match(/\\b[0-9][A-Z0-9]{1,3}(?:[–—-][0-9A-Z]{2,4})?\\b|\\b[A-Z]{1,2}[0-9]{2,3}(?:[–—-][A-Z0-9]{2,4})?\\b/);
+  const match = String(text ?? "").match(/\b[0-9][A-Z0-9]{1,3}(?:[–—-][0-9A-Z]{2,4})?\b|\b[A-Z]{1,2}[0-9]{2,3}(?:[–—-][A-Z0-9]{2,4})?\b/);
   return match?.[0] ?? "";
 }
 export function createDiseaseService(options = {}) {
@@ -76,7 +76,7 @@ export function createDiseaseService(options = {}) {
       if (!main) throw new NotFoundError(id);
       const title = main.querySelector("h1")?.textContent?.trim() ||
         doc.querySelector("title")?.textContent?.trim() || indexed?.title || "";
-      const rawText = (main.textContent ?? "").replace(/\\s+/g, " ").trim();
+      const rawText = (main.textContent ?? "").replace(/\s+/g, " ").trim();
       if (!rawText) throw new NotFoundError(id);
       const disease = {
         id: indexed?.id ?? page.url,
