@@ -89,7 +89,9 @@ function renderList(list, items) {
     const title = document.createElement("h3"); title.textContent = item.title;
     const text = document.createElement("p"); text.textContent = item.text;
     const code = document.createElement("span"); code.textContent = "МКХ-11: " + item.code;
-    card.append(title, text, code); list.append(card);
+    card.append(title, text, code);
+    if (item.codeNote) { const note = document.createElement("small"); note.className = "rest-code-note"; note.textContent = item.codeNote; card.append(note); }
+    list.append(card);
   }
 }
 async function initCatalog(root, service) {
@@ -134,6 +136,8 @@ async function initDetails(root, service) {
       const [auxiliary] = await Promise.allSettled([service.auxiliary(id)]);
       root.querySelector("[data-details-title]").textContent = disease.title;
       root.querySelector("[data-details-code]").textContent = "Код МКХ-11: " + disease.code;
+      const codeNote = root.querySelector("[data-details-code-note]");
+      if (codeNote) { codeNote.textContent = disease.codeNote || ""; codeNote.hidden = !disease.codeNote; }
       root.querySelector("[data-details-description]").textContent = disease.rawText;
       const auxList = root.querySelector("[data-details-aux]"); auxList.replaceChildren();
       if (auxiliary.status === "fulfilled") for (const record of auxiliary.value) { const li = document.createElement("li"); const heading = document.createElement("strong"); heading.textContent = record.title + ": "; li.append(heading, document.createTextNode(record.content)); auxList.append(li); }
