@@ -112,18 +112,26 @@
             ? (abstract.length > 520 ? abstract.slice(0, 517).trimEnd() + "…" : abstract)
             : "Відкрийте оригінальну бібліографічну картку, щоб переглянути анотацію та відомості про дослідження.";
 
-        const link = document.createElement("a");
-        link.className = "news-link";
-        link.href = article.doi
-            ? `https://doi.org/${article.doi.replace(/^https?:\/\/doi.org\//i, "")}`
+        const sourceUrl = article.doi
+            ? `https://doi.org/${article.doi.replace(/^https?:\\/\\/doi.org\\//i, "")}`
             : article.pmid
                 ? `https://europepmc.org/article/MED/${encodeURIComponent(article.pmid)}`
                 : "https://europepmc.org/";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Відкрити оригінальну публікацію →";
+        const articleKey = article.doi
+            ? article.doi.replace(/^https?:\\/\\/doi.org\\//i, "")
+            : article.pmid || article.title || "publication";
+        const localId = `live-${String(articleKey).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 
-        slide.append(meta, heading, summary, link);
+        const link = document.createElement("a");
+        link.className = "news-link";
+        link.href = `news.html#${localId}`;
+        link.textContent = "Читати новину на сайті →";
+
+        const source = document.createElement("span");
+        source.className = "news-meta";
+        source.textContent = `Джерело: ${journal} • Europe PMC`;
+
+        slide.append(meta, heading, summary, link, source);
         return slide;
     }
 
