@@ -95,34 +95,32 @@ function renderList(list, items) {
   }
 }
 async function initCatalog(root, service) {
-  const list = root.querySelector("[data-rest-list]"), search = root.querySelector("[data-rest-search]");
-  const empty = root.querySelector("[data-rest-empty]"), errorBox = root.querySelector("[data-rest-error]");
-  const errorText = root.querySelector("[data-rest-error-text]"), retryButton = root.querySelector("[data-rest-retry]");
-  const resetButton = root.querySelector("[data-rest-reset]");
-  let query = "", controller = null, currentRun = 0;
-  async function load() {
-    const run = ++currentRun; controller?.abort(); controller = new AbortController();
-    empty.hidden = true; errorBox.hidden = true; makeSkeletons(list);
-    try {
-      const fetchedItems = await service.list(query, controller.signal);
-      const sectionUrl = root.dataset.restCategory || "";
-      const items = sectionUrl ? fetchedItems.filter(item => item.sectionUrl === sectionUrl) : fetchedItems;
-      if (run !== currentRun) return;
-      if (!items.length) { list.replaceChildren(); list.setAttribute("aria-busy","false"); empty.hidden = false; root.querySelector("[data-rest-empty-text]").textContent = query ? "За запитом «" + query + "» нічого не знайдено." : "Каталог порожній."; return; }
-      renderList(list, items);
-    } catch (error) {
-      if (controller.signal.aborted || run !== currentRun) return;
-      console.error("Помилка завантаження каталогу:", error);
-      list.replaceChildren(); list.setAttribute("aria-busy","false"); errorText.textContent = messageFor(error);
-      retryButton.hidden = !(error instanceof NetworkError || error instanceof HttpError && (error.status === 429 || error.status >= 500) || error instanceof DOMException && error.name === "TimeoutError");
-      errorBox.hidden = false;
+  // The original catalog cards are authored HTML. REST only verifies and
+  // attaches data to them; it must never rebuild, shorten, or restyle them.
+  const sectionUrl = location.pathname.split("/").pop();
+  const cards = [...root.querySelectorAll('a[href$=".html"]')];
+  try {
+    const items = await service.list();
+    const byUrl = new Map(items.map(item => {
+      const path = new URL(item.url, document.baseURI).pathname;
+      return [decodeURI(path).replace(/\\/+$/, ""), item];
+    }));
+    let matched = 0;
+    for (const card of cards) {
+      const path = decodeURI(new URL(card.getAttribute("href"), document.baseURI).pathname).replace(/\\/+$/, "");
+      const item = byUrl.get(path);
+      if (!item || item.sectionUrl !== sectionUrl) continue;
+      card.dataset.restDiseaseId = item.id;
+      card.dataset.restRecordLoaded = "true";
+      matched += 1;
     }
+    root.dataset.restCatalogLoaded = "true";
+    root.dataset.restCatalogCount = String(matched);
+  } catch (error) {
+    // Preserve every original card and its complete description on API failure.
+    console.warn("REST-каталог недоступний; показано оригінальний HTML-каталог:", error);
+    root.dataset.restCatalogFallback = "true";
   }
-  let debounce;
-  search.addEventListener("input", () => { clearTimeout(debounce); query = search.value; controller?.abort(); debounce = setTimeout(load, 250); });
-  retryButton.addEventListener("click", load);
-  resetButton.addEventListener("click", () => { search.value = ""; query = ""; load(); });
-  await load();
 }
 async function initDetails(root, service) {
   const id = new URLSearchParams(location.search).get("id") || "";
@@ -180,9 +178,13 @@ async function syncExistingDetailPage(service) {
 }
 document.addEventListener("DOMContentLoaded", async () => {
   const service = await createService();
-  const catalog = document.querySelector("[data-rest-catalog]");
   const details = document.querySelector("[data-rest-details]");
-  if (catalog) { document.body.classList.add("rest-catalog-active"); await initCatalog(catalog, service); }
+  const pageName = location.pathname.split("/").pop();
+  const catalogPages = new Set(["cerebrovascular.html", "demyelinating.html", "headache-epilepsy.html", "infectious.html", "neurodegenerative.html", "traumatic.html"]);
+  if (catalogPages.has(pageName)) {
+    const main = document.querySelector("main");
+    if (main) await initCatalog(main, service);
+  }
   if (details && new URLSearchParams(location.search).has("id")) { details.hidden = false; await initDetails(details, service); }
-  else if (!catalog) await syncExistingDetailPage(service);
+  else if (!catalogPages.has(pageName)) await syncExistingDetailPage(service);
 });
