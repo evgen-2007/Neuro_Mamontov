@@ -26,3 +26,6 @@ build/
 # Локальні файли оточення 
 .env
 .env.local
+
+# Робоча база json-server
+api/db.json
