@@ -6,7 +6,7 @@ import { REVIEWS_DATA } from "./reviews-data.js";
 import { createMockService, readMockOptions } from "./mock-service.js";
 import { createLatestRequest } from "./latest-request.js";
 import { loadDetails } from "./details-loader.js";
-import type { DiseaseService } from "./menu-service.js";
+import type { DiseaseService } from "./disease-service.js";
 
 function assert(condition: boolean, message: string): void {
   if (!condition) throw new Error("Assertion failed: " + message);
