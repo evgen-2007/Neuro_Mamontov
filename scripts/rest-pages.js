@@ -131,6 +131,17 @@ async function initDetails(root, service) {
     loading.hidden = false; content.hidden = true; notFound.hidden = true; errorBox.hidden = true;
     try {
       const disease = await service.one(id);
+
+      // A REST record contains catalog metadata, not the author's full article.
+      // Always open the original disease page so its complete description,
+      // illustrations, tables and established site layout remain visible.
+      const articleUrl = new URL(disease.url, document.baseURI);
+      if (articleUrl.origin !== location.origin) {
+        throw new Error("Посилання на матеріал має вести на цей самий сайт.");
+      }
+      location.replace(articleUrl.href);
+      return;
+
       const [auxiliary] = await Promise.allSettled([service.auxiliary(id)]);
       root.querySelector("[data-details-title]").textContent = disease.title;
       root.querySelector("[data-details-code]").textContent = "Код МКХ-11: " + disease.code;
