@@ -122,6 +122,8 @@
             : article.pmid || article.title || "publication";
         const localId = `live-${String(articleKey).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 
+        slide.dataset.sourceUrl = sourceUrl.toLowerCase();
+
         const link = document.createElement("a");
         link.className = "news-link";
         link.href = `news.html#${localId}`;
@@ -138,6 +140,8 @@
     function addLiveArticles(articles) {
         const existing = new Set(
             getSlides().map(slide => {
+                const sourceUrl = slide.dataset.sourceUrl;
+                if (sourceUrl) return sourceUrl.toLowerCase();
                 const link = slide.querySelector("a.news-link");
                 return link?.href ? link.href.toLowerCase() : slide.querySelector("h3")?.textContent.toLowerCase();
             }).filter(Boolean)
