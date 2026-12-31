@@ -1570,3 +1570,33 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
 @media (prefers-reduced-motion: reduce) {
   button.menu-toggle, .menu-toggle-lines > span { transition: none; }
 }
+
+
+/* Hamburger navigation on desktop and mobile: keep the menu collapsed until activated. */
+@media (width >= 48rem) {
+  button.menu-toggle { display: inline-grid; }
+  #site-navigation.site-nav[popover] {
+    position: fixed;
+    inset: 4.5rem 1.5rem auto auto;
+    inline-size: min(20rem, calc(100vw - 3rem));
+    max-inline-size: calc(100vw - 3rem);
+    margin: 0;
+    padding: .75rem;
+    border: 1px solid #475569;
+    border-radius: .85rem;
+    background: #0f172a;
+    color: #f8fafc;
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 28%);
+  }
+  #site-navigation.site-nav[popover] ul {
+    display: grid;
+    gap: .25rem;
+  }
+  #site-navigation.site-nav[popover] a {
+    display: flex;
+    justify-content: flex-start;
+    min-block-size: 2.75rem;
+  }
+}
+#site-navigation.site-nav[popover]:not(:popover-open) { display: none; }
+#site-navigation.site-nav[popover]:popover-open { display: block; }
