@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Редагування захворювання — НейроДовідник</title><link rel="stylesheet" href="styles/style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit disease — НейроДовідник</title><link rel="stylesheet" href="styles/style.css"></head>
 <body><header class="site-header">
     <div class="header-container">
       <a href="index.html" class="logo-link">
         <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
-        <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+        <span class="brand-title">Clinical Neurology Guide (ICD-11)</span>
       </a>
       <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true">
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
       <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
-        <ul><li><a href="index.html">Головна</a></li><li><a href="classifications.html">Класифікації</a></li><li><a href="news.html">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html">Контакти</a></li><li><a href="admin.html">Адміністрування</a></li></ul>
+        <ul><li><a href="index.html">Home</a></li><li><a href="classifications.html">Classifications</a></li><li><a href="news.html">News</a></li><li><a href="about.html">About</a></li><li><a href="literature.html">Literature</a></li><li><a href="contacts.html">Contact</a></li><li><a href="admin.html">Administration</a></li></ul>
       </nav>
       <div class="header-controls">
         <details class="language-switcher">
           <summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
           <div class="language-options" aria-label="Доступні мови">
             <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
-            <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
-            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+            <button type="button" data-translate-lang="pl" aria-label="Polish"><span aria-hidden="true">🇵🇱</span><span>Polish</span></button>
+            <button type="button" data-translate-lang="uk" aria-label="Ukrainian"><span aria-hidden="true">🇺🇦</span><span>Ukrainian</span></button>
           </div>
         </details>
         <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
@@ -28,6 +28,6 @@
       <div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div>
     </div>
   </header>
-<main class="catalog-section"><nav aria-label="Навігація повернення"><a href="admin.html">← До адміністрування</a></nav><h1>Редагування захворювання</h1><p id="editStatus" role="status" aria-live="polite">Завантаження позиції…</p><form id="editDiseaseForm" class="feedback-form" hidden><div class="form-group"><label for="editTitle">Назва</label><input id="editTitle" name="title" required minlength="3" maxlength="160"></div><div class="form-group"><label for="editCode">Код МКХ-11</label><input id="editCode" name="code" required maxlength="40"></div><div class="form-group"><label for="editCategory">Класифікаційна група</label><input id="editCategory" name="category" required maxlength="120"></div><div class="form-group"><label for="editText">Клінічний опис</label><textarea id="editText" name="text" required minlength="10" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Зберегти зміни</button><button type="button" data-open-delete>Видалити позицію</button></form><dialog id="deleteDialog"><h2>Підтвердження видалення</h2><p>Ви впевнені, що хочете видалити цей запис із каталогу?</p><button type="button" data-confirm-delete>Так, видалити</button><button type="button" data-cancel-delete>Скасувати</button></dialog></main>
-<footer><p>© 2026 НейроДовідник</p></footer><script type="module" src="scripts/catalog-edit.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script>
+<main class="catalog-section"><nav aria-label="Навігація повернення"><a href="admin.html">← Back to administration</a></nav><h1>Edit disease</h1><p id="editStatus" role="status" aria-live="polite">Loading entry…</p><form id="editDiseaseForm" class="feedback-form" hidden><div class="form-group"><label for="editTitle">Name</label><input id="editTitle" name="title" required minlength="3" maxlength="160"></div><div class="form-group"><label for="editCode">ICD-11 code</label><input id="editCode" name="code" required maxlength="40"></div><div class="form-group"><label for="editCategory">Classification group</label><input id="editCategory" name="category" required maxlength="120"></div><div class="form-group"><label for="editText">Clinical description</label><textarea id="editText" name="text" required minlength="10" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Save changes</button><button type="button" data-open-delete>Delete entry</button></form><dialog id="deleteDialog"><h2>Confirm deletion</h2><p>Are you sure you want to delete this entry from the catalogue?</p><button type="button" data-confirm-delete>Yes, delete</button><button type="button" data-cancel-delete>Cancel</button></dialog></main>
+<footer><p>© 2026 NeuroGuide</p></footer><script type="module" src="scripts/catalog-edit.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script>
 </body></html>
