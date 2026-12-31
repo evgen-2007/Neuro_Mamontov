@@ -43,6 +43,14 @@
 6. Переміщення картки в бічну колонку: контейнерний запит має застосувати компактне компонування через ширину контейнера, без зміни класу картки.
 7. Емуляція touch: перевірити фактичні bounding boxes елементів і відсутність hover-залежної взаємодії.
 
+## Додаткова перевірка вихідного коду (31.12.2026)
+
+Проведено статичну перевірку всіх 16 HTML-сторінок основного сайту: `about.html`, `admin.html`, `cerebrovascular.html`, `classifications.html`, `contacts.html`, `demyelinating.html`, `details.html`, `edit-item.html`, `headache-epilepsy.html`, `icd11-table.html`, `index.html`, `infectious.html`, `literature.html`, `neurodegenerative.html`, `news.html`, `traumatic.html`. На кожній знайдено viewport meta, кнопку меню з трьома лініями, навігацію з `popover="auto"`, кнопку теми та підключення `scripts/theme.js`.
+
+Перевірено каскад стилів каталогу: базове правило з мінімумом 300px перевизначається адаптивним `grid-template-columns: minmax(0, 1fr)` для вузьких екранів; отже, саме це правило не повинно примусово створювати горизонтальне переповнення на 320px. Це статичний висновок із CSS, а не вимірювання браузером.
+
+Для останнього перевіреного коміту `45f04afc612885cc051a24e6e1611f3128e51c23` GitHub Actions завершився успішно: `npm run typecheck`, `npm run checks`, перевірки синтаксису браузерних модулів, REST API та W3C Nu HTML Checker. Результати запуску: https://github.com/evgen-2007/Neuro_Mamontov/actions/runs/53011330817.
+
 ## Обмеження, які залишаються до фінальної здачі
 
 - У поточному середовищі не виконувалось ручне відкриття сторінок у браузері, тому значення `scrollWidth`, `currentSrc`, Network і знімки екрана не вигадувалися.
