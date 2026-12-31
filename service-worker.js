@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
     if (
         request.destination === 'video' ||
         request.destination === 'audio' ||
-        /\\.(mp4|webm|ogg|mp3|m4a|wav)$/i.test(url.pathname)
+        /\.(mp4|webm|ogg|mp3|m4a|wav)$/i.test(url.pathname)
     ) {
         event.respondWith(fetch(request));
         return;
