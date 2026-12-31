@@ -1,6 +1,6 @@
 import type { Disease } from "./types/disease.js";
 import type { Review } from "./types/review.js";
-import type { DiseaseService } from "./menu-service.js";
+import type { DiseaseService } from "./disease-service.js";
 import { NotFoundError } from "./errors.js";
 
 export interface DetailsData {
