@@ -1,5 +1,3 @@
-import {createHttpService} from "../build/src/http-service.js";
-import {createMockService} from "../build/src/mock-service.js";
 import {readCatalogQuery,writeCatalogQuery} from "../build/src/catalog-query.js";
 import {renderPagination} from "../build/src/pagination-view.js";
 import {readNotice} from "../build/src/notice.js";

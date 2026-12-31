@@ -1,5 +1,3 @@
-import {createHttpService} from "../build/src/http-service.js";
-import {createMockService} from "../build/src/mock-service.js";
 import {readNotice} from "../build/src/notice.js";
 const local=location.hostname==="localhost"||location.hostname==="127.0.0.1";
 const params=new URLSearchParams(location.search);const id=params.get("id")??"";
