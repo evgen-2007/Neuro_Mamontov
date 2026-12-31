@@ -431,7 +431,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const asyncTools = await asyncToolsPromise;
         asyncTools.service.setIndex([...subItemIndex.values()]);
-        if (/\\/(cerebrovascular|neurodegenerative|demyelinating|headache-epilepsy|infectious|traumatic)\\//i.test(window.location.pathname)) {
+        const isDiseasePage = ['/cerebrovascular/', '/neurodegenerative/', '/demyelinating/', '/headache-epilepsy/', '/infectious/', '/traumatic/']
+            .some(segment => window.location.pathname.includes(segment));
+        if (isDiseasePage) {
             const startedAt = performance.now();
             try {
                 const details = await asyncTools.withTimeout(
