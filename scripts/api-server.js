@@ -3,9 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 const server=jsonServer.create();
 const router=jsonServer.router(resolve("api/db.json"));
-const middlewares=jsonServer.defaults({static:false});
 server.use((req,res,next)=>{res.header("Access-Control-Allow-Origin","*");res.header("Access-Control-Allow-Methods","GET,POST,PATCH,PUT,DELETE,OPTIONS");res.header("Access-Control-Allow-Headers","Content-Type,Authorization");if(req.method==="OPTIONS"){res.sendStatus(204);return;}next();});
-server.use(middlewares);
 server.use(jsonServer.bodyParser);
 server.get("/diseases",async(req,res,next)=>{
  try{
