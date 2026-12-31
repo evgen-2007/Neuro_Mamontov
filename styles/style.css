@@ -721,8 +721,8 @@
 
     :is(input, select, textarea):user-invalid,
     [aria-invalid="true"] {
-        border-color: var(--danger-border) !important;
-        background-color: var(--danger-bg) !important;
+        border-color: var(--danger-border);
+        background-color: var(--danger-bg);
         color: var(--danger-text);
     }
 
