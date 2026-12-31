@@ -2,6 +2,27 @@
   'use strict';
   const dictionaries = {
     en: {
+"Українська": "Ukrainian",
+"Визначення": "Definition",
+"Механізм розвитку": "Mechanism",
+"Основні клінічні прояви": "Main clinical features",
+"Клінічні прояви": "Clinical manifestations",
+"Діагностичний підхід": "Diagnostic approach",
+"Причини та чинники ризику": "Causes and risk factors",
+"Коли потрібне невідкладне дообстеження": "When urgent further investigation is needed",
+"Код МКХ-11": "ICD-11 code",
+"Важливо!": "Important!",
+"Невідкладний стан!": "Medical emergency!",
+"Лікування та клінічний менеджмент": "Treatment and clinical management",
+"Увага: небезпека різкої відміни препаратів!": "Warning: abrupt medication withdrawal is dangerous!",
+"Основні причини та чинники ризику": "Main causes and risk factors",
+"Диференційна оцінка та тривожні ознаки": "Differential assessment and warning signs",
+"Клінічні форми та перебіг": "Clinical forms and course",
+"Етіологія та форми": "Aetiology and forms",
+"Кардинальні моторні симптоми (типово асиметричний дебют):": "Cardinal motor symptoms (typically with asymmetric onset):",
+"Продромальні та немоторні прояви (часто передують руховим на роки):": "Prodromal and non-motor manifestations (often preceding motor symptoms by years):",
+"Пізні немоторні ускладнення:": "Late non-motor complications:",
+
       'Клінічний довідник: Неврологія (МКХ-11)': 'Clinical Neurology Guide (ICD-11)',
       'Головна': 'Home', 'Класифікації': 'Classifications', 'Новини': 'News',
       'Про проєкт': 'About', 'Література': 'Literature', 'Контакти': 'Contact',
