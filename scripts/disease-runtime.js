@@ -1,25 +1,49 @@
 const API_BASE="http://localhost:3000/";
-const isLocal=location.hostname==="localhost"||location.hostname==="127.0.0.1";
-function isRecord(v){return typeof v==="object"&&v!==null&&!Array.isArray(v);}
-function isDisease(v){return isRecord(v)&&(typeof v.id==="string"||typeof v.id==="number")&&["url","title","code","category","sectionUrl","text","rawText"].every(k=>typeof v[k]==="string");}
-function clone(v){return structuredClone(v);}
-function makeUrl(path){return new URL(path,API_BASE);}
-function paramsFor(query){const p=new URLSearchParams();const q=query.q.trim().toLocaleLowerCase("uk-UA");const where={};if(q)where.or=[{title:{contains:q}},{code:{contains:q}},{text:{contains:q}},{rawText:{contains:q}}];if(query.category)where.category={equals:query.category};if(Object.keys(where).length)p.set("_where",JSON.stringify(where));const [field,order]=query.sort.split("-");p.set("_sort",field==="code"?"code":"title");p.set("_order",order==="desc"?"desc":"asc");p.set("_page",String(query.page));p.set("_limit","6");return p;}
-async function request(url,init={},read=true){let last;for(let attempt=1;attempt<=(read?3:1);attempt++){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(new DOMException("Timeout","TimeoutError")),5000);try{const response=await fetch(url,{...init,signal:controller.signal});if(read&&!response.ok&&(response.status===429||response.status>=500))throw new Error("HTTP "+response.status);if(!response.ok)throw new Error("HTTP "+response.status);return response;}catch(error){last=error;if(attempt>=(read?3:1)||!(error instanceof TypeError||error instanceof Error&&(/HTTP 5|HTTP 429|Timeout/.test(error.message))))throw error;await new Promise(resolve=>setTimeout(resolve,500*2**(attempt-1)+Math.random()*500));}finally{clearTimeout(timer);}}throw last;}
-export function createHttpService(){async function get(id){const response=await request(makeUrl("diseases/"+encodeURIComponent(id)));const value=await response.json();if(!isDisease(value))throw new Error("Некоректний запис");return {...value,id:String(value.id)};}
-return {
-async getDiseases(){const r=await request(makeUrl("diseases"));return (await r.json()).filter(isDisease).map(x=>({...x,id:String(x.id)}));},
-getDisease:get,
-async getPage(query,signal){const u=makeUrl("diseases");paramsFor(query).forEach((v,k)=>u.searchParams.set(k,v));const r=await request(u,{signal});const data=await r.json();const total=Number(r.headers.get("X-Total-Count")??0);const totalPages=Math.max(1,Math.ceil(total/6));return {data:Array.isArray(data)?data.filter(isDisease).map(x=>({...x,id:String(x.id)})):[],page:Math.min(query.page,totalPages),perPage:6,total,totalPages};},
-async createItem(item){const r=await request(makeUrl("diseases"),{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(item)},false);const value=await r.json();if(!isDisease(value))throw new Error("Некоректна відповідь POST");return {...value,id:String(value.id)};},
-async updateItem(id,patch){const r=await request(makeUrl("diseases/"+encodeURIComponent(id)),{method:"PATCH",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(patch)},false);if(r.status===404)throw new Error("Позицію не знайдено");const value=await r.json();if(!isDisease(value))throw new Error("Некоректна відповідь PATCH");return {...value,id:String(value.id)};},
-async deleteItem(id){const r=await request(makeUrl("diseases/"+encodeURIComponent(id)),{method:"DELETE"},false);if(r.status===404)throw new Error("Позицію не знайдено");}
-};}
-export function createMockService(seed){let items=clone(seed);const find=id=>{const item=items.find(x=>String(x.id)===String(id));if(!item)throw new Error("Позицію не знайдено");return item;};return {
-async getDiseases(){return clone(items);},async getDisease(id){return clone(find(id));},
-async getPage(query){let rows=items.filter(x=>(!query.category||x.category===query.category)&&(!query.q||[x.title,x.code,x.text,x.rawText].some(s=>s.toLocaleLowerCase("uk-UA").includes(query.q.toLocaleLowerCase("uk-UA")))));const [field,order]=query.sort.split("-");rows.sort((a,b)=>String(field==="code"?a.code:a.title).localeCompare(String(field==="code"?b.code:b.title),"uk-UA")*(order==="desc"?-1:1));const total=rows.length;const totalPages=Math.max(1,Math.ceil(total/6));const page=Math.min(query.page,totalPages);return {data:clone(rows.slice((page-1)*6,page*6)),page,perPage:6,total,totalPages};},
-async createItem(item){const created={...item,id:crypto.randomUUID()};items.push(created);return clone(created);},
-async updateItem(id,patch){const item=find(id);Object.assign(item,patch);return clone(item);},
-async deleteItem(id){find(id);items=items.filter(x=>String(x.id)!==String(id));}
-};}
-export async function createCatalogService(){const response=await fetch("api/db.seed.json");if(!response.ok)throw new Error("Не вдалося завантажити початковий каталог");const data=await response.json();const seed=Array.isArray(data.diseases)?data.diseases:[];return isLocal?createHttpService():createMockService(seed);}
+const LOCAL=location.hostname==="localhost"||location.hostname==="127.0.0.1";
+function isRecord(value){return typeof value==="object"&&value!==null&&!Array.isArray(value);}
+function isDisease(value){return isRecord(value)&&(typeof value.id==="string"||typeof value.id==="number")&&["url","title","code","category","sectionUrl","text","rawText"].every(key=>typeof value[key]==="string");}
+function clone(value){return structuredClone(value);}
+function buildUrl(path){return new URL(path,API_BASE);}
+function makeParams(query){const params=new URLSearchParams();const where={};const q=query.q.trim().toLocaleLowerCase("uk-UA");if(q)where.or=[{title:{contains:q}},{code:{contains:q}},{text:{contains:q}},{rawText:{contains:q}}];if(query.category)where.category={equals:query.category};if(Object.keys(where).length)params.set("_where",JSON.stringify(where));const [field,order]=query.sort.split("-");params.set("_sort",field==="code"?"code":"title");params.set("_order",order==="desc"?"desc":"asc");params.set("_page",String(query.page));params.set("_limit","6");return params;}
+async function request(url,init={},read=true){
+ const parent=init.signal;let last;
+ for(let attempt=1;attempt<=(read?3:1);attempt+=1){
+  const controller=new AbortController();const abort=()=>controller.abort(parent?.reason);if(parent?.aborted)abort();else parent?.addEventListener("abort",abort,{once:true});
+  const timer=setTimeout(()=>controller.abort(new DOMException("Час очікування минув","TimeoutError")),5000);
+  try{
+   const response=await fetch(url,{...init,signal:controller.signal});
+   if(!response.ok){const error=new Error("HTTP "+response.status);error.status=response.status;throw error;}
+   return response;
+  }catch(error){
+   last=error;if(parent?.aborted)throw parent.reason??error;
+   const retryable=error instanceof TypeError||error instanceof Error&&((Number(error.status)>=500)||Number(error.status)===429||error.name==="TimeoutError");
+   if(!read||attempt===(read?3:1)||!retryable)throw error;
+   await new Promise((resolve,reject)=>{const delay=setTimeout(resolve,500*2**(attempt-1)+Math.random()*500);if(parent){const cancel=()=>{clearTimeout(delay);reject(parent.reason??new DOMException("Скасовано","AbortError"));};parent.addEventListener("abort",cancel,{once:true});}});
+  }finally{clearTimeout(timer);parent?.removeEventListener("abort",abort);}
+ }
+ throw last;
+}
+export function createHttpService(){
+ async function getDisease(id,signal){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{signal});const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь сервера");return {...value,id:String(value.id)};}
+ return {
+  async getDiseases(){const response=await request(buildUrl("diseases"));const value=await response.json();if(!Array.isArray(value)||!value.every(isDisease))throw new Error("Некоректний список захворювань");return value.map(item=>({...item,id:String(item.id)}));},
+  getDisease:getDisease,
+  async getPage(query,signal){const url=buildUrl("diseases");makeParams(query).forEach((value,key)=>url.searchParams.set(key,value));const response=await request(url,{signal});const value=await response.json();if(!Array.isArray(value))throw new Error("Некоректна сторінка каталогу");const total=Number(response.headers.get("X-Total-Count")??0);const totalPages=Math.max(1,Math.ceil(total/6));return {data:value.filter(isDisease).map(item=>({...item,id:String(item.id)})),page:Math.min(query.page,totalPages),perPage:6,total,totalPages};},
+  async createItem(item){const response=await request(buildUrl("diseases"),{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(item)},false);const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь POST");return {...value,id:String(value.id)};},
+  async updateItem(id,patch){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"PATCH",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(patch)},false);if(response.status===404)throw new Error("Позицію не знайдено");const value=await response.json();if(!isDisease(value))throw new Error("Некоректна відповідь PATCH");return {...value,id:String(value.id)};},
+  async deleteItem(id){const response=await request(buildUrl("diseases/"+encodeURIComponent(id)),{method:"DELETE"},false);if(response.status===404)throw new Error("Позицію не знайдено");}
+ };
+}
+export function createMockService(seed){
+ let items=clone(seed);
+ const find=id=>{const item=items.find(value=>String(value.id)===String(id));if(!item)throw new Error("Позицію не знайдено");return item;};
+ return {
+  async getDiseases(){return clone(items);},
+  async getDisease(id){return clone(find(id));},
+  async getPage(query){let rows=items.filter(item=>(!query.category||item.category===query.category)&&(!query.q||[item.title,item.code,item.text,item.rawText].some(value=>value.toLocaleLowerCase("uk-UA").includes(query.q.toLocaleLowerCase("uk-UA")))));const [field,order]=query.sort.split("-");rows.sort((a,b)=>String(field==="code"?a.code:a.title).localeCompare(String(field==="code"?b.code:b.title),"uk-UA")*(order==="desc"?-1:1));const total=rows.length;const totalPages=Math.max(1,Math.ceil(total/6));const page=Math.min(query.page,totalPages);return {data:clone(rows.slice((page-1)*6,page*6)),page,perPage:6,total,totalPages};},
+  async createItem(item){const created={...item,id:crypto.randomUUID()};items.push(created);return clone(created);},
+  async updateItem(id,patch){const item=find(id);Object.assign(item,patch);return clone(item);},
+  async deleteItem(id){find(id);items=items.filter(item=>String(item.id)!==String(id));}
+ };
+}
+export async function createCatalogService(){const response=await fetch("api/db.seed.json");if(!response.ok)throw new Error("Не вдалося завантажити початковий каталог");const data=await response.json();const seed=Array.isArray(data.diseases)?data.diseases:[];return LOCAL?createHttpService():createMockService(seed);}
