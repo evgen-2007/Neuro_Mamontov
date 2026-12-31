@@ -108,7 +108,7 @@
         },
         {
             id: "multiple-sclerosis-btk",
-            date: "2026",
+            date: "21 жовтня 2026",
             category: "Розсіяний склероз",
             title: "Фенебрутиніб: нові результати III фази досліджень при рецидивуючому та первинно-прогресуючому РС",
             summary: "Roche повідомила про результати програм FENhance та FENtrepid: дослідження оцінювали вплив фенебрутинібу на рецидиви, хронічне запалення та прогресування інвалідизації при різних формах розсіяного склерозу.",
@@ -259,8 +259,9 @@
                         journal: item.journalTitle || ""
                     };
                 });
-            const known = new Set(allNews.map(item => item.id));
-            const newItems = live.filter(item => !known.has(item.id));
+            const knownIds = new Set(allNews.map(item => item.id));
+            const knownSources = new Set(allNews.map(item => (item.sourceUrl || "").toLowerCase()).filter(Boolean));
+            const newItems = live.filter(item => !knownIds.has(item.id) && !knownSources.has((item.sourceUrl || "").toLowerCase()));
             allNews = [...newItems, ...allNews];
             applySearch();
             if (status) status.textContent = `Показано новин: ${allNews.length} • автоматичне оновлення з Europe PMC`;
