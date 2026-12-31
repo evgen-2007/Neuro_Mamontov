@@ -26,6 +26,8 @@ async function run():Promise<void>{
  const invalidPage=readCatalogQuery("?page=-2");assert(invalidPage.page===1,"invalid page defaults");
  assert(writeCatalogQuery({q:"",category:"",sort:"title-asc",page:1})==="","default query writes empty string");
  assert(buildCatalogParams({q:"інсульт",category:"",sort:"title-asc",page:1}).has("_where"),"search uses one where param");
+ const combinedWhere=buildCatalogParams({q:"інсульт",category:fixture.category,sort:"title-asc",page:1}).get("_where")??"";
+ assert(combinedWhere.includes("інсульт")&&combinedWhere.includes(fixture.category),"search and category share one _where parameter");
  assert(buildCatalogParams({q:"",category:fixture.category,sort:"title-desc",page:2}).get("_where")?.includes(fixture.category)===true,"category filter is encoded into the single _where parameter");
  assert(!buildCatalogParams({q:"",category:"",sort:"title-asc",page:1}).has("_where"),"no where when query empty");
  assert(paginate([1,2,3],99,6).page===1,"out of range page clamps");
@@ -36,6 +38,6 @@ async function run():Promise<void>{
  assert(EDITABLE_FIELDS.length===6&&EDITABLE_FIELDS.includes("sectionUrl"),"editable field list complete");
  assert(readNotice("?notice=Позицію%20додано")===NOTICES.created,"known notice");
  assert(readNotice("?notice=alien")===null,"unknown notice");
- console.log("Успішно виконано 20 перевірок CRUD і каталогу.");
+ console.log("Успішно виконано 21 перевірку CRUD і каталогу.");
 }
 await run();
