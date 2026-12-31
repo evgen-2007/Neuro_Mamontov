@@ -470,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (searchInput.value.trim().length > 0) {
-            void renderSearchResults();
+            void renderSearchResults().catch(reportAsyncError);
         }
     };
 
@@ -725,15 +725,27 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     indexCurrentDocument();
-    crawlSitePages();
+    startIndexing();
 
+    const reportAsyncError = error => {
+        if (error?.name !== 'AbortError') console.error('Помилка асинхронної роботи пошуку:', error);
+    };
+    const startIndexing = () => {
+        void crawlSitePages().catch(error => {
+            isIndexing = false;
+            if (catalogGrid) catalogGrid.setAttribute('aria-busy', 'false');
+            document.getElementById('relatedDiseaseLoading')?.remove();
+            document.querySelector('main')?.setAttribute('aria-busy', 'false');
+            reportAsyncError(error);
+        });
+    };
     const scheduleSearch = asyncToolsPromise.then(asyncTools =>
-        asyncTools.debounce(() => { void renderSearchResults(); }, 180)
+        asyncTools.debounce(() => { void renderSearchResults().catch(reportAsyncError); }, 180)
     );
 
     searchInput.addEventListener('input', () => {
         if (!isIndexing && !indexingDone) {
-            crawlSitePages();
+            startIndexing();
         }
         void scheduleSearch.then(schedule => schedule());
     });
@@ -751,7 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') {
             if (searchInput.value) {
                 searchInput.value = '';
-                void renderSearchResults();
+                void renderSearchResults().catch(reportAsyncError);
             } else {
                 resultsContainer.style.display = 'none';
                 searchInput.blur();
