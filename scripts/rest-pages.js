@@ -240,6 +240,16 @@ function addCatalogStyles() {
     }
     @keyframes rest-skeleton-loading { to { background-position-x:-220%; } }
     @media (prefers-reduced-motion: reduce) { .rest-skeleton { animation:none; } }
+    .rest-auxiliary-panel {
+      margin:28px 0; padding:20px; border:1px solid rgba(148,163,184,.35);
+      border-radius:14px; background:rgba(127,127,127,.055); color:inherit;
+    }
+    .rest-auxiliary-panel h2 { margin-top:0; }
+    .rest-auxiliary-item + .rest-auxiliary-item {
+      margin-top:14px; padding-top:14px; border-top:1px solid rgba(148,163,184,.28);
+    }
+    .rest-auxiliary-item h3 { margin:0 0 6px; }
+    .rest-auxiliary-item p { margin:0; }
   `;
   document.head.append(style);
 }
@@ -425,6 +435,33 @@ async function initDetails(root, service) {
   await load();
 }
 
+function renderAuxiliary(article, records) {
+  const existing = article.parentElement.querySelector("[data-rest-auxiliary]");
+  if (!records.length) {
+    existing?.remove();
+    return;
+  }
+
+  const panel = existing || document.createElement("section");
+  panel.className = "rest-auxiliary-panel";
+  panel.dataset.restAuxiliary = "true";
+  const heading = document.createElement("h2");
+  heading.textContent = "Додаткова інформація";
+  panel.replaceChildren(heading);
+
+  for (const record of records) {
+    const item = document.createElement("div");
+    item.className = "rest-auxiliary-item";
+    const title = document.createElement("h3");
+    title.textContent = record.title;
+    const text = document.createElement("p");
+    text.textContent = record.content;
+    item.append(title, text);
+    panel.append(item);
+  }
+  article.after(panel);
+}
+
 async function syncExistingDetailPage(service) {
   const currentPath = normalizePath(location.pathname, SITE_ROOT);
   try {
@@ -440,6 +477,14 @@ async function syncExistingDetailPage(service) {
       node.textContent.trim().startsWith("МКХ-11:")
     );
     if (codeBadge && disease.code) codeBadge.textContent = "МКХ-11: " + disease.code;
+
+    try {
+      addCatalogStyles();
+      const auxiliary = await service.auxiliary(disease.id);
+      renderAuxiliary(article, auxiliary);
+    } catch (error) {
+      console.warn("Додаткові матеріали REST тимчасово недоступні:", error);
+    }
   } catch (error) {
     console.warn("Не вдалося синхронізувати метадані REST; збережену статтю залишено без змін:", error);
   }
