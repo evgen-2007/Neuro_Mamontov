@@ -449,7 +449,8 @@
             const btn = buttons[i];
             btn.setAttribute('aria-pressed', String(isDark));
             btn.dataset.activeTheme = theme;
-            btn.textContent = isDark ? '☀️ Світла тема' : '🌙 Темна тема';
+            btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (isDark ? '☾' : '☀') + '</span>';
+            btn.title = isDark ? 'Темна тема увімкнена — натисніть для світлої' : 'Світла тема увімкнена — натисніть для темної';
             btn.setAttribute(
                 'aria-label',
                 isDark ? 'Перемкнути на світлу тему' : 'Перемкнути на темну тему'
