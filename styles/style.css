@@ -2708,3 +2708,16 @@ html, html body {
   .catalog-toolbar { grid-template-columns: 1fr; }
   .catalog-toolbar-search { grid-column: auto; }
 }
+
+
+/* Reduced motion: disable the independent skeleton shimmer token as well. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-skeleton-duration: 0ms;
+    --motion-dialog-duration: 0ms;
+  }
+  .rest-skeleton::after {
+    animation: none !important;
+    will-change: auto;
+  }
+}
