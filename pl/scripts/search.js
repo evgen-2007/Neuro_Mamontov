@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let runWithViewTransition = update => update();
+    import('./motion.js').then(module => { runWithViewTransition = module.updateWithTransition; }).catch(() => {});
     const asyncToolsPromise = Promise.all([
         import('./async/service-factory.js'),
         import('./async/latest-request.js'),
@@ -495,29 +497,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const filterCurrentPageCards = (words) => {
         if (!cards.length) return;
-
-        if (words.length === 0) {
+        runWithViewTransition(() => {
+            if (words.length === 0) {
+                cards.forEach((card) => {
+                    card.style.display = '';
+                    card.style.outline = '';
+                });
+                if (noResults) noResults.hidden = true;
+                return;
+            }
+            let visibleCount = 0;
             cards.forEach((card) => {
-                card.style.display = '';
-                card.style.outline = '';
+                const directText = normalizeSearchText(card.textContent);
+                const directMatch = words.every((w) => directText.includes(w));
+                card.style.display = directMatch ? '' : 'none';
+                card.style.outline = directMatch ? '2px solid #3b82f6' : '';
+                if (directMatch) visibleCount += 1;
             });
-            if (noResults) noResults.style.display = 'none';
-            return;
-        }
-
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-            const directText = normalizeSearchText(card.textContent);
-            const directMatch = words.every((w) => directText.includes(w));
-            card.style.display = directMatch ? '' : 'none';
-            card.style.outline = directMatch ? '2px solid #3b82f6' : '';
-            if (directMatch) visibleCount += 1;
+            if (noResults) noResults.hidden = visibleCount !== 0;
         });
-
-        if (noResults) {
-            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
     };
 
     const renderSearchResults = async () => {
