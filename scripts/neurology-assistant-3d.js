@@ -98,6 +98,13 @@
     ellipsoid(head,[-0.12,4.92,0.035],[0.16,0.22,0.22],brainMat,24);
     ellipsoid(head,[0.12,4.92,0.035],[0.16,0.22,0.22],brainMat,24);
     ellipsoid(head,[0,4.55,0.18],[0.22,0.17,0.2],skinLight,24);
+    const face=regionGroups[1];
+    const eyeMat=new THREE.MeshStandardMaterial({color:0x31577c,roughness:0.3});
+    ellipsoid(face,[-0.145,4.83,0.323],[0.052,0.035,0.025],eyeMat,20);
+    ellipsoid(face,[0.145,4.83,0.323],[0.052,0.035,0.025],eyeMat,20);
+    ellipsoid(face,[0,4.72,0.345],[0.055,0.105,0.06],skinLight,20);
+    const mouthCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-0.09,4.59,0.33),new THREE.Vector3(0,4.565,0.35),new THREE.Vector3(0.09,4.59,0.33)]);
+    face.add(new THREE.Mesh(new THREE.TubeGeometry(mouthCurve,12,0.012,8,false),eyeMat));
     ellipsoid(head,[-0.435,4.78,0],[0.075,0.13,0.09],skin);
     ellipsoid(head,[0.435,4.78,0],[0.075,0.13,0.09],skin);
     const neck=regionGroups[2];
