@@ -17,7 +17,7 @@ function syncAriaStates(){
   const targetId=button.getAttribute("popovertarget");
   const target=targetId?document.getElementById(targetId):null;
   if(!target)return;
-  const update=()=>button.setAttribute("aria-expanded",String(target.matches(":popover-open")));
+  const update=()=>{let open=false;try{open=target.matches(":popover-open");}catch{open=!target.hidden;}button.setAttribute("aria-expanded",String(open));};
   update();target.addEventListener("toggle",update);
  };
  document.querySelectorAll("button[popovertarget]").forEach(syncPopover);
