@@ -24,6 +24,7 @@ body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-s
 .rest-code-note{display:block;margin-top:.55rem;color:#64748b;font-size:.85rem;font-weight:400;line-height:1.5}
 .rest-details-panel .rest-code-note{font-size:.95rem}
 
+@layer motion {
 /* Compositor-only skeleton shimmer: the pseudo-element moves, the card does not. */
 .rest-skeleton {
   position: relative;
@@ -99,4 +100,6 @@ body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-s
   color: #fff;
   border-color: #1e40af;
   font-weight: 700;
+}
+
 }
