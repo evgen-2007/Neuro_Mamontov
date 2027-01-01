@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '20270102-new-year-7';
+  const VERSION = '20270102-new-year-8';
   const month = new Date().getMonth();
   if (month !== 11 && month !== 0) return;
 
@@ -19,68 +19,81 @@
     document.head.appendChild(link);
   }
 
-  function createPineSprig(x, y, angle, side, scale) {
-    const needles = [];
-    for (let i = 0; i < 8; i += 1) {
-      const px = 5 + i * 4.7;
-      const py = side * (2 + i * 2.35);
-      const length = 10 + (i % 3) * 1.8;
-      needles.push(
-        '<path d="M' + px + ' ' + py + ' q-7 ' + (side * -length) + ' -13 ' + (side * -(length + 2)) + '"/>',
-        '<path d="M' + (px + 1) + ' ' + py + ' q5 ' + (side * length) + ' 12 ' + (side * (length + 1)) + '"/>'
-      );
+  function createFirBough(x, y, angle, scale, tone, flip) {
+    const leaves = [];
+    const length = 104;
+    for (let i = 0; i < 15; i += 1) {
+      const t = 0.12 + i * 0.052;
+      const px = length * t;
+      const spread = (9 + Math.sin(t * Math.PI) * 17) * (0.75 + (i % 4) * 0.11);
+      const side = flip ? -1 : 1;
+      const leafLen = 15 + (i % 5) * 2.2;
+      const bend = (i % 2 ? 1 : -1) * 3.5;
+      for (const sign of [-1, 1]) {
+        const dy = sign * spread;
+        const tipX = px - leafLen * 0.62;
+        const tipY = dy + sign * leafLen + bend;
+        const d = 'M' + (px - 2) + ' ' + dy +
+          ' Q' + (px - leafLen * 0.22) + ' ' + (dy + sign * leafLen * 0.42) +
+          ' ' + tipX + ' ' + tipY +
+          ' Q' + (px - leafLen * 0.18) + ' ' + (dy + sign * leafLen * 0.25) +
+          ' ' + (px + 1) + ' ' + (dy + 1) + ' Z';
+        leaves.push('<path class="nh-needle nh-needle-' + tone + '" d="' + d + '"/>');
+      }
     }
-    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + scale + ')">' +
-      '<path class="nh-twig" d="M0 0 Q18 ' + (side * 15) + ' 43 ' + (side * 22) + '"/>' +
-      '<g class="nh-needles">' + needles.join('') + '</g></g>';
+    return '<g class="nh-fir-bough" transform="translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + scale + ')">' +
+      '<path class="nh-bough-stem" d="M-5 0 Q38 ' + (flip ? -8 : 8) + ' 105 0"/>' +
+      leaves.join('') + '</g>';
   }
 
   function createGarlandArtwork() {
-    const sprigs = [];
-    for (let i = 0; i < 19; i += 1) {
-      const x = 30 + i * 63;
-      const t = i / 18;
-      const y = 35 + Math.sin(t * Math.PI) * 24;
-      const scale = 0.78 + (i % 4) * 0.08;
-      sprigs.push(createPineSprig(x, y, -28 + (i % 3) * 8, -1, scale));
-      sprigs.push(createPineSprig(x + 7, y + 2, 26 - (i % 3) * 7, 1, scale * 0.96));
+    const boughs = [];
+    const greens = ['deep', 'forest', 'blue', 'bright'];
+    for (let i = 0; i < 27; i += 1) {
+      const x = 8 + i * 45;
+      const t = i / 26;
+      const y = 62 + Math.sin(t * Math.PI * 2.1) * 13;
+      const scale = 0.72 + (i % 5) * 0.075;
+      const tone = greens[i % greens.length];
+      boughs.push(createFirBough(x, y, -28 + (i % 5) * 7, scale, tone, false));
+      boughs.push(createFirBough(x + 12, y + 5, 152 - (i % 4) * 8, scale * 0.88, tone, true));
     }
 
     const bulbs = [];
-    for (let i = 0; i < 17; i += 1) {
-      const x = 35 + i * 70;
-      const y = 39 + Math.sin((i / 16) * Math.PI * 2.5) * 12;
+    for (let i = 0; i < 19; i += 1) {
+      const x = 28 + i * 63;
+      const y = 72 + Math.sin((i / 18) * Math.PI * 2.2) * 15;
       bulbs.push('<g class="nh-bulb" style="--bulb-delay:' + ((i % 7) * -0.19) + 's" transform="translate(' + x + ' ' + y + ')">' +
-        '<path class="nh-bulb-wire" d="M0 -7 q-3 5 0 8"/><circle r="4.2" cy="5" class="nh-bulb-glow"/>' +
-        '<circle r="2.3" cy="5" class="nh-bulb-core"/></g>');
+        '<path class="nh-bulb-wire" d="M0 -10 q-5 7 0 12"/><circle r="5.2" cy="5" class="nh-bulb-glow"/>' +
+        '<circle r="2.5" cy="5" class="nh-bulb-core"/></g>');
     }
 
     const ornaments = [
-      { x: 135, y: 60, r: 12, c: 'red' },
-      { x: 335, y: 75, r: 10, c: 'gold' },
-      { x: 590, y: 84, r: 13, c: 'blue' },
-      { x: 835, y: 72, r: 11, c: 'red' },
-      { x: 1060, y: 51, r: 12, c: 'gold' }
-    ].map((o, i) => '<g class="nh-ornament nh-ornament-' + o.c + '" transform="translate(' + o.x + ' ' + o.y + ')">' +
-      '<path class="nh-hanger" d="M0 -' + (o.r + 17) + ' Q-3 -' + (o.r + 9) + ' 0 -' + (o.r + 5) + '"/>' +
+      { x: 145, y: 93, r: 12, c: 'red' },
+      { x: 365, y: 111, r: 10, c: 'gold' },
+      { x: 600, y: 118, r: 13, c: 'blue' },
+      { x: 835, y: 108, r: 11, c: 'red' },
+      { x: 1060, y: 88, r: 12, c: 'gold' }
+    ].map(o => '<g class="nh-ornament nh-ornament-' + o.c + '" transform="translate(' + o.x + ' ' + o.y + ')">' +
+      '<path class="nh-hanger" d="M0 -' + (o.r + 20) + ' Q-4 -' + (o.r + 11) + ' 0 -' + (o.r + 5) + '"/>' +
       '<rect class="nh-cap" x="-4" y="-' + (o.r + 3) + '" width="8" height="5" rx="1.5"/>' +
       '<circle class="nh-ball" r="' + o.r + '"/>' +
       '<ellipse class="nh-ball-shine" cx="-' + (o.r * .34) + '" cy="-' + (o.r * .38) + '" rx="' + (o.r * .22) + '" ry="' + (o.r * .34) + '"/>' +
       '<path class="nh-ball-glint" d="M-' + (o.r * .58) + ' ' + (o.r * .12) + ' Q-' + (o.r * .32) + ' ' + (o.r * .55) + ' 0 ' + (o.r * .62) + '"/>' +
       '</g>').join('');
 
-    return '<svg class="nh-pine-art" viewBox="0 0 1200 110" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    return '<svg class="nh-pine-art" viewBox="0 0 1200 150" role="presentation" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
       '<defs>' +
       '<linearGradient id="nh-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1e8"/><stop offset=".22" stop-color="#ff7777"/><stop offset=".58" stop-color="#c5162e"/><stop offset="1" stop-color="#650b20"/></linearGradient>' +
       '<linearGradient id="nh-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8c7"/><stop offset=".25" stop-color="#ffe27a"/><stop offset=".62" stop-color="#d99a16"/><stop offset="1" stop-color="#80500a"/></linearGradient>' +
       '<linearGradient id="nh-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4f5ff"/><stop offset=".25" stop-color="#70c9ff"/><stop offset=".62" stop-color="#1765ba"/><stop offset="1" stop-color="#092c68"/></linearGradient>' +
+      '<linearGradient id="nh-needle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5da86a"/><stop offset=".38" stop-color="#246d3e"/><stop offset="1" stop-color="#0b3824"/></linearGradient>' +
       '</defs>' +
-      '<path class="nh-main-branch" d="M18 36 C220 18 360 66 600 61 S980 18 1182 36"/>' +
-      '<g class="nh-pine-back">' + sprigs.join('') + '</g>' +
-      '<path class="nh-wire" d="M18 35 C75 68 115 8 175 38 S275 69 335 40 S435 8 495 39 S595 69 655 39 S755 8 815 39 S915 68 975 38 S1090 8 1182 36"/>' +
-      bulbs.join('') +
-      ornaments +
-      '<g class="nh-snowflakes"><text x="245" y="22">❄</text><text x="470" y="91">❄</text><text x="735" y="19">❄</text><text x="970" y="91">❄</text></g>' +
+      '<path class="nh-main-branch" d="M8 67 C210 31 370 98 600 82 S990 33 1192 65"/>' +
+      '<g class="nh-fir-layer">' + boughs.join('') + '</g>' +
+      '<path class="nh-wire" d="M12 54 C75 101 112 17 177 58 S279 111 341 58 S443 17 505 59 S607 111 669 58 S771 17 833 59 S935 111 997 58 S1110 17 1188 59"/>' +
+      bulbs.join('') + ornaments +
+      '<g class="nh-snowflakes"><text x="245" y="26">❄</text><text x="470" y="135">❄</text><text x="735" y="23">❄</text><text x="970" y="132">❄</text></g>' +
       '<path class="nh-star" d="M600 2 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1z"/>' +
       '</svg>';
   }
