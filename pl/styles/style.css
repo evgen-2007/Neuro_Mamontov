@@ -2774,7 +2774,7 @@ body[data-theme="light"] {
 
 
 /* Catalogue action mirrors the homepage Literature button. */
-.catalog-page-cta { margin: 1.5rem 0 1.75rem; text-align: left; }
+.catalog-page-cta { margin: 1.5rem 0 1.75rem; text-align: center; }
 .catalog-page-cta .literature-cta-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   padding: .9rem 1.85rem; border-radius: 12px; font-size: 1.02rem; font-weight: 700;
