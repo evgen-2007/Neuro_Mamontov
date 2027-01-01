@@ -149,7 +149,7 @@
             font-weight: 800;
             letter-spacing: .09em;
         }
-        .classification-search-panel h1 {
+        .classification-search-panel h2 {
             margin: 0 0 .9rem;
             color: var(--text-primary);
             font-size: clamp(1.25rem, 2.2vw, 1.65rem);
@@ -240,10 +240,17 @@
 
     <!-- Основний вміст -->
     <main id="main-content" tabindex="-1">
-<section id="catalog">
+<section class="page-header-banner" aria-labelledby="classPageTitle">
+            <h2 id="classificationSearchTitle">Neurological disease classifications (ICD-11)</h2>
+            <p>
+                Six main disease groups from Chapter 08 of the 11th Revision of the International Classification of Diseases: examples of clinical conditions, code ranges, epidemiological context and quick access to details.
+            </p>
+        </section>
+
+        <section id="catalog">
             <h2>Disease groups</h2>
 
-            <section class="classification-search-panel" aria-labelledby="classPageTitle">
+            <section class="classification-search-panel" aria-labelledby="classificationSearchTitle">
                 <span class="classification-eyebrow">ICD-11 CLASSIFICATIONS</span>
                 <h1 id="classPageTitle">Choose a neurology category</h1>
                 <div class="classification-search-field">
