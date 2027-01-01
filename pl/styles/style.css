@@ -2632,3 +2632,32 @@ footer > p *,
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Explicit light palette: overrides system dark preference on every device. */
+:root[data-theme="light"] {
+  color-scheme: light !important;
+  --bg-page: #f8fafc !important;
+  --bg-surface: #ffffff !important;
+  --bg-muted: #f1f5f9 !important;
+  --bg-elevated: #eef2ff !important;
+  --text-primary: #0f172a !important;
+  --text-secondary: #334155 !important;
+  --text-muted: #475569 !important;
+  --text-inverse: #ffffff !important;
+  --accent-primary: #1d4ed8 !important;
+  --accent-primary-hover: #1e3a8a !important;
+  --accent-soft: #dbeafe !important;
+  --border-subtle: #cbd5e1 !important;
+  --border-strong: #94a3b8 !important;
+  --focus-ring: #2563eb !important;
+  --focus-ring-offset: #ffffff !important;
+}
+html[data-theme="light"],
+html[data-theme="light"] body,
+body[data-theme="light"] {
+  color-scheme: light !important;
+  background: #f8fafc !important;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
