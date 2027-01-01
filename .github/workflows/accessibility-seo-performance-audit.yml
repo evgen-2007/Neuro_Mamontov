@@ -107,7 +107,7 @@ jobs:
             for (const file of fs.readdirSync(`audit-results/${phase}`).filter(x => x.endsWith('.report.json') && !x.startsWith('axe-'))) {
               const report = JSON.parse(fs.readFileSync(path.join('audit-results',phase,file),'utf8'));
               const score = id => Math.round((report.categories?.[id]?.score ?? 0) * 100);
-              rows.push({phase,page:file.replace(/-(mobile|desktop)\.json$/,''),device:file.match(/-(mobile|desktop)\.json$/)?.[1],performance:score('performance'),accessibility:score('accessibility'),bestPractices:score('best-practices'),seo:score('seo'),lcp:report.audits?.['largest-contentful-paint']?.displayValue ?? 'n/a',tbt:report.audits?.['total-blocking-time']?.displayValue ?? 'n/a',cls:report.audits?.['cumulative-layout-shift']?.displayValue ?? 'n/a'});
+              rows.push({phase,page:file.replace(/-(mobile|desktop)\.report\.json$/,''),device:file.match(/-(mobile|desktop)\.report\.json$/)?.[1],performance:score('performance'),accessibility:score('accessibility'),bestPractices:score('best-practices'),seo:score('seo'),lcp:report.audits?.['largest-contentful-paint']?.displayValue ?? 'n/a',tbt:report.audits?.['total-blocking-time']?.displayValue ?? 'n/a',cls:report.audits?.['cumulative-layout-shift']?.displayValue ?? 'n/a'});
             }
           }
           fs.writeFileSync('audit-results/comparison.json',JSON.stringify(rows,null,2));
