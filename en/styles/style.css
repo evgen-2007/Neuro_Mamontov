@@ -2767,3 +2767,87 @@ body[data-theme="light"] {
 .catalog-cta:hover .catalog-cta-arrow{translate:3px 0}
 @media(max-width:480px){.catalog-cta{gap:.65rem;padding:.8rem}.catalog-cta-icon{flex-basis:39px;width:39px;height:39px}.catalog-cta-copy strong{font-size:.92rem}.catalog-cta-copy small{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.catalog-cta,.catalog-cta-arrow{transition:none}}
+/* Full disease catalog: filters, result status and pagination. */
+.catalog-page-intro { margin: 0 0 1.5rem; }
+.catalog-page-intro h1 { margin: .25rem 0 .6rem; }
+.catalog-page-intro p { max-width: 72ch; }
+.catalog-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(150px, 1fr)) auto;
+  align-items: end;
+  gap: .9rem;
+  margin: 1.5rem 0;
+  padding: 1.1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.catalog-toolbar .form-group { min-width: 0; }
+.catalog-toolbar input, .catalog-toolbar select {
+  min-height: 2.8rem;
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.catalog-reset-btn {
+  min-height: 2.8rem;
+  padding: .6rem .9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.catalog-status {
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+.catalog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+.catalog-pagination a {
+  display: inline-grid;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  place-items: center;
+  padding: .4rem .7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  text-decoration: none;
+}
+.catalog-pagination a[aria-current="page"] {
+  color: #fff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+.catalog-all-link {
+  margin: 1rem 0 1.5rem;
+  padding: .8rem 1rem;
+  border-inline-start: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-weight: 650;
+}
+.catalog-all-link a { text-decoration: none; }
+@media (max-width: 850px) {
+  .catalog-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-toolbar-search { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .catalog-toolbar { grid-template-columns: 1fr; }
+  .catalog-toolbar-search { grid-column: auto; }
+}
+
+
