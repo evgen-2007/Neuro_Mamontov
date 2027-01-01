@@ -3,453 +3,451 @@
     const ROOT = document.documentElement;
     const STYLE_ID = 'neuro-guide-theme-runtime';
 
-    const THEME_CSS = `
+    const THEME_CSS = `/ * Kontakt intro interaktywnie odbija bohatera, bez jego zysków. * /
+html [date-theme]. Contact- konkurs- announce {Contact- event}
+wyświetlacz: blok! przywóz;
+box- sibling: grand- box! import;
+wyściełanie: 2.25m 2.25m! ważne;
+Marginalne dno: 1.75m! przywóz;
+promień graniczny: 14px! ważne;
+tło: gradient liniowy (135deg, # 172554 0%, # 1e3a858%, # 1d4ed8 100%)! przywóz;
+kolor: # ffffff! przywóz;
+box- show: 0 10px 25px -5px rba (23,822)! przywóz;
+granica: 1px stały rba (147, 197, 253, 0,25)! przywóz;
+¶
+html [date-theme]. contacts- sauns- banner: is (h1, p, span, strong, small) {s: 15}
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+¶
+html [date-theme]. contacts- page- banner {color: # e2e8f0! portant;}
+html [date-theme]. Contacts- peage- banner .Contacts- bannebyrow {display: none! export;}
 
-        /* Contact intro intentionally mirrors the homepage hero, without its badge. */
-        html[data-theme] .contacts-page-banner {
-            display: block !important;
-            box-sizing: border-box !important;
-            padding: 2.25rem 2.25rem !important;
-            margin-bottom: 1.75rem !important;
-            border-radius: 14px !important;
-            background: linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #1d4ed8 100%) !important;
-            color: #ffffff !important;
-            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.22) !important;
-            border: 1px solid rgba(147, 197, 253, 0.25) !important;
-        }
-        html[data-theme] .contacts-page-banner :is(h1, p, span, strong, small) {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
-        html[data-theme] .contacts-page-banner p { color: #e2e8f0 !important; }
-        html[data-theme] .contacts-page-banner .contacts-banner-eyebrow { display: none !important; }
+/ / * Zachować wybrany motyw i kontrolki nocne w synchronizacji na moich routerach mobilnych. * /
+html [date- theme = "light"] {color- scheme: light! Eksport;}
+{color- scheme: dark! ważne;}
 
-        /* Keep the selected theme and native controls in sync on mobile browsers. */
-        html[data-theme="light"] { color-scheme: light !important; }
-        html[data-theme="dark"] { color-scheme: dark !important; }
+/ * Karty Hampage i wyszukiwanie * /
+html [date- theme = "light"] main.
+html [date- theme = "light"] main.
+html [date- theme = "light"] main.
+html [date-theme = "light"] main .somewhere-step {
+tło: # ffff! portant;
+background- color: # ffffff! przywóz;
+kolor: # 0f172a! ważne;
+Graniczny kolor: # cbd5e1! przywóz;
+¶
+html [date- theme = "light"] main.
+tło: # ffff! portant;
+background- color: # ffffff! przywóz;
+kolor: # 0f172a! ważne;
+Graniczny kolor: # cbd5e1! przywóz;
+-webkit- textfile- color: # 0f172a! przywóz;
+¶
+html [date- theme = "light"] main .job- search- form input:: placewheel {
+kolor: # 64748b! przywóz;
+-webkit- textfile- color: # 64748b! przywóz;
+priorytet: 1! import;
+¶
+html [date- theme = "light"] main: is (.to- search- panel, .around- stop, .around- categorycard, .jobs- step): is (h2, h3, p, strong, space) {
+kolor: dziedziczny;
+¶
 
-        /* Homepage cards and search controls use a deliberate palette in both themes. */
-        html[data-theme="light"] main .home-search-panel,
-        html[data-theme="light"] main .home-stat,
-        html[data-theme="light"] main .home-category-card,
-        html[data-theme="light"] main .home-step {
-            background: #ffffff !important;
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
-        }
-        html[data-theme="light"] main .home-search-form input {
-            background: #ffffff !important;
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
-            -webkit-text-fill-color: #0f172a !important;
-        }
-        html[data-theme="light"] main .home-search-form input::placeholder {
-            color: #64748b !important;
-            -webkit-text-fill-color: #64748b !important;
-            opacity: 1 !important;
-        }
-        html[data-theme="light"] main :is(.home-search-panel, .home-stat, .home-category-card, .home-step) :is(h2, h3, p, strong, span) {
-            color: inherit;
-        }
+html [date- theme = "dark"] main.
+html [date- theme = "dark"] main.
+html [date- theme = "dark"] main.
+html [date- theme = "dark"] main .somewhere-step {
+tło: # 1e293b! import;
+background- color: # 1e293b! import;
+kolor: # f8fafc! przywóz;
+kolor graniczny: # 475569! ważne;
+¶
+html [date- theme = "dark"] main.
+tło: # 172338! portant;
+kolor tła: # 172338! przywóz;
+kolor: # f8fafc! przywóz;
+kolor graniczny: # 475569! ważne;
+-webkit- textfile- color: # f8fefc! import;
+¶
+html [date- theme = "dark"] main.
+kolor: # cbd5e1! ważne;
+-webkit- textfile- color: # cbd5e1! przywóz;
+priorytet: 1! import;
+¶
+html [date- theme = "dark"] main: is (.house- search- panel, .house- stop,.
+kolor: dziedziczny;
+¶
 
-        html[data-theme="dark"] main .home-search-panel,
-        html[data-theme="dark"] main .home-stat,
-        html[data-theme="dark"] main .home-category-card,
-        html[data-theme="dark"] main .home-step {
-            background: #1e293b !important;
-            background-color: #1e293b !important;
-            color: #f8fafc !important;
-            border-color: #475569 !important;
-        }
-        html[data-theme="dark"] main .home-search-form input {
-            background: #172338 !important;
-            background-color: #172338 !important;
-            color: #f8fafc !important;
-            border-color: #475569 !important;
-            -webkit-text-fill-color: #f8fafc !important;
-        }
-        html[data-theme="dark"] main .home-search-form input::placeholder {
-            color: #cbd5e1 !important;
-            -webkit-text-fill-color: #cbd5e1 !important;
-            opacity: 1 !important;
-        }
-        html[data-theme="dark"] main :is(.home-search-panel, .home-stat, .home-category-card, .home-step) :is(h2, h3, p, strong, span) {
-            color: inherit;
-        }
+@ media (maksymalna szerokość: 600px) {
+html [date-theme]. contacts- page- banner {padding: 1.5m 1.25rm! portant;}
+¶
 
-        @media (max-width: 600px) {
-            html[data-theme] .contacts-page-banner { padding: 1.5rem 1.25rem !important; }
-        }
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+FACR, BANERAND KOBIETA:
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+html [date- theme] foo,
+html [date- theme] foo *,
+html [date- theme] blind p,
+html [date- theme] foo a,
+html [date- theme]
+html [date- theme] foo small {
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+¶
 
-        /* =========================================================
-           ФУТЕР, БАНЕРИ ТА КНОПКИ ДІЙ: ЗАВЖДИ ЧІТКИЙ БІЛИЙ ТЕКСТ
-           ========================================================= */
-        html[data-theme] footer,
-        html[data-theme] footer *,
-        html[data-theme] footer p,
-        html[data-theme] footer a,
-        html[data-theme] footer span,
-        html[data-theme] footer small {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
+html [date-theme]. Page- lead- banner,
+html [date-theme]. Page - heading- banner *,
+html [date-theme]. Page - heading- banner h1,
+html [date-theme]. kode- heading- banner p,
+html [date-theme]. founda- lead- banner space {
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+¶
 
-        html[data-theme] .page-header-banner,
-        html[data-theme] .page-header-banner *,
-        html[data-theme] .page-header-banner h1,
-        html[data-theme] .page-header-banner p,
-        html[data-theme] .page-header-banner span {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
+/ * Menedżer niebieskiej strony informacyjnej zawsze ma jasny tekst
+Niezależnie od wybranej strony. * /
+html [date-theme].
+html [date-theme].
+html [date-theme].
+html [date-theme].
+html [date-theme].
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+¶
 
-        /* Синій банер сторінки новин завжди має світлий текст
-           незалежно від обраної теми сайту. */
-        html[data-theme] .news-page-banner,
-        html[data-theme] .news-page-banner *,
-        html[data-theme] .news-page-banner h1,
-        html[data-theme] .news-page-banner p,
-        html[data-theme] .news-page-banner span {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
+Musimy rządzić.
+To nie jest jak ludzie, którzy potrafią zmienić swój tytuł i opis na czarny. * /
+html [date- theme = "light"] main .newsreader,
+html [date- theme = "light"] main .newspage- banner: is (h1, p, span, strong) {
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+¶
 
-        /* Явно исключаем баннер новостей из общих правил светлой темы,
-           которые иначе могут перекрашивать заголовок и описание в чёрный. */
-        html[data-theme="light"] main .news-page-banner,
-        html[data-theme="light"] main .news-page-banner :is(h1, p, span, strong) {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
+/ * Tekst na niebieskich przyciskach dostępnych książek jest zawsze biały i widoczny
+W obu ciałach; wspólne zasady nie muszą tego przekręcać. * /
+html [date- theme] a.littleeric- single- btn,
+html [date-theme] E. littleator- singlebn: vacated,
+html [date-theme] E. littleator- singlebn: hidden,
+html [date-theme] E. literator-singlebn: fit,
+html [date-theme] E. littleator- singlebn
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+tekst @ - @ deklaracje: brak! import;
+¶
 
-        /* Текст на синих кнопках внешних книг всегда белый и видимый
-           в обеих темах; общие правила ссылок не должны его перекрашивать. */
-        html[data-theme] a.literature-single-btn,
-        html[data-theme] a.literature-single-btn:visited,
-        html[data-theme] a.literature-single-btn:hover,
-        html[data-theme] a.literature-single-btn:focus,
-        html[data-theme] a.literature-single-btn * {
-            color: #ffffff !important;
-            opacity: 1 !important;
-            text-decoration: none !important;
-        }
+html [date- theme] a.littleeric- cta @ - @ btn,
+html [date- theme] a.literator- cta @ - @ btn: hover,
+html [date- theme] a.littleeric- cta @ - @ btn: selection,
+html [date- theme] a.literature- ctatn *,
+html [date- theme] # downloadSelectedBtn,
+html [date- theme] # downloadSelectedBtn *,
+html [date-theme]. liteaction- btn,
+html [date-theme]. liteaction- btn * {
+kolor: # ffffff! przywóz;
+priorytet: 1! import;
+¶
 
-        html[data-theme] a.literature-cta-btn,
-        html[data-theme] a.literature-cta-btn:hover,
-        html[data-theme] a.literature-cta-btn:focus,
-        html[data-theme] a.literature-cta-btn *,
-        html[data-theme] #downloadSelectedBtn,
-        html[data-theme] #downloadSelectedBtn *,
-        html[data-theme] .lit-action-btn,
-        html[data-theme] .lit-action-btn * {
-            color: #ffffff !important;
-            opacity: 1 !important;
-        }
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+- (Dzwoni telefon komórkowy)
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+html [date-theme] a. karta,
+html [date- theme] a.card: ukryte,
+html [date- theme] a. card: facus,
+html [date-theme] a. card *,
+html [date- theme] a.card: hidden *,
+html [date- theme] a. card: facus * {
+tekst @ - @ deklaracje: brak! import;
+¶
 
-        /* =========================================================
-           ПРИБИРАННЯ ЗАЙВОГО ПІДКРЕСЛЕННЯ З ТЕКСТУ КАРТОК І ПОСИЛАНЬ-КАРТОК
-           ========================================================= */
-        html[data-theme] a.card,
-        html[data-theme] a.card:hover,
-        html[data-theme] a.card:focus,
-        html[data-theme] a.card *,
-        html[data-theme] a.card:hover *,
-        html[data-theme] a.card:focus * {
-            text-decoration: none !important;
-        }
+html [date- theme] a.card: trunk. cardopen @ - @ touch,
+html [date- theme] a. card: facus .cardopen @ - @ touch {
+tekst @ - @ deklaracje: podkreślenie! przywóz;
+¶
 
-        html[data-theme] a.card:hover .card-open-hint,
-        html[data-theme] a.card:focus .card-open-hint {
-            text-decoration: underline !important;
-        }
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+TEMA (datatheme = "light")
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+html [date- theme = "light"],
+html [date- theme = "light"] body {
+tło: # f8ffafc! import;
+background- color: # f8fafc! import;
+kolor: # 0f172a! ważne;
+¶
 
-        /* =========================================================
-           СВІТЛА ТЕМА (data-theme="light")
-           ========================================================= */
-        html[data-theme="light"],
-        html[data-theme="light"] body {
-            background: #f8fafc !important;
-            background-color: #f8fafc !important;
-            color: #0f172a !important;
-        }
+html [date- theme = "light"]: is (main, .format- container-card) {
+kolor: # 0f172a! ważne;
+¶
 
-        html[data-theme="light"] :is(main, .form-container-card) {
-            color: #0f172a !important;
-        }
+html [date- theme = "light"]: is (
+.somebody- panel,
+.card,
+.groupware- card,
+.categorycard,
+.content- card,
+.detail- action,
+.detail- karta,
+.diagnosib-card,
+.info- karta,
+.medium- container- card,
+.tactcard,
+.definition- list,
+.faqitem,
+.breadcruck-,
+.chlebcrams,
+.tab- response,
+.table- opakowanie,
+.mediabox,
+.about- content,
+.Page @ - @ toc
+) {
+background- color: # ffffff! przywóz;
+kolor: # 0f172a! ważne;
+Graniczny kolor: # cbd5e1! przywóz;
+¶
 
-        html[data-theme="light"] :is(
-            .home-panel,
-            .card,
-            .group-card,
-            .category-card,
-            .content-card,
-            .detail-article,
-            .detail-card,
-            .diagnosis-card,
-            .info-card,
-            .form-container-card,
-            .contact-card,
-            .definition-list,
-            .faq-item,
-            .breadcrumb-nav,
-            .breadcrumbs,
-            .table-responsive,
-            .table-wrapper,
-            .media-box,
-            .about-content,
-            .page-toc
-        ) {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
-        }
+html [date- theme = "light"]: is (
+.calloutbox,
+.notebox,
+.code- notatka,
+.infobox,
+.ref- callout,
+[klasa * = "nic"],
+[klasa * = "callout"]
+) nie (.callout- agent) {
+background- color: # f1f5f9! import;
+kolor: # 0f172a! ważne;
+¶
 
-        html[data-theme="light"] :is(
-            .callout-box,
-            .note-box,
-            .coding-note,
-            .info-box,
-            .ref-callout,
-            [class*="note"],
-            [class*="callout"]
-        ):not(.callout-alert) {
-            background-color: #f1f5f9 !important;
-            color: #0f172a !important;
-        }
+html [date- theme = "light"]: is (
+.panel- states,
+.cardar- stat,
+.status- box,
+.statsbox,
+[klasa * = "stat"]
+) {
+background- color: # f1f5f9! import;
+kolor: # 0f172a! ważne;
+¶
 
-        html[data-theme="light"] :is(
-            .card-stats,
-            .card-stat,
-            .stat-box,
-            .stats-box,
-            [class*="stat"]
-        ) {
-            background-color: #f1f5f9 !important;
-            color: #0f172a !important;
-        }
+html [date- theme = "light"]: is (
+.callout-agent,
+div [style * = "background: # fef2f2"]
+div [style * = "background- color: # fef2f2"]
+) {
+tło: # fef2f2! ważne;
+background- color: # ef2f2! import;
+kolor: # 7f1d1d! przywóz;
+Granic-left-color: # ef444! przywóz;
+¶
 
-        html[data-theme="light"] :is(
-            .callout-alert,
-            div[style*="background: #fef2f2"],
-            div[style*="background-color: #fef2f2"]
-        ) {
-            background: #fef2f2 !important;
-            background-color: #fef2f2 !important;
-            color: #7f1d1d !important;
-            border-left-color: #ef4444 !important;
-        }
+html [date- theme = "light"]: is (
+.callout-agent,
+div [style * = "background: # fef2f2"]
+div [style * = "background- color: # fef2f2"]
+) h3
+kolor: # 991b1b! przywóz;
+¶
 
-        html[data-theme="light"] :is(
-            .callout-alert,
-            div[style*="background: #fef2f2"],
-            div[style*="background-color: #fef2f2"]
-        ) h3 {
-            color: #991b1b !important;
-        }
+html [date- theme = "light"]: is (
+.callout-agent,
+div [style * = "background: # fef2f2"]
+div [style * = "background- color: # fef2f2"]
+) p
+kolor: # 7f1d1d! przywóz;
+¶
 
-        html[data-theme="light"] :is(
-            .callout-alert,
-            div[style*="background: #fef2f2"],
-            div[style*="background-color: #fef2f2"]
-        ) p {
-            color: #7f1d1d !important;
-        }
+html [date- theme = "light"]: is (
+.icdbridge,
+[klasa * = "most"]: nie (.herogage),
+space [style * = "background: # e0f2f"]
+space [style * = "background- color: # e0f2f"]
+) {
+tło: # e0f2f! import;
+background- color: # e0f2f! import;
+kolor: # 0369a1! przywóz;
+tekst @ - @ deklaracje: brak! import;
+¶
 
-        html[data-theme="light"] :is(
-            .icd-badge,
-            [class*="badge"]:not(.hero-badge),
-            span[style*="background: #e0f2fe"],
-            span[style*="background-color: #e0f2fe"]
-        ) {
-            background: #e0f2fe !important;
-            background-color: #e0f2fe !important;
-            color: #0369a1 !important;
-            text-decoration: none !important;
-        }
+tabela html [date- theme = "light"],
+html [date- theme = "light"] th,
+html [date- theme = "light"] td,
+html [date- theme = "light"] caption {
+background- color: # ffffff! przywóz;
+kolor: # 0f172a! ważne;
+Graniczny kolor: # cbd5e1! przywóz;
+¶
 
-        html[data-theme="light"] table,
-        html[data-theme="light"] th,
-        html[data-theme="light"] td,
-        html[data-theme="light"] caption {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #cbd5e1 !important;
-        }
+html [date- theme = "light"] theth {
+background- color: # e2e8f0! import;
+kolor: # 0f172a! ważne;
+¶
 
-        html[data-theme="light"] thead th {
-            background-color: #e2e8f0 !important;
-            color: #0f172a !important;
-        }
+html [date- theme = "light"]: is (main, .format- container-card): is (
+h1, h2, h3, h4, p, li, d, d, etykieta, leend, streszczenie, silny, przestrzeń, dane, czas
+: not (.hero- baner): not (.hero- banner *): not (.gew- heading- banner): not (.gew- headers- banner *): not (.newspage- banner): not (.newsreader- banner- banner *): not (.heroon- download *): {
+kolor: # 0f172a! ważne;
+¶
 
-        html[data-theme="light"] :is(main, .form-container-card) :is(
-            h1, h2, h3, h4, p, li, dt, dd, label, legend, summary, strong, span, data, time
-        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.news-page-banner):not(.news-page-banner *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
-            color: #0f172a !important;
-        }
+html [date- theme = "light"]: is (main, .format- container-card) a: not (.card): not (.hero- btntnth- priority): not (.hero- bit- security): not (.litterator- ctatn) {
+kolor: # 1d4ed8! przywóz;
+¶
 
-        html[data-theme="light"] :is(main, .form-container-card) a:not(.card):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn) {
-            color: #1d4ed8 !important;
-        }
+html [date- theme = "light"]: is (main, .format- container-card): is (input, select, textarea): not (.itereader input) {
+background- color: # ffffff! przywóz;
+kolor: # 0f172a! ważne;
+kolor graniczny: # 94a3b8! ważne;
+¶
 
-        html[data-theme="light"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input) {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-            border-color: #94a3b8 !important;
-        }
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+TEMA (datatheme = "dark")
+= = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =
+html [date- theme = "dark"],
+html [date- theme = "dark"] body {
+tło: # 0b1120! import;
+background- color: # 0b1120! import;
+kolor: # ffffff! przywóz;
+¶
 
-        /* =========================================================
-           ТЕМНА ТЕМА (data-theme="dark")
-           ========================================================= */
-        html[data-theme="dark"],
-        html[data-theme="dark"] body {
-            background: #0b1120 !important;
-            background-color: #0b1120 !important;
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (main, .format- container-card) {
+kolor: # ffffff! przywóz;
+¶
 
-        html[data-theme="dark"] :is(main, .form-container-card) {
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (
+.somebody- panel,
+.card,
+.groupware- card,
+.categorycard,
+.content- card,
+.detail- action,
+.detail- karta,
+.diagnosib-card,
+.info- karta,
+.medium- container- card,
+.tactcard,
+.definition- list,
+.faqitem,
+.breadcruck-,
+.chlebcrams,
+.tab- response,
+.table- opakowanie,
+.mediabox,
+.about- content,
+.Page @ - @ toc
+) {
+tło: # 111827! Portant;
+tło-kolor: # 111827! import;
+kolor: # ffffff! przywóz;
+kolor graniczny: # 34155! ważne;
+¶
 
-        html[data-theme="dark"] :is(
-            .home-panel,
-            .card,
-            .group-card,
-            .category-card,
-            .content-card,
-            .detail-article,
-            .detail-card,
-            .diagnosis-card,
-            .info-card,
-            .form-container-card,
-            .contact-card,
-            .definition-list,
-            .faq-item,
-            .breadcrumb-nav,
-            .breadcrumbs,
-            .table-responsive,
-            .table-wrapper,
-            .media-box,
-            .about-content,
-            .page-toc
-        ) {
-            background: #111827 !important;
-            background-color: #111827 !important;
-            color: #ffffff !important;
-            border-color: #334155 !important;
-        }
+html [date- theme = "dark"]: is (
+.calloutbox,
+.notebox,
+.code- notatka,
+.infobox,
+.ref- callout,
+[klasa * = "nic"],
+[klasa * = "callout"]
+) nie (.callout- agent) {
+tło: # 16232! ważne;
+kolor tła: # 16232! przywóz;
+kolor: # ffffff! przywóz;
+¶
 
-        html[data-theme="dark"] :is(
-            .callout-box,
-            .note-box,
-            .coding-note,
-            .info-box,
-            .ref-callout,
-            [class*="note"],
-            [class*="callout"]
-        ):not(.callout-alert) {
-            background: #162232 !important;
-            background-color: #162232 !important;
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (
+.calloutbox,
+.notebox,
+.code- notatka,
+.infobox,
+.ref- callout,
+[klasa * = "nic"],
+[klasa * = "callout"]
+.: GrupaHatak.pl:.
+kolor: # ffffff! przywóz;
+¶
 
-        html[data-theme="dark"] :is(
-            .callout-box,
-            .note-box,
-            .coding-note,
-            .info-box,
-            .ref-callout,
-            [class*="note"],
-            [class*="callout"]
-        ):not(.callout-alert) :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, code) {
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (
+.panel- states,
+.cardar- stat,
+.status- box,
+.statsbox,
+[klasa * = "stat"]
+) {
+tło: # 1e293b! import;
+background- color: # 1e293b! import;
+kolor: # ffffff! przywóz;
+kolor graniczny: # 3b82f! import;
+¶
 
-        html[data-theme="dark"] :is(
-            .card-stats,
-            .card-stat,
-            .stat-box,
-            .stats-box,
-            [class*="stat"]
-        ) {
-            background: #1e293b !important;
-            background-color: #1e293b !important;
-            color: #ffffff !important;
-            border-color: #3b82f6 !important;
-        }
+html [date- theme = "dark"]: is (
+.callout-agent,
+div [style * = "background: # fef2f2"]
+div [style * = "background- color: # fef2f2"]
+) {
+tło: # 2b1215! portant;
+background- color: # 2b1215! import;
+kolor: # ffffff! przywóz;
+Granic-left-color: # ef444! przywóz;
+¶
 
-        html[data-theme="dark"] :is(
-            .callout-alert,
-            div[style*="background: #fef2f2"],
-            div[style*="background-color: #fef2f2"]
-        ) {
-            background: #2b1215 !important;
-            background-color: #2b1215 !important;
-            color: #ffffff !important;
-            border-left-color: #ef4444 !important;
-        }
+html [date- theme = "dark"]: is (
+.callout-agent,
+div [style * = "background: # fef2f2"]
+div [style * = "background- color: # fef2f2"]
+): is (h1, h2, h3, h4, p, span, strong)
+kolor: # ffffff! przywóz;
+¶
 
-        html[data-theme="dark"] :is(
-            .callout-alert,
-            div[style*="background: #fef2f2"],
-            div[style*="background-color: #fef2f2"]
-        ) :is(h1, h2, h3, h4, p, span, strong) {
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (
+.icdbridge,
+[klasa * = "most"]: nie (.herogage),
+space [style * = "background: # e0f2f"]
+space [style * = "background- color: # e0f2f"]
+) {
+tło: # 1e3a8a! przywóz;
+color: # 1e3a8a! przywóz;
+kolor: # ffffff! przywóz;
+tekst @ - @ deklaracje: brak! import;
+¶
 
-        html[data-theme="dark"] :is(
-            .icd-badge,
-            [class*="badge"]:not(.hero-badge),
-            span[style*="background: #e0f2fe"],
-            span[style*="background-color: #e0f2fe"]
-        ) {
-            background: #1e3a8a !important;
-            background-color: #1e3a8a !important;
-            color: #ffffff !important;
-            text-decoration: none !important;
-        }
+tabela html [date- theme = "dark"],
+html [date- theme = "dark"] td,
+html [date- theme = "dark"] caption {
+tło: # 111827! Portant;
+tło-kolor: # 111827! import;
+kolor: # ffffff! przywóz;
+kolor graniczny: # 34155! ważne;
+¶
 
-        html[data-theme="dark"] table,
-        html[data-theme="dark"] td,
-        html[data-theme="dark"] caption {
-            background: #111827 !important;
-            background-color: #111827 !important;
-            color: #ffffff !important;
-            border-color: #334155 !important;
-        }
+html [date- theme = "dark"] th,
+html [date- theme = "dark"] etth,
+html [date- theme = "dark"] body tr: nthd (even) td {
+tło: # 1e293b! import;
+background- color: # 1e293b! import;
+kolor: # ffffff! przywóz;
+¶
 
-        html[data-theme="dark"] th,
-        html[data-theme="dark"] thead th,
-        html[data-theme="dark"] tbody tr:nth-child(even) td {
-            background: #1e293b !important;
-            background-color: #1e293b !important;
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (main, .format- container-card): is (
+h1, h2, h3, h4, p, li, d, d, etykieta, leend, streszczenie, silny, przestrzeń, dane, czas
+: not (.hero- baner): not (.hero- banner *): not (.gew- heading- banner): not (.gew- headers- banner *): not (.newspage- banner): not (.newsreader- banner- banner *): not (.heroon- download *): {
+kolor: # ffffff! przywóz;
+¶
 
-        html[data-theme="dark"] :is(main, .form-container-card) :is(
-            h1, h2, h3, h4, p, li, dt, dd, label, legend, summary, strong, span, data, time
-        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.news-page-banner):not(.news-page-banner *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
-            color: #ffffff !important;
-        }
+html [date- theme = "dark"]: is (main, .form- container-card) a: not (.card): not (.hero- btnty): not (.hero- bnth- security): not (.litterator- ctatn) {
+kolor: # 93c5fd! portant;
+¶
 
-        html[data-theme="dark"] :is(main, .form-container-card) a:not(.card):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn) {
-            color: #93c5fd !important;
-        }
+html [date- theme = "dark"]: is (main, .format- container-card): is (input, select, textarea): not (.sitereader input) {
+tło: # 1e293b! import;
+background- color: # 1e293b! import;
+kolor: # ffffff! przywóz;
+kolor graniczny: # 475569! ważne;
+¶
 
-        html[data-theme="dark"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input) {
-            background: #1e293b !important;
-            background-color: #1e293b !important;
-            color: #ffffff !important;
-            border-color: #475569 !important;
-        }
-
-        html[data-theme="dark"] .hero-banner .hero-btn-primary {
-            background-color: #ffffff !important;
-            color: #172554 !important;
-        }
-    `;
+html [date- theme = "dark"]. hero- banner .hero- btnpriority {
+background- color: # ffffff! przywóz;
+kolor: # 172554! ważne;
+¶
+`;
 
     let memoryTheme = null;
 
