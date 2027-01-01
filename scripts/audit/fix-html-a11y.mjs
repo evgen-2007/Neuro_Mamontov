@@ -14,8 +14,8 @@ function visit(directory) {
     const file = path.join(directory, entry.name);
     const original = fs.readFileSync(file, "utf8");
     let updated = original.replace(
-      /<div\\b([^>]*\\bclass="[^"]*\\blanguage-options\\b[^"]*"[^>]*?)>/g,
-      (tag, attributes) => /\\brole=/.test(attributes) ? tag : `<div${attributes} role="group">`
+      /<div\b([^>]*\bclass="[^"]*\blanguage-options\b[^"]*"[^>]*?)>/g,
+      (tag, attributes) => /\brole=/.test(attributes) ? tag : `<div${attributes} role="group">`
     );
     updated = updated.replaceAll('srcset="Asset/1_img.jpg"', 'srcset="Asset/1_img.jpg 960w"');
     if (updated !== original) {
