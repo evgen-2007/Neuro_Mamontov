@@ -41,6 +41,25 @@ try {
       document.activeElement?.id === "main-content" || document.activeElement?.closest?.("#main-content") !== null
     );
 
+    const cdp = await page.context().newCDPSession(page);
+    const axTree = await cdp.send("Accessibility.getFullAXTree");
+    await cdp.detach();
+    const accessibilityTree = (axTree.nodes ?? []).slice(0, 120).map(node => ({
+      role: node.role?.value ?? null,
+      name: node.name?.value ?? "",
+      ignored: Boolean(node.ignored)
+    }));
+
+    const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const structuredData = jsonLd.map((source, index) => {
+      try {
+        const parsed = JSON.parse(source);
+        return { index, validJson: true, type: parsed["@type"] ?? null, context: parsed["@context"] ?? null };
+      } catch (error) {
+        return { index, validJson: false, error: error.message };
+      }
+    });
+
     const formLabels = await page.locator("form").first().evaluate(form =>
       [...form.querySelectorAll("input,select,textarea")].map(control => ({
         id: control.id || null,
@@ -66,6 +85,8 @@ try {
       },
       keyboard: { firstFocus, skipLinkFocused, skipTargetFocused },
       formLabels,
+      structuredData,
+      accessibilityTree,
       pageErrors: errors
     });
     await page.close();
