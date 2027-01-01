@@ -34,6 +34,9 @@ const checks = [
   ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")],
   ["offline cache version bumped for catalog page", /neuro-guide-offline-v23/.test(sw) && /\.\/catalog\.html/.test(sw)],
   ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)]
+  ["skeleton shimmer animates compositor transform only", /@keyframes\\s+skeleton-shimmer[\\s\\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\\s\\S]{0,700}background-position/.test(css)],
+  ["dialog has open/close discrete transitions", /dialog\\[open\\]/.test(css) && /transition-behavior:\\s*allow-discrete/.test(css) && /transition-property:[^;]*display[^;]*overlay/.test(css) && /@starting-style[\\s\\S]*dialog\\[open\\]/.test(css)],
+  ["repeated status updates cancel and replay animation", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations\\.get\\(element\\)\\?\\.cancel/.test(motion) && /prefersReducedMotion\\(\\)/.test(motion)],
 ];
 
 for (const [label, passed] of checks) {
