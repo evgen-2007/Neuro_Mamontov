@@ -513,3 +513,7 @@ kolor: # 172554! ważne;
         }
     });
 })();
+
+
+// Load shared motion feedback on every page that uses the theme controller.
+import("./motion.js").catch(error => console.warn("Motion module unavailable:", error));
