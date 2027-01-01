@@ -219,6 +219,13 @@ document.getElementById('naSubmit').addEventListener('click',()=>{
 });
 document.getElementById('naClear').addEventListener('click',()=>{
  selected=-1;
+ stepIndex=0;
+ fields.forEach((field,i)=>{field.hidden=i!==0;});
+ if(stepBack)stepBack.hidden=true;
+ if(stepNext)stepNext.hidden=fields.length<=1;
+ if(stepProgress)stepProgress.textContent=(L==='en'?'Question ':L==='pl'?'Pytanie ':'Питання ')+'1 / '+fields.length;
+ const submitButton=document.getElementById('naSubmit');
+ if(submitButton)submitButton.hidden=fields.length>1;
  document.querySelectorAll('[data-region]').forEach(e=>{
   e.classList.remove('selected');if(e.tagName==='BUTTON')e.setAttribute('aria-pressed','false');
  });
