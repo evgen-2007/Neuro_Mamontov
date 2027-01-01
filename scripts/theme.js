@@ -652,7 +652,7 @@
         const year = new Date().getFullYear();
         const copyright = footer.querySelector('p');
         if (copyright) {
-            copyright.innerHTML = copyright.innerHTML.replace(/(?:©|&copy;|&#169;)\\s*\\d{4}/i, '© ' + year);
+            copyright.innerHTML = copyright.innerHTML.replace(/(?:©|&copy;|&#169;)\s*\d{4}/i, '© ' + year);
             if (!/(?:©|&copy;|&#169;)/i.test(copyright.innerHTML)) {
                 copyright.insertAdjacentText('afterbegin', '© ' + year + ' ');
             }
