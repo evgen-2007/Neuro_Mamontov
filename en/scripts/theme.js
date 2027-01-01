@@ -516,4 +516,5 @@ color: # 172554! important;
 
 
 // Load shared motion feedback on every page that uses the theme controller.
-import("./motion.js").catch(error => console.warn("Motion module unavailable:", error));
+const motionScript = document.currentScript?.src ? new URL("motion.js", document.currentScript.src).href : null;
+if (motionScript) import(motionScript).catch(error => console.warn("Motion module unavailable:", error));
