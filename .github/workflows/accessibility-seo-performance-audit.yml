@@ -124,6 +124,8 @@ jobs:
           NODE
 
       - name: Run axe accessibility and keyboard smoke checks
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: node scripts/audit/accessibility-audit.mjs http://127.0.0.1:8082 audit-results/after
 
       - name: Build score comparison
