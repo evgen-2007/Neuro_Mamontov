@@ -149,7 +149,7 @@
             font-weight: 800;
             letter-spacing: .09em;
         }
-        .classification-search-panel h1 {
+        .classification-search-panel h2 {
             margin: 0 0 .9rem;
             color: var(--text-primary);
             font-size: clamp(1.25rem, 2.2vw, 1.65rem);
@@ -242,10 +242,17 @@
 
     <!-- Основний вміст -->
     <main id="main-content" tabindex="-1">
-<section id="catalog">
+<section class="page-header-banner" aria-labelledby="classPageTitle">
+            <h2 id="classificationSearchTitle">Класифікації неврологічних захворювань (МКХ-11)</h2>
+            <p>
+                Шість базових груп нозологій із блоку 08 Міжнародної класифікації хвороб 11-го перегляду: приклади клінічних станів, діапазони кодів, епідеміологічні орієнтири та швидкий перехід до деталей.
+            </p>
+        </section>
+
+        <section id="catalog">
             <h2>Групи захворювань</h2>
 
-            <section class="classification-search-panel" aria-labelledby="classPageTitle">
+            <section class="classification-search-panel" aria-labelledby="classificationSearchTitle">
                 <span class="classification-eyebrow">КЛАСИФІКАЦІЇ МКХ-11</span>
                 <h1 id="classPageTitle">Оберіть напрям неврології</h1>
                 <div class="classification-search-field">
