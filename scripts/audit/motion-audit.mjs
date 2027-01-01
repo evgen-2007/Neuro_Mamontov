@@ -12,6 +12,10 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 try {
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
   const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Animation.enable");
+  const animationsObserved = [];
+  cdp.on("Animation.animationStarted", event => animationsObserved.push({ name: event.animation.name, type: event.animation.type, duration: event.animation.source?.duration, iterations: event.animation.source?.iterations }));
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
@@ -37,6 +41,11 @@ try {
   assert(initial.secondDelay !== null, "Не знайдено другу картку для перевірки stagger");
   assert(Number.parseFloat(initial.secondDelay) > 0, "Stagger-крок не застосувався до другої картки");
   await page.screenshot({ path: path.join(output, "catalog-entrance.png"), fullPage: true });
+  const animationListPage = await context.newPage();
+  const animationListHtml = "<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><title>Recorded catalog animations</title><body style=\"font:16px system-ui;padding:24px;background:#f8fafc\"><h1>Анімації, зафіксовані через Chrome DevTools Protocol</h1><ul>" + animationsObserved.map(item => "<li><strong>" + String(item.name || item.type) + "</strong> — " + String(item.duration ?? "n/a") + " ms; iterations: " + String(item.iterations ?? "n/a") + "</li>").join("") + "</ul></body></html>";
+  await animationListPage.setContent(animationListHtml);
+  await animationListPage.screenshot({ path: path.join(output, "animations-cdp-list.png"), fullPage: true });
+  await animationListPage.close();
 
   await page.evaluate(() => {
     const native = document.startViewTransition?.bind(document);
@@ -52,7 +61,7 @@ try {
     await page.waitForTimeout(500);
   }
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
-  results.push({ browser: "Chromium", initial, transitionCalls, consoleErrors: errors });
+  results.push({ browser: "Chromium", initial, transitionCalls, animationsObserved, consoleErrors: errors });
 
   const firstHref = await page.locator("#diseaseList .card a").first().getAttribute("href");
   const expectedImageName = "disease-" + new URL(firstHref, base).searchParams.get("id");
