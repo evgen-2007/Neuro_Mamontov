@@ -257,7 +257,7 @@ def apply_quality_fixes(path, target):
         replacements.update({
             "Classic neurologic disease (ICD-11)": "Neurological disease classifications (ICD-11)",
             "Ichemic stroke (heart heart infarction)": "Ischaemic stroke (cerebral infarction)",
-            "heart heart infarction": "cerebral infarction",
+            "Ichemic stroke (heart heart infarction)": "Ischaemic stroke (cerebral infarction)",
         })
     else:
         replacements.update({
@@ -265,7 +265,7 @@ def apply_quality_fixes(path, target):
             "Choroby neurologiczne Klasyfauje (MXK- 11)": "Klasyfikacje chorób neurologicznych (ICD-11)",
             "Lauri O projkcie i statystyki": "O projekcie i statystyki",
             "Klasyfacaja": "Klasyfikacje",
-            "zawał serca": "zawał mózgu",
+            "Udar niedokrwienny (zawał serca)": "Udar niedokrwienny (zawał mózgu)",
         })
     for old, new in replacements.items():
         source = source.replace(old, new)
