@@ -4,6 +4,30 @@
     const STYLE_ID = 'neuro-guide-theme-runtime';
 
     const THEME_CSS = `
+        /* Theme switch icons: clear sun for light mode, clear crescent for dark mode. */
+        .site-header .header-container .theme-toggle-btn {
+            width: 46px !important; height: 46px !important; min-width: 46px !important; min-height: 46px !important;
+            padding: 0 !important; display: grid !important; place-items: center !important;
+            border-radius: 14px !important; overflow: hidden !important;
+            background: #fff !important; border: 1px solid #dbe3ef !important;
+            box-shadow: 0 2px 9px rgba(15,23,42,.09) !important;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+        }
+        .site-header .header-container .theme-toggle-btn:hover {
+            transform: translateY(-2px) !important; border-color: #93c5fd !important;
+            box-shadow: 0 7px 18px rgba(37,99,235,.17) !important;
+        }
+        .site-header .header-container .theme-toggle-icon {
+            width: 28px !important; height: 28px !important; display: grid !important;
+            place-items: center !important; font-size: 0 !important; line-height: 0 !important;
+        }
+        .site-header .header-container .theme-icon-svg { width: 28px !important; height: 28px !important; display: block !important; }
+        .site-header .header-container .theme-icon-sun { color: #f59e0b !important; filter: drop-shadow(0 1px 1px rgba(180,83,9,.2)); }
+        .site-header .header-container .theme-icon-moon { color: #818cf8 !important; filter: drop-shadow(0 1px 2px rgba(79,70,229,.24)); }
+        html[data-theme="dark"] .site-header .header-container .theme-toggle-btn { background: #172338 !important; border-color: #475569 !important; }
+        .site-header .header-container .theme-toggle-btn:active { transform: scale(.95) !important; }
+        @media (prefers-reduced-motion: reduce) { .site-header .header-container .theme-toggle-btn { transition: none !important; } .site-header .header-container .theme-toggle-btn:hover { transform: none !important; } }
+
 
         /* Refined theme switch: a clean sun disc and a soft crescent, not text glyphs. */
         .theme-toggle-btn{display:grid!important;place-items:center;position:relative;overflow:hidden;min-width:42px;min-height:42px;border-radius:13px!important;border:1px solid var(--border-subtle,#cbd5e1)!important;background:var(--bg-surface,#fff)!important;color:var(--text-primary,#172554)!important;box-shadow:0 2px 8px rgba(15,23,42,.08);transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
@@ -538,14 +562,12 @@
             const btn = buttons[i];
             btn.setAttribute('aria-pressed', String(isDark));
             btn.dataset.activeTheme = theme;
-            btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (isDark
-                ? '<svg class="theme-icon-svg theme-icon-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z" fill="currentColor"/><path d="M16.8 3.1v3.1M15.25 4.65h3.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity=".72"/></svg>'
-                : '<svg class="theme-icon-svg theme-icon-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.15" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.1v2.15M12 19.75v2.15M4.99 4.99l1.52 1.52M17.49 17.49l1.52 1.52M2.1 12h2.15M19.75 12h2.15M4.99 19.01l1.52-1.52M17.49 6.51l1.52-1.52"/></g></svg>') + '</span>';
+            const icon = isDark
+                ? '<svg class="theme-icon-svg theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8a8.8 8.8 0 1 0 11.3 11.3Z" fill="currentColor"/></svg>'
+                : '<svg class="theme-icon-svg theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5-1.5"/></g></svg>';
+            btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + icon + '</span>';
             btn.title = isDark ? 'Темна тема увімкнена — натисніть для світлої' : 'Світла тема увімкнена — натисніть для темної';
-            btn.setAttribute(
-                'aria-label',
-                isDark ? 'Перемкнути на світлу тему' : 'Перемкнути на темну тему'
-            );
+            btn.setAttribute('aria-label', isDark ? 'Перемкнути на світлу тему' : 'Перемкнути на темну тему');
         }
     }
 
