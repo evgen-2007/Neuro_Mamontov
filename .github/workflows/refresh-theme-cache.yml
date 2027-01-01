@@ -23,7 +23,7 @@ jobs:
           import os
           import re
 
-          version = "20270102-new-year-5"
+          version = "20270102-new-year-6"
           updated_pages = []
           missing_body = []
           for path in Path(".").rglob("*.html"):
