@@ -11,7 +11,7 @@ try {
   // Experiment 1: duration is zero, but the stagger token is deliberately left intact.
   const reducedContext = await browser.newContext({ reducedMotion: "reduce" });
   const reducedPage = await reducedContext.newPage();
-  await reducedPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
+  await reducedPage.goto(base + "/catalog.html", { waitUntil: "networkidle" });
   await reducedPage.locator("#diseaseList .card").first().waitFor();
   await reducedPage.addStyleTag({ content: `
      :root { --motion-stagger-step: 45ms; }
@@ -62,7 +62,7 @@ try {
 
   // Experiment 3: compare dialog easing at 10% speed.
   const dialogPage = await browser.newPage({ viewport: { width: 900, height: 700 } });
-  await dialogPage.goto(base + "/classifications.html", { waitUntil: "domcontentloaded" });
+  await dialogPage.goto(base + "/catalog.html", { waitUntil: "domcontentloaded" });
   await dialogPage.evaluate(() => {
     const dialog = document.createElement("dialog");
     dialog.id = "motionExperimentDialog";
@@ -97,7 +97,7 @@ try {
 
   // Experiment 5: remove element names and compare sorting.
   const transitionPage = await browser.newPage({ viewport: { width: 1365, height: 900 } });
-  await transitionPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
+  await transitionPage.goto(base + "/catalog.html", { waitUntil: "networkidle" });
   await transitionPage.locator("#diseaseList .card").first().waitFor();
   await transitionPage.evaluate(() => {
     const native = document.startViewTransition?.bind(document);
