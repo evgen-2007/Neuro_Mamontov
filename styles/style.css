@@ -2210,6 +2210,10 @@ html, html body {
     ::view-transition-new(*) { animation: none; }
     .catalog-grid > .card,
     #diseaseList > .card,
+    #diseaseList > .card.motion-ready,
+    .catalog-grid > .card.motion-ready,
+    .rest-catalog-grid > .card.motion-ready,
+    .related-items > .card.motion-ready,
     .related-items > .card,
     [data-error-state], [data-empty-state], .rest-state,
     #catalogStatus, #formStatus, #detailStatus {
