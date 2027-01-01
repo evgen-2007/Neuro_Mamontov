@@ -1,31 +1,7 @@
-export function prefersReducedMotion() {
-  return typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-export function canUseViewTransitions() {
-  return !prefersReducedMotion() &&
-    typeof document !== "undefined" &&
-    typeof document.startViewTransition === "function";
-}
-
-export function updateWithTransition(update) {
-  if (typeof update !== "function") throw new TypeError("update must be a function");
-  if (!canUseViewTransitions()) {
-    update();
-    return null;
-  }
-  return document.startViewTransition(update);
-}
-
-export function setTransitionName(element, id) {
-  if (!element || !element.style) throw new TypeError("A styled element is required");
-  const safeId = Array.from(String(id ?? ""), char => {
-    const point = char.codePointAt(0);
-    return /[a-zA-Z0-9_-]/.test(char) ? char : "-" + point.toString(16) + "-";
-  }).join("");
-  const name = "disease-" + (safeId || "unknown");
-  element.style.viewTransitionName = name;
-  return name;
-}
+export function prefersReducedMotion(){return typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+export function canUseViewTransitions(){return !prefersReducedMotion()&&typeof document!=="undefined"&&typeof document.startViewTransition==="function";}
+export function updateWithTransition(update){if(typeof update!=="function")throw new TypeError("update must be a function");if(!canUseViewTransitions()){update();return null;}return document.startViewTransition(update);}
+export function setTransitionName(element,id){if(!element||!element.style)throw new TypeError("A styled element is required");const safeId=Array.from(String(id??""),char=>/[a-zA-Z0-9_-]/.test(char)?char:"-"+char.codePointAt(0).toString(16)+"-").join("");const name="disease-"+(safeId||"unknown");element.style.viewTransitionName=name;return name;}
+function durationMs(token){const value=getComputedStyle(document.documentElement).getPropertyValue(token).trim();const amount=Number.parseFloat(value)||0;return value.endsWith("ms")?amount:amount*1000;}
+export function observeTransientMessages(root=document){if(prefersReducedMotion()||typeof MutationObserver==="undefined")return null;const animate=element=>{if(!(element instanceof HTMLElement)||element.hidden||!element.textContent.trim())return;const duration=durationMs("--motion-duration-normal");if(duration<=0)return;element.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration,easing:"cubic-bezier(0.2, 0.8, 0.2, 1)",fill:"both"});};const observer=new MutationObserver(records=>{for(const record of records){const target=record.target instanceof HTMLElement?record.target:record.target.parentElement;if(target?.matches('[role="status"],[role="alert"],[data-error-state],[data-empty-state]'))animate(target);}});observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden"]});return observer;}
+if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>observeTransientMessages(),{once:true});else observeTransientMessages();}
