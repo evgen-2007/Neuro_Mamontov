@@ -2441,3 +2441,17 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
 }
 
 @view-transition { navigation: auto; }
+
+@layer motion {
+  .no-results:not([hidden]) { display: block; opacity: 1; transform: translateY(0); }
+  .no-results[hidden] { display: none; opacity: 0; transform: translateY(8px); }
+  .no-results {
+    transition-property: opacity, transform, display;
+    transition-duration: var(--motion-duration-normal);
+    transition-timing-function: var(--motion-ease-emphasized);
+    transition-behavior: allow-discrete;
+  }
+  @starting-style {
+    .no-results:not([hidden]) { opacity: 0; transform: translateY(8px); }
+  }
+}
