@@ -103,7 +103,7 @@ jobs:
         run: |
           set -e
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
-          pages=("catalog:classifications.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
+          pages=("catalog:classifications.html" "full-catalog:catalog.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
           for entry in "${pages[@]}"; do
             name="${entry%%:*}"
             path="${entry#*:}"
@@ -128,15 +128,17 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           for (const device of ['mobile','desktop']) {
-            const file = `audit-results/after/catalog-${device}.report.json`;
-            const report = JSON.parse(fs.readFileSync(file, 'utf8'));
-            const audit = report.audits['non-composited-animations'];
-            if (!audit) throw new Error('Lighthouse non-composited-animations audit is missing');
-            const items = audit.details?.items ?? [];
-            if (items.length) throw new Error(`${device}: non-composited animations found: ${items.length}`);
-            const cls = report.audits['cumulative-layout-shift']?.numericValue ?? Infinity;
-            if (cls > 0.1) throw new Error(`${device}: catalog CLS ${cls} exceeds 0.1`);
-            console.log(`${device}: non-composited animations=0, CLS=${cls}`);
+            for (const page of ['catalog','full-catalog']) {
+              const file = `audit-results/after/${page}-${device}.report.json`;
+              const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+              const audit = report.audits['non-composited-animations'];
+              if (!audit) throw new Error('Lighthouse non-composited-animations audit is missing');
+              const items = audit.details?.items ?? [];
+              if (items.length) throw new Error(`${page} ${device}: non-composited animations found: ${items.length}`);
+              const cls = report.audits['cumulative-layout-shift']?.numericValue ?? Infinity;
+              if (cls > 0.1) throw new Error(`${page} ${device}: catalog CLS ${cls} exceeds 0.1`);
+              console.log(`${page} ${device}: non-composited animations=0, CLS=${cls}`);
+            }
           }
           NODE
 
