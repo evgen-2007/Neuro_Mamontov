@@ -146,9 +146,7 @@
         transition: color var(--transition-fast), background-color var(--transition-fast);
     }
 
-    a:hover {
-        color: var(--accent-primary-hover);
-    }
+
 
     :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
         outline: 3px solid var(--focus-ring);
@@ -221,10 +219,7 @@
         text-decoration: none;
     }
 
-    .site-nav a:hover {
-        color: #ffffff;
-        background-color: rgba(255, 255, 255, 0.1);
-    }
+
 
     .site-nav a[aria-current="page"] {
         color: #ffffff;
@@ -288,9 +283,7 @@
         text-decoration: none;
     }
 
-    .breadcrumb-nav a:hover {
-        text-decoration: underline;
-    }
+
 
     .breadcrumb-nav .secondary-link {
         color: var(--text-muted);
@@ -342,7 +335,6 @@
         transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
     }
 
-    .card:hover,
     .card:focus-within {
         transform: translateY(-3px);
         box-shadow: var(--shadow-md);
@@ -536,9 +528,7 @@
         font-weight: 700;
     }
 
-    .catalog-table tbody tr:hover {
-        background-color: var(--bg-muted);
-    }
+
 
     .definition-list {
         background-color: var(--bg-surface);
@@ -750,10 +740,7 @@
         transition: background-color var(--transition-fast), transform var(--transition-fast);
     }
 
-    .submit-btn:hover {
-        background-color: var(--accent-primary-hover);
-        transform: translateY(-1px);
-    }
+
 
     .form-response {
         font-size: var(--text-sm);
@@ -806,9 +793,7 @@
         background-color: #60a5fa;
     }
 
-    :root[data-theme="dark"] .submit-btn:hover {
-        background-color: #93c5fd;
-    }
+
 
 
 
@@ -829,10 +814,7 @@
         transition: background-color var(--transition-fast), transform var(--transition-fast);
     }
 
-    .theme-toggle-btn:hover {
-        background-color: rgba(255, 255, 255, 0.16);
-        transform: translateY(-1px);
-    }
+
 }
 
 /* --------------------------------------------------------------------------
@@ -1397,7 +1379,7 @@
   }
   @media (hover: hover) {
     .card:hover { transform: translateY(-2px); }
-    .site-nav a:hover { filter: brightness(1.12); }
+
   }
 }
 @layer forms {
@@ -1464,7 +1446,7 @@
     border-radius: 999px;
     background: currentColor;
     transform-origin: center;
-    transition-property: transform, opacity, inline-size;
+    transition-property: transform, opacity;
     transition-duration: var(--motion-duration-normal);
     transition-timing-function: var(--motion-ease-emphasized);
   }
@@ -1546,7 +1528,7 @@ button.menu-toggle {
   border-radius: 999px;
   background: currentColor;
   transform-origin: center;
-  transition-property: transform, opacity, inline-size;
+  transition-property: transform, opacity;
   transition-duration: var(--motion-duration-normal);
   transition-timing-function: var(--motion-ease-standard);
 }
@@ -1745,7 +1727,6 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   color: #f8fafc !important;
   text-decoration: none !important;
 }
-#site-navigation.site-nav[popover] a:hover,
 #site-navigation.site-nav[popover] a:focus-visible {
   background: #1e3a8a !important;
   color: #fff !important;
@@ -1809,7 +1790,6 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
 }
 .site-header .language-current::-webkit-details-marker { display: none; }
 .site-header .language-current::marker { content: ""; }
-.site-header .language-current:hover,
 .site-header .language-switcher[open] .language-current {
   background: #1e3a8a;
   border-color: #bfdbfe;
@@ -1844,7 +1824,6 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   cursor: pointer;
 }
 .site-header .language-options button span:first-child { font-size: 1.35rem; }
-.site-header .language-options button:hover,
 .site-header .language-options button:focus-visible,
 .site-header .language-options button[aria-pressed="true"] {
   background: #1e3a8a;
@@ -2459,4 +2438,19 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
       transform: none;
     }
   }
+}
+
+@media (hover: hover) {
+  a:hover { color: var(--accent-primary-hover); }
+  .site-nav a:hover { color: #fff; background-color: rgb(255 255 255 / 10%); }
+  .breadcrumb-nav a:hover { text-decoration: underline; }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-primary); }
+  .catalog-table tbody tr:hover { background-color: var(--bg-muted); }
+  .submit-btn:hover { background-color: var(--accent-primary-hover); transform: translateY(-1px); }
+  :root[data-theme="dark"] .submit-btn:hover { background-color: #93c5fd; }
+  .theme-toggle-btn:hover { background-color: rgb(255 255 255 / 16%); transform: translateY(-1px); }
+  #site-navigation.site-nav[popover] a:hover { background: #1e3a8a; color: #fff; }
+  .site-header .language-current:hover { background: #1e3a8a; border-color: #bfdbfe; }
+  .site-header .language-options button:hover { background: #1e3a8a; color: #fff; }
+  .site-header .header-container .theme-toggle-btn:hover { transform: translateY(-2px) rotate(-8deg); }
 }
