@@ -108,7 +108,7 @@
 @media (prefers-reduced-motion: reduce) {
   .neuro-holiday-flake {
     animation: none !important;
-    top: calc((var(--size) + 2px) * 8);
+    top: var(--y);
   }
   .neuro-holiday-garland .nh-light { animation: none !important; }
 }
