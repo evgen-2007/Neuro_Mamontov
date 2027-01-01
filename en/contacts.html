@@ -5,7 +5,7 @@
     <link rel="apple-touch-icon" href="logo.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact та зворотний зв'язок — Клінічний довідник МКХ-11">
+    <meta name="description" content="Contact and feedback - XX-11 reference">
     <title>NeuroGuide — Contact and support (ICD-11)</title>
     <link rel="stylesheet" href="styles/style.css">
 </head>
@@ -15,25 +15,25 @@
     <header class="site-header">
     <div class="header-container">
       <a href="index.html" class="logo-link">
-        <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+        <img src="logo.png" alt="Logo NeurerHandbook" class="site-logo">
         <span class="brand-title">Clinical Neurology Guide (ICD-11)</span>
       </a>
-      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true">
+      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Open Menu" aria-haspopup="true">
         <span class="menu-toggle-icon" aria-hidden="true"></span>
       </button>
-      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
+      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Main Menu">
         <ul><li><a href="index.html">Home</a></li><li><a href="classifications.html">Classifications</a></li><li><a href="news.html">News</a></li><li><a href="about.html">About</a></li><li><a href="literature.html">Literature</a></li><li><a href="contacts.html" aria-current="page">Contact</a></li></ul>
       </nav>
       <div class="header-controls">
         <details class="language-switcher">
-          <summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
-          <div class="language-options" aria-label="Доступні мови">
+          <summary class="language-current" aria-label="Change Page Language" title="Change Page Language"><span data-current-flag>🇺🇦</span></summary>
+          <div class="language-options" aria-label="Available Languages">
             <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
             <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
-            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+            <button type="button" data-translate-lang="en" aria-label="Ukrainian"><span aria-hidden="true">🇺🇦</span><span>Ukrainian</span></button>
           </div>
         </details>
-        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Switch Theme">
           <span class="theme-toggle-icon" aria-hidden="true">☀</span>
         </button>
       </div>
@@ -44,12 +44,12 @@
     <!-- Основний вміст -->
     <main>
         <section class="contacts-section">
-            <h2>Contact та підтримка</h2>
+            <h2>Contact and Support</h2>
             <p>If you have suggestions for improving the reference, have found inaccuracies in the ICD-11 classifications or have other questions, you can contact the developer or leave a message using the form below.</p>
 
             <div class="contact-card">
                 <h3>Developer information</h3>
-                <p><strong>Developer:</strong> Мамонтов Євген Олександрович</p>
+                <p><strong>Developer:</strong> Mammates Eugene Alexandrowicz</p>
                 <p><strong>Educational institution:</strong> Sumy State University</p>
                 <p><strong>Email:</strong> <a href="mailto:mamontovevgen2007@gmail.com">mamontovevgen2007@gmail.com</a></p>
                 <p><strong>GitHub repository:</strong> <a href="https://github.com/evgen-2007/Neuro_Mamontov.git" target="_blank" rel="noopener noreferrer">Open repository</a></p>
@@ -61,7 +61,7 @@
                 <form id="issueForm" class="feedback-form" novalidate>
                     <div class="form-group">
                         <label for="userName">Your name:</label>
-                        <input type="text" id="userName" name="name" required placeholder="Введіть ваше ім'я"
+                        <input type="text" id="userName" name="name" required placeholder="Enter your name"
                                oninvalid="this.setCustomValidity('Будь ласка, заповніть це поле.')"
                                oninput="this.setCustomValidity('')">
                     </div>
@@ -75,7 +75,7 @@
 
                     <div class="form-group">
                         <label for="issueText">Describe the problem or suggestion (ICD-11 code, text, etc.):</label>
-                        <textarea id="issueText" name="message" rows="5" required placeholder="Опишіть детально зауваження..."
+                        <textarea id="issueText" name="message" rows="5" required placeholder="Describe the details..."
                                   oninvalid="this.setCustomValidity('Будь ласка, напишіть текст повідомлення.')"
                                   oninput="this.setCustomValidity('')"></textarea>
                     </div>
@@ -89,7 +89,7 @@
 
     <!-- Футер сайту -->
     <footer>
-        <p>&copy; 2026 NeuroGuide (МКХ-11)</p>
+        <p>& copy; 2026 NeuroGuide (MXA-11)</p>
     </footer>
 
     <!-- Скрипт асинхронної відправки форми на хмарний бекенд Render з перевіркою заповненості -->
