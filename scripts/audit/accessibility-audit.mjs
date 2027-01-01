@@ -13,7 +13,7 @@ const targets = [
   { name: "admin", url: "/admin.html" }
 ];
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || undefined });
 const results = [];
 try {
   for (const target of targets) {
