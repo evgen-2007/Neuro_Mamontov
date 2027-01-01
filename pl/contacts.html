@@ -104,7 +104,7 @@
             const responseDiv = document.getElementById('formResponse');
 
             if (!name || !email || !message) {
-                responseDiv.textContent = 'Будь ласка, заповніть усі поля форми перед відправкою!';
+                responseDiv.textContent = 'Proszę wypełnić wszystkie formularze przed wysłaniem!';
                 responseDiv.style.color = '#dc2626';
                 return;
             }
@@ -116,7 +116,7 @@
                 date: new Date().toISOString()
             };
 
-            responseDiv.textContent = 'Відправка даних на сервер...';
+            responseDiv.textContent = 'Wyślij dane do serwera...';
             responseDiv.style.color = '#1e3a8a';
 
             try {
@@ -129,14 +129,14 @@
                 });
 
                 if (response.ok) {
-                    responseDiv.textContent = 'Дякуємо! Ваше повідомлення успішно надіслано в Telegram.';
+                    responseDiv.textContent = 'Dziękuję! Twoja wiadomość została wysłana na Telegram.';
                     responseDiv.style.color = '#16a34a';
                     document.getElementById('issueForm').reset();
                 } else {
-                    throw new Error('Помилка сервера');
+                    throw new Error('Błąd serwera');
                 }
             } catch (error) {
-                responseDiv.textContent = 'Помилка мережі: не вдалося зв\'язатися з хмарним сервером.';
+                responseDiv.textContent = 'Błąd sieci: nie można połączyć się z serwerem w chmurze.';
                 responseDiv.style.color = '#dc2626';
             }
         });
