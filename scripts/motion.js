@@ -64,7 +64,7 @@ export function observeTransientMessages(root = document) {
 
   const activeAnimations = new WeakMap();
   const animate = element => {
-    if (!(element instanceof HTMLElement) || element.hidden) return;
+    if (prefersReducedMotion() || !(element instanceof HTMLElement) || element.hidden) return;
     if (!element.textContent.trim()) return;
     if (!element.matches('[role="status"],[role="alert"],[data-error-state],[data-empty-state],.rest-state')) return;
 
