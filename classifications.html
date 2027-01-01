@@ -9,6 +9,7 @@
     <meta name="description" content="Каталог шести клінічних груп неврологічних захворювань за МКХ-11: огляд, коди та переходи до сторінок окремих нозологій."><meta name="robots" content="index,follow"><link rel="canonical" href="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="НейроДовідник"><meta property="og:title" content="Класифікації неврологічних захворювань — НейроДовідник"><meta property="og:description" content="Шість клінічних груп неврологічних захворювань за МКХ-11."><meta property="og:url" content="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:image" content="https://evgen-2007.github.io/Neuro_Mamontov/assets/social-preview.svg"><meta name="twitter:card" content="summary_large_image">
     <title>Класифікації захворювань — НейроДовідник</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/rest-api.css">
     <style>
         .catalog-search {
             position: relative;
@@ -328,7 +329,46 @@
 
             </div>
         </section>
-    </main>
+    
+    <section class="rest-catalog-panel" aria-labelledby="catalogHeading">
+      <h2 id="catalogHeading" tabindex="-1">Повний каталог захворювань</h2>
+      <p class="rest-source-note">Пошук, фільтрування та сортування нозологій за МКХ-11. Дані завантажуються поступово з локального набору для опублікованої версії.</p>
+      <form id="catalogFilters" class="rest-catalog-toolbar">
+        <div class="rest-catalog-search-field">
+          <label for="catalogQuery">Пошук за назвою, кодом або описом</label>
+          <input id="catalogQuery" name="q" type="search" maxlength="120" autocomplete="off">
+        </div>
+        <div class="rest-catalog-select-field">
+          <label for="catalogCategory">Категорія</label>
+          <select id="catalogCategory" name="category">
+            <option value="">Усі категорії</option>
+            <option value="Гострі порушення мозкового кровообігу">Гострі порушення мозкового кровообігу</option>
+<option value="Судинні ураження та аномалії">Судинні ураження та аномалії</option>
+<option value="Хронічні цереброваскулярні стани">Хронічні цереброваскулярні стани</option>
+<option value="Наслідки цереброваскулярних подій">Наслідки цереброваскулярних подій</option>
+<option value="Демієлінізуючі захворювання ЦНС">Демієлінізуючі захворювання ЦНС</option>
+<option value="Розлади з головним болем та епілепсія">Розлади з головним болем та епілепсія</option>
+<option value="Інфекційні захворювання ЦНС">Інфекційні захворювання ЦНС</option>
+<option value="Нейродегенеративні захворювання">Нейродегенеративні захворювання</option>
+<option value="Травматичні ураження ЦНС">Травматичні ураження ЦНС</option>
+          </select>
+        </div>
+        <div class="rest-catalog-select-field">
+          <label for="catalogSort">Сортування</label>
+          <select id="catalogSort" name="sort">
+            <option value="title-asc">Назва: А–Я</option>
+<option value="title-desc">Назва: Я–А</option>
+<option value="code-asc">Код: за зростанням</option>
+<option value="code-desc">Код: за спаданням</option>
+          </select>
+        </div>
+        <button type="reset">Скинути</button>
+      </form>
+      <p id="catalogStatus" class="rest-state" role="status" aria-live="polite" hidden></p>
+      <div id="diseaseList" class="rest-catalog-grid" aria-live="polite" aria-busy="false"></div>
+      <div id="catalogPagination" aria-label="Сторінки каталогу"></div>
+    </section>
+</main>
 
     <section class="form-container-card" aria-labelledby="reviewFormTitle" style="margin-top: 2rem;">
     <h2 id="reviewFormTitle">Відгук та зауваження щодо матеріалу</h2>
@@ -406,6 +446,7 @@
     <script src="scripts/search.js"></script>
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/forms-inspector.js"></script>
+    <script type="module" src="scripts/catalog-page.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
 </body>
