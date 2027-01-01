@@ -1,0 +1,114 @@
+/* Dedicated, language-independent New Year decorations. */
+.site-header.neuro-holiday-header {
+  position: relative !important;
+  padding-top: 28px !important;
+  overflow: visible !important;
+}
+.site-header .neuro-holiday-garland {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  left: 50%;
+  width: min(720px, 92vw);
+  height: 27px;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+.neuro-holiday-garland .nh-branch {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 8px;
+  height: 15px;
+  border-top: 4px dotted #23834d;
+  border-bottom: 3px solid #176b42;
+  border-radius: 0 0 50% 50%;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 25%));
+}
+.neuro-holiday-garland .nh-ball {
+  position: absolute;
+  top: 15px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 3px rgb(0 0 0 / 30%), 0 1px 5px rgb(0 0 0 / 35%);
+}
+.nh-ball-1 { left: 9%; background: radial-gradient(circle at 30% 25%, #fff, #f87171 38%, #991b1b 85%); }
+.nh-ball-2 { left: 29%; top: 18px !important; background: radial-gradient(circle at 30% 25%, #fff, #fbbf24 38%, #a16207 85%); }
+.nh-ball-3 { left: 49%; background: radial-gradient(circle at 30% 25%, #fff, #60a5fa 38%, #1d4ed8 85%); }
+.nh-ball-4 { left: 69%; top: 18px !important; background: radial-gradient(circle at 30% 25%, #fff, #f87171 38%, #991b1b 85%); }
+.nh-ball-5 { left: 89%; background: radial-gradient(circle at 30% 25%, #fff, #fbbf24 38%, #a16207 85%); }
+.neuro-holiday-garland .nh-light {
+  position: absolute;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff8bd;
+  box-shadow: 0 0 5px 3px #facc15, 0 0 12px #f59e0b;
+  animation: neuro-holiday-twinkle 1.25s ease-in-out infinite alternate;
+}
+.nh-light-1 { left: 19%; }
+.nh-light-2 { left: 39%; animation-delay: -.45s !important; }
+.nh-light-3 { left: 59%; animation-delay: -.85s !important; }
+.nh-light-4 { left: 79%; animation-delay: -.25s !important; }
+.neuro-holiday-garland .nh-star {
+  position: absolute;
+  top: -6px;
+  left: 48%;
+  color: #fbbf24;
+  font-size: 23px;
+  line-height: 1;
+  text-shadow: 0 0 5px #f59e0b, 0 0 13px #facc15;
+}
+.neuro-holiday-garland .nh-spark {
+  position: absolute;
+  top: -5px;
+  right: 1%;
+  color: #60a5fa;
+  font-size: 19px;
+  text-shadow: 0 0 8px #60a5fa;
+}
+@keyframes neuro-holiday-twinkle {
+  from { opacity: .45; filter: brightness(.8); }
+  to { opacity: 1; filter: brightness(1.55); }
+}
+.neuro-holiday-snow {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  contain: strict;
+}
+.neuro-holiday-flake {
+  position: absolute;
+  top: -14px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--opacity);
+  box-shadow: 0 0 5px 1px rgb(255 255 255 / 75%);
+  animation: neuro-holiday-fall var(--duration) linear var(--delay) infinite;
+  will-change: transform;
+}
+@keyframes neuro-holiday-fall {
+  to { transform: translate3d(var(--drift), 110vh, 0); }
+}
+@media (max-width: 600px) {
+  .site-header.neuro-holiday-header { padding-top: 25px !important; }
+  .site-header .neuro-holiday-garland { width: 94vw; height: 24px; }
+  .neuro-holiday-garland .nh-ball { width: 8px; height: 8px; }
+  .neuro-holiday-garland .nh-star { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neuro-holiday-flake {
+    animation: none !important;
+    top: calc((var(--size) + 2px) * 8);
+  }
+  .neuro-holiday-garland .nh-light { animation: none !important; }
+}
