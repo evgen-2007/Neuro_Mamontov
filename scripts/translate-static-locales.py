@@ -72,8 +72,50 @@ def whitespace_parts(value):
     end = len(value) - len(trailing) if trailing else len(value)
     return leading, value[len(leading):end], trailing
 
+
+def translate_inline_scripts(html, target):
+    script_pattern = re.compile(r"(<script\b[^>]*>)([\s\S]*?)(</script\s*>)", re.I)
+
+    def translate_script(match):
+        opening, content, closing = match.group(1), match.group(2), match.group(3)
+        if not CYRILLIC.search(content):
+            return match.group(0)
+
+        if "application/ld+json" in opening.lower():
+            try:
+                data = json.loads(content)
+                def visit(node, key=""):
+                    if isinstance(node, str):
+                        if key not in SKIP_KEYS and CYRILLIC.search(node):
+                            return translate_text(node, target)
+                        return node
+                    if isinstance(node, list):
+                        return [visit(item, key) for item in node]
+                    if isinstance(node, dict):
+                        return {child_key: (value if child_key in SKIP_KEYS else visit(value, child_key))
+                                for child_key, value in node.items()}
+                    return node
+                content = json.dumps(visit(data), ensure_ascii=False)
+                return opening + content + closing
+            except Exception:
+                pass
+
+        string_pattern = re.compile(r"""(?P<quote>["'])(?P<value>(?:\\.|[^\\])*?)(?P=quote)""", re.S)
+        def replace_string(string_match):
+            quote = string_match.group("quote")
+            value = string_match.group("value")
+            if not CYRILLIC.search(value) or "<" in value or ">" in value:
+                return string_match.group(0)
+            translated = translate_text(value, target)
+            translated = translated.replace("\\", "\\\\").replace(quote, "\\" + quote)
+            return quote + translated + quote
+        return opening + string_pattern.sub(replace_string, content) + closing
+
+    return script_pattern.sub(translate_script, html)
+
 def translate_html(path, target):
     html = path.read_text(encoding="utf-8")
+    html = translate_inline_scripts(html, target)
     protected = []
 
     def protect(match):
@@ -149,6 +191,10 @@ def translate_json(path, target):
 
     def apply(node, key=""):
         if isinstance(node, str):
+            if key == "code" and node == "Потребує уточнення в MMS":
+                return "Requires verification in MMS" if target == "en" else "Wymaga weryfikacji w MMS"
+            if key == "code" and node == "8A60–8A6Z (група)":
+                return "8A60–8A6Z (group)" if target == "en" else "8A60–8A6Z (grupa)"
             return CACHE[target].get(node, node)
         if isinstance(node, list):
             return [apply(item, key) for item in node]
