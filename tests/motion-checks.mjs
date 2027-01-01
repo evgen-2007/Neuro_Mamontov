@@ -25,7 +25,7 @@ const checks = [
   ["staggered card entrance", /catalog-card-enter/.test(css) && /--stagger-delay/.test(css) && /motion-ready/.test(catalog)],
   ["CSS skeleton shimmer uses transform", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css)],
   ["REST skeleton shimmer uses transform", /@keyframes rest-skeleton-shimmer[\s\S]*?transform:translateX/.test(restPages)],
-  ["no skeleton background-position animation", !/rest-skeleton-loading|background-position-x:\s*-220%/.test(restPages)],
+  ["no skeleton background-position animation", !/rest-skeleton-loading|background-position-x:\s*-220%/.test(restPages) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
   ["dialog transition and delete confirmation", /dialog\[open\]/.test(css) && /transition-behavior:\s*allow-discrete/.test(css) && /deleteDialog/.test(html)],
   ["popover transition", /:popover-open/.test(css)],
   ["transient message observer can replay updated messages", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations\.get\(element\)\?\.cancel/.test(motion) && /observeTransientMessages/.test(motion) && !/observeTransientMessages/.test(edit)],
@@ -33,7 +33,7 @@ const checks = [
   ["View Transitions support and reduced-motion guard", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /updateWithTransition/.test(catalog)],
   ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")],
   ["offline cache version bumped for catalog page", /neuro-guide-offline-v23/.test(sw) && /\.\/catalog\.html/.test(sw)],
-  ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)]
+  ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)],
   ["skeleton shimmer animates compositor transform only", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
   ["dialog has open/close discrete transitions", /dialog\[open\]/.test(css) && /transition-behavior:\s*allow-discrete/.test(css) && /transition-property:[^;]*display[^;]*overlay/.test(css) && /@starting-style[\s\S]*dialog\[open\]/.test(css)],
   ["repeated status updates cancel and replay animation", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations\.get\(element\)\?\.cancel/.test(motion) && /prefersReducedMotion\(\)/.test(motion)],
