@@ -2286,3 +2286,105 @@ html, html body {
   outline-offset: 4px !important;
   border-radius: 8px;
 }
+
+/* Brand link never flashes a white focus/active strip when selected. */
+.site-header .logo-link,
+.site-header .logo-link:link,
+.site-header .logo-link:visited,
+.site-header .logo-link:hover,
+.site-header .logo-link:active,
+.site-header .logo-link:focus,
+.site-header .logo-link:focus-visible {
+  background: transparent !important;
+  color: var(--header-text, #f8fafc) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.site-header .logo-link::before,
+.site-header .logo-link::after {
+  content: none !important;
+  display: none !important;
+}
+.site-header .logo-link .site-logo,
+.site-header .logo-link .brand-title {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+/* Footer attribution to the Department of Computer Science, Sumy State University. */
+.footer-support {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  max-width: min(100%, 680px);
+  margin: .85rem auto 0;
+  padding: .6rem .9rem;
+  border: 1px solid rgb(191 219 254 / 30%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 6%);
+  color: inherit !important;
+  text-decoration: none !important;
+  text-align: left;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.footer-support:hover,
+.footer-support:focus-visible {
+  background: rgb(255 255 255 / 11%);
+  border-color: rgb(191 219 254 / 75%);
+  color: #fff !important;
+}
+.footer-support:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+.footer-support-mark {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb, #0f766e);
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 850;
+  letter-spacing: -.06em;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 18%);
+}
+.footer-support-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: .12rem;
+  line-height: 1.35;
+}
+.footer-support-kicker {
+  font-size: .68rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+.footer-support-copy strong {
+  font-size: .88rem;
+  font-weight: 700;
+}
+.footer-support-note {
+  font-size: .75rem;
+  opacity: .75;
+}
+@media (max-width: 420px) {
+  .footer-support { gap: .55rem; padding: .55rem .65rem; border-radius: 12px; }
+  .footer-support-mark { flex-basis: 34px; width: 34px; height: 34px; }
+  .footer-support-copy strong { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-support { transition: none; }
+}
