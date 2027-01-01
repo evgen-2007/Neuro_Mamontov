@@ -101,8 +101,9 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await page.locator("#diseaseList .card").first().click();
-  await page.waitForURL(/cerebrovascular\.html/);
+  await page.locator("#diseaseList .card a").first().click();
+  await page.waitForURL(/details\\.html/);
+  await page.locator("#diseaseTitle").waitFor();
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
   assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
   results.push({ browser: "Firefox", status: "catalog-to-details-navigation-ok", viewTransitionsSupported: supported, fallbackWorks: true });
