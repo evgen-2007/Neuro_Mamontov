@@ -327,46 +327,17 @@
     controlsDock.className = 'na-3d-controls';
     stage.insertAdjacentElement('afterend', controlsDock);
 
-    const toolbar = document.createElement('div');
-    toolbar.className = 'na-3d-toolbar';
-    toolbar.innerHTML =
-      '<button type="button" data-zoom="in" aria-label="' + copy.zoomIn + '" title="' + copy.zoomIn + '">＋</button>' +
-      '<button type="button" data-zoom="out" aria-label="' + copy.zoomOut + '" title="' + copy.zoomOut + '">−</button>' +
-      '<button type="button" data-reset aria-label="' + copy.reset + '" title="' + copy.reset + '">↺</button>' +
-      '<button type="button" data-spin aria-pressed="false">' + copy.spin + '</button>';
-    controlsDock.appendChild(toolbar);
-
     const sexbar = document.createElement('div');
     sexbar.className = 'na-3d-sexbar';
+    sexbar.setAttribute('aria-label', lang === 'uk' ? 'Стать анатомічної моделі' : lang === 'pl' ? 'Płeć modelu anatomicznego' : 'Anatomical model sex');
     sexbar.innerHTML =
-      '<span class="na-3d-control-label">' + (lang === 'uk' ? 'Модель' : lang === 'pl' ? 'Model' : 'Model') + '</span>' +
+      '<span class="na-3d-control-label">' + (lang === 'uk' ? 'Стать моделі' : lang === 'pl' ? 'Płeć modelu' : 'Model sex') + '</span>' +
       '<button type="button" data-sex="male" aria-pressed="true">' + copy.male + '</button>' +
       '<button type="button" data-sex="female" aria-pressed="false">' + copy.female + '</button>';
     controlsDock.appendChild(sexbar);
     sexbar.querySelectorAll('[data-sex]').forEach(button => button.addEventListener('click', () => {
       if (button.dataset.sex !== currentSex) loadModel(button.dataset.sex);
     }));
-
-    const layerbar = document.createElement('div');
-    layerbar.className = 'na-3d-layerbar';
-    layerbar.setAttribute('aria-label', lang === 'uk' ? 'Шари анатомічної моделі' : lang === 'pl' ? 'Warstwy modelu anatomicznego' : 'Anatomy model layers');
-    layerbar.innerHTML = layerNames.map(layer =>
-      '<button type="button" data-layer="' + layer + '" aria-pressed="' + String(layerDefaults[layer]) + '">' + copy[layer] + '</button>'
-    ).join('');
-    controlsDock.appendChild(layerbar);
-    layerbar.querySelectorAll('[data-layer]').forEach(button => {
-      const layer = button.dataset.layer;
-      layerButtons.set(layer, button);
-      button.addEventListener('click', () => {
-        const group = modelRoot && modelRoot.getObjectByName(layer);
-        if (group) setLayer(layer, !group.visible);
-      });
-    });
-
-    const help = document.createElement('div');
-    help.className = 'na-3d-help';
-    help.textContent = copy.rotate;
-    controlsDock.appendChild(help);
 
     const attribution = document.createElement('p');
     attribution.className = 'na-3d-attribution';
@@ -384,27 +355,6 @@
     attribution.append(projectLink, ' · ', licenceLink);
     const panel = stage.closest('.na-panel');
     if (panel) controlsDock.after(attribution);
-
-    toolbar.querySelector('[data-zoom="in"]').addEventListener('click', () => {
-      camera.position.sub(controls.target).multiplyScalar(0.86).add(controls.target);
-      controls.update();
-    });
-    toolbar.querySelector('[data-zoom="out"]').addEventListener('click', () => {
-      camera.position.sub(controls.target).multiplyScalar(1.14).add(controls.target);
-      controls.update();
-    });
-    toolbar.querySelector('[data-reset]').addEventListener('click', () => {
-      controls.autoRotate = false;
-      spinButton.setAttribute('aria-pressed', 'false');
-      spinButton.textContent = copy.spin;
-      frameModel(host.classList.contains('back'));
-    });
-    const spinButton = toolbar.querySelector('[data-spin]');
-    spinButton.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
-      spinButton.setAttribute('aria-pressed', String(controls.autoRotate));
-      spinButton.textContent = controls.autoRotate ? copy.stop : copy.spin;
-    });
 
     document.querySelectorAll('[data-view]').forEach(button => {
       button.addEventListener('click', () => frameModel(button.dataset.view === 'back'));
@@ -474,10 +424,7 @@
       disposeModel();
       renderer.dispose();
       controlsDock.remove();
-      toolbar.remove();
       sexbar.remove();
-      layerbar.remove();
-      help.remove();
       attribution.remove();
     }, { once: true });
   } catch (error) {
