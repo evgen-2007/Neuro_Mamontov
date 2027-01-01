@@ -47,6 +47,41 @@ try {
   await animationListPage.screenshot({ path: path.join(output, "animations-cdp-list.png"), fullPage: true });
   await animationListPage.close();
 
+  // Repeat catalog/detail motion smoke checks for English and Polish.
+  for (const prefix of ["en/", "pl/"]) {
+    const localizedPage = await context.newPage();
+    const localizedErrors = [];
+    localizedPage.on("pageerror", error => localizedErrors.push(error.message));
+    await localizedPage.goto(base + "/" + prefix + "classifications.html", { waitUntil: "networkidle" });
+    await localizedPage.locator("#diseaseList .card").first().waitFor();
+    const localizedCatalog = await localizedPage.evaluate(() => ({
+      lang: document.documentElement.lang,
+      animation: getComputedStyle(document.querySelector("#diseaseList > .card")).animationName,
+      delay: getComputedStyle(document.querySelectorAll("#diseaseList > .card")[1]).animationDelay
+    }));
+    assert(localizedCatalog.lang === prefix.slice(0,2), prefix + " lang attribute is incorrect");
+    assert(localizedCatalog.animation === "catalog-card-enter", prefix + " catalog cards do not animate");
+    assert(Number.parseFloat(localizedCatalog.delay) > 0, prefix + " stagger delay is missing");
+    await localizedPage.goto(base + "/" + prefix + "details.html?id=ischemic-stroke", { waitUntil: "networkidle" });
+    await localizedPage.locator("#diseaseTitle").waitFor();
+    const localizedImageName = await localizedPage.locator(".detail-picture img").evaluate(el => el.style.viewTransitionName);
+    assert(localizedImageName === "disease-ischemic-stroke", prefix + " detail hero image transition name is missing");
+    assert(localizedErrors.length === 0, prefix + " JavaScript errors: " + localizedErrors.join("; "));
+    results.push({ browser: "Chromium", locale: prefix.slice(0,2), catalog: localizedCatalog, detailImageName: localizedImageName });
+    await localizedPage.close();
+  }
+
+  // Nested static pages load the shared motion module through theme.js.
+  const nestedPage = await context.newPage();
+  await nestedPage.goto(base + "/cerebrovascular/ischemic-stroke.html", { waitUntil: "networkidle" });
+  await nestedPage.waitForTimeout(100);
+  const nestedMotionLoaded = await nestedPage.evaluate(() =>
+    performance.getEntriesByType("resource").some(entry => entry.name.endsWith("/scripts/motion.js"))
+  );
+  assert(nestedMotionLoaded, "Shared motion module did not load on a nested static page");
+  results.push({ browser: "Chromium", nestedStaticPageMotionModuleLoaded: nestedMotionLoaded });
+  await nestedPage.close();
+
   await page.evaluate(() => {
     const native = document.startViewTransition?.bind(document);
     window.__motionTransitionCalls = 0;
