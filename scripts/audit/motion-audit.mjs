@@ -17,7 +17,8 @@ try {
   const animationsObserved = [];
   cdp.on("Animation.animationStarted", event => animationsObserved.push({ name: event.animation.name, type: event.animation.type, duration: event.animation.source?.duration, iterations: event.animation.source?.iterations }));
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
+  page.on("pageerror", error => errors.push({ url: page.url(), message: error.message, stack: error.stack }));
+  page.on("console", message => { if (message.type() === "error") errors.push({ url: page.url(), console: message.text(), location: message.location() }); });
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await page.locator("#diseaseList .card").first().waitFor();
 
@@ -73,7 +74,8 @@ try {
   for (const prefix of ["en/", "pl/"]) {
     const localizedPage = await context.newPage();
     const localizedErrors = [];
-    localizedPage.on("pageerror", error => localizedErrors.push(error.message));
+    localizedPage.on("pageerror", error => localizedErrors.push({ url: localizedPage.url(), message: error.message, stack: error.stack }));
+    localizedPage.on("console", message => { if (message.type() === "error") localizedErrors.push({ url: localizedPage.url(), console: message.text(), location: message.location() }); });
     await localizedPage.goto(base + "/" + prefix + "classifications.html", { waitUntil: "networkidle" });
     await localizedPage.locator("#diseaseList .card").first().waitFor();
     const localizedCatalog = await localizedPage.evaluate(() => ({
@@ -88,7 +90,7 @@ try {
     await localizedPage.locator("#diseaseTitle").waitFor();
     const localizedImageName = await localizedPage.locator(".detail-picture img").evaluate(el => el.style.viewTransitionName);
     assert(localizedImageName === "disease-ischemic-stroke", prefix + " detail hero image transition name is missing");
-    assert(localizedErrors.length === 0, prefix + " JavaScript errors: " + localizedErrors.join("; "));
+    assert(localizedErrors.length === 0, prefix + " JavaScript errors: " + JSON.stringify(localizedErrors));
     results.push({ browser: "Chromium", locale: prefix.slice(0,2), catalog: localizedCatalog, detailImageName: localizedImageName });
     await localizedPage.close();
   }
@@ -189,7 +191,7 @@ try {
   await reducedContext.close();
 
   await context.close();
-  assert(errors.length === 0, "Помилки JavaScript: " + errors.join("; "));
+  assert(errors.length === 0, "Помилки JavaScript: " + JSON.stringify(errors));
 } finally {
   await browser.close();
 }
@@ -198,7 +200,7 @@ const firefoxBrowser = await firefox.launch({ headless: true });
 try {
   const page = await firefoxBrowser.newPage();
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
+  page.on("pageerror", error => errors.push({ url: page.url(), message: error.message, stack: error.stack }));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await page.locator("#diseaseList .card a").first().click();
   await page.waitForURL(url => url.toString().includes("details.html"));
@@ -206,7 +208,7 @@ try {
   await page.waitForFunction(() => !document.querySelector("#diseaseTitle")?.textContent.includes("Завантаження"));
   await page.screenshot({ path: path.join(output, "experiment-7-firefox-catalog-to-details.png"), fullPage: true });
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
-  assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
+  assert(errors.length === 0, "Firefox JavaScript errors: " + JSON.stringify(errors));
   results.push({ browser: "Firefox", status: "catalog-to-details-navigation-ok", viewTransitionsSupported: supported, navigationWorks: true });
 } finally {
   await firefoxBrowser.close();
