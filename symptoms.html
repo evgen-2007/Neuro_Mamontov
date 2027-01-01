@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Інтерактивний довідник неврологічних симптомів: пошук, фільтри, пояснення та ознаки, за яких потрібна невідкладна допомога.">
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="styles/style.css">
+<title>Неврологічні симптоми — НейроДовідник</title>
+</head>
+<body id="top">
+<header class="site-header"><div class="header-container">
+<a href="index.html" class="logo-link"><img src="logo.png" alt="" class="site-logo"><span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span></a>
+<button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Open menu" aria-haspopup="true"><span class="menu-toggle-icon" aria-hidden="true"></span></button>
+<nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню"><ul>
+<li><a href="index.html">Головна</a></li><li><a href="classifications.html">Класифікації</a></li><li><a href="symptoms.html" aria-current="page">Симптоми</a></li><li><a href="news.html">Новини</a></li><li><a href="about.html">Про проєкт</a></li><li><a href="literature.html">Література</a></li><li><a href="contacts.html">Контакти</a></li>
+</ul></nav>
+<div class="header-controls"><details class="language-switcher"><summary class="language-current" aria-label="Change language" title="Change language"><span data-current-flag>🇺🇦</span></summary><div class="language-options" aria-label="Available languages" role="group"><button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button><button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button><button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button></div></details><button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему"><span class="theme-toggle-icon" aria-hidden="true">☀</span></button></div>
+<div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div></div></header>
+<main class="page-container symptoms-page">
+<nav class="breadcrumb-nav" aria-label="Breadcrumb"><a href="index.html">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Неврологічні симптоми</span></nav>
+<section class="symptoms-hero" aria-labelledby="symptomsTitle"><div class="symptoms-hero-copy"><span class="classification-eyebrow">ДОВІДНИК · НЕРВОВА СИСТЕМА</span><h1 id="symptomsTitle">Неврологічні симптоми</h1><p>Зрозуміло про сигнали нервової системи: що може означати симптом, з чим він іноді пов’язаний і коли варто звернутися по медичну допомогу.</p><div class="symptoms-hero-stats"><span><strong>18</strong> поширених симптомів</span><span><strong>6</strong> категорій</span><span><strong>24/7</strong> довідник</span></div></div><div class="symptoms-hero-art" aria-hidden="true"><div class="symptoms-orbit orbit-one"></div><div class="symptoms-orbit orbit-two"></div><div class="symptoms-brain">🧠</div><span class="symptom-node node-one">✦</span><span class="symptom-node node-two">⌁</span><span class="symptom-node node-three">◎</span></div></section>
+<section class="symptoms-emergency" aria-labelledby="emergencyTitle"><div class="symptoms-emergency-icon" aria-hidden="true">!</div><div><h2 id="emergencyTitle">Коли потрібна невідкладна допомога</h2><p>Раптова слабкість або оніміння з одного боку тіла, перекошення обличчя, порушення мовлення чи зору, раптовий надзвичайно сильний головний біль, втрата свідомості або перший судомний напад — привід негайно викликати екстрену допомогу (103 або 112 в Україні). Не чекайте, поки симптом мине.</p></div></section>
+<section class="symptoms-directory" aria-labelledby="directoryTitle"><div class="symptoms-section-heading"><div><span class="classification-eyebrow">ІНТЕРАКТИВНИЙ ПОШУК</span><h2 id="directoryTitle">Знайдіть потрібний симптом</h2></div><p>Оберіть напрям або знайдіть потрібне за кількома літерами.</p></div>
+<form class="symptoms-toolbar" id="symptomsFilters" role="search"><label class="symptoms-search"><span aria-hidden="true">⌕</span><input id="symptomsQuery" name="q" type="search" placeholder="Пошук за назвою або ключовим словом" autocomplete="off"></label><label class="symptoms-select"><span>Категорія</span><select id="symptomsCategory" name="category"><option value="">Усі категорії</option></select></label><label class="symptoms-select"><span>Сортування</span><select id="symptomsSort" name="sort"><option value="asc">Назва: А—Я</option><option value="desc">Назва: Я—А</option></select></label><button class="symptoms-reset" type="reset">Скинути</button></form>
+<div class="symptoms-results-line"><p id="symptomsStatus" role="status" aria-live="polite"></p><span>Натисніть на картку, щоб розгорнути опис</span></div>
+<div id="symptomsGrid" class="symptoms-grid" aria-live="polite"><div class="rest-skeleton"></div><div class="rest-skeleton"></div><div class="rest-skeleton"></div></div></section>
+<section class="symptoms-how"><div class="symptoms-how-icon" aria-hidden="true">ⓘ</div><div><h2>Як користуватися довідником</h2><p>Оберіть категорію або введіть назву. Відкрийте картку, щоб прочитати коротке пояснення та типові супутні прояви. Цей матеріал допомагає зорієнтуватися, але не встановлює діагноз.</p><p class="symptoms-disclaimer">Важливо: один і той самий симптом може мати багато причин — неврологічних і неневрологічних. Не використовуйте цей довідник для самодіагностики або самостійного лікування.</p><a class="literature-cta-btn" href="classifications.html">Переглянути класифікацію захворювань <span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer><p>© 2026 НейроДовідник</p><div class="footer-support"><img class="footer-support-logo" src="https://cs.sumdu.edu.ua/wp-content/uploads/2026/11/cs-sumdu-logo-140.webp" alt="University support logo" width="70" loading="lazy" decoding="async"><span class="footer-support-copy"><span class="footer-support-kicker">За підтримки</span><strong>Сумського державного університету · Кафедри комп’ютерних наук</strong></span></div></footer>
+<script src="scripts/offline-images.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script><script type="module" src="scripts/symptoms-page.js"></script>
+</body></html>
