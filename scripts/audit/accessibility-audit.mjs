@@ -61,6 +61,22 @@ try {
       }
     });
 
+    const tabSequence = [];
+    for (let step = 0; step < 24; step += 1) {
+      await page.keyboard.press("Tab");
+      tabSequence.push(await page.evaluate(() => {
+        const element = document.activeElement;
+        const rect = element?.getBoundingClientRect?.();
+        return {
+          tag: element?.tagName ?? null,
+          id: element?.id ?? null,
+          role: element?.getAttribute?.("role") ?? null,
+          name: (element?.getAttribute?.("aria-label") || element?.textContent || element?.getAttribute?.("name") || "").trim().slice(0, 100),
+          visible: Boolean(rect && rect.width > 0 && rect.height > 0)
+        };
+      }));
+    }
+
     const formLabels = await page.locator("form").first().evaluate(form =>
       [...form.querySelectorAll("input,select,textarea")].map(control => ({
         id: control.id || null,
@@ -84,7 +100,7 @@ try {
         passes: axe.passes.length,
         incomplete: axe.incomplete.length
       },
-      keyboard: { firstFocus, skipLinkFocused, skipTargetFocused },
+      keyboard: { firstFocus, skipLinkFocused, skipTargetFocused, tabSequence },
       formLabels,
       structuredData,
       accessibilityTree,
