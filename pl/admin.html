@@ -29,5 +29,13 @@
     </div>
   </header>
 <main id="main-content" class="catalog-section" tabindex="-1"><h1>Katalog wirusów Administracja</h1><p>Dodawanie chorób do poradnika neurologicznego ICD-11.</p><section class="form-container-card"><h2>Nowa pozycja</h2><form id="diseaseForm" class="feedback-form"><div class="form-group"><label for="diseaseTitle">Nazwa choroby</label><input id="diseaseTitle" name="title" required minlength="3" maxlength="160"></div><div class="form-group"><label for="diseaseCode">Kod ICD-11</label><input id="diseaseCode" name="code" required maxlength="40"></div><div class="form-group"><label for="diseaseCategory">Grupa klasyfikacyjna</label><select id="diseaseCategory" name="category" required><option value="">Wybierz grupę</option></select></div><div class="form-group"><label for="diseaseText">Opis kliniczny</label><textarea id="diseaseText" name="text" required minlength="10" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Dodaj pozycję</button><p id="formStatus" role="status" aria-live="polite" tabindex="-1"></p></form></section><section><h2>Istniejące pozycje</h2><div class="table-responsive"><table class="catalog-table"><thead><tr><th>ID</th><th>Nazwa</th><th>Sekcja</th><th>Kod</th><th>Działania</th></tr></thead><tbody id="diseaseRows"></tbody></table></div></section></main>
-<footer><p>© 2026 NeuroPoradnik</p></footer><script type="module" src="scripts/motion.js"></script><script type="module" src="scripts/catalog-admin.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script>
+<footer><p>© 2026 NeuroPoradnik</p><div class="footer-support">
+  <span class="footer-support-mark" aria-hidden="true">CS</span>
+  <span class="footer-support-copy">
+    <span class="footer-support-kicker">Przy wsparciu</span>
+    <strong>Katedry Nauk Komputerowych Sumskiego Uniwersytetu Państwowego</strong>
+    <span class="footer-support-note">Oficjalna strona katedry · cs.sumdu.edu.ua</span>
+  </span>
+</div>
+    </footer><script type="module" src="scripts/motion.js"></script><script type="module" src="scripts/catalog-admin.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script>
 </body></html>
