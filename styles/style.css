@@ -2309,12 +2309,20 @@ html, html body {
   content: none !important;
   display: none !important;
 }
-.site-header .logo-link .site-logo,
-.site-header .logo-link .brand-title {
+.site-header .logo-link,
+.site-header .logo-link *,
+.site-header .logo-link:active *,
+.site-header .logo-link:focus *,
+.site-header .logo-link:focus-visible * {
+  background: transparent !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   text-decoration: none !important;
+}
+.site-header .logo-link {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Footer attribution to the Department of Computer Science, Sumy State University. */
