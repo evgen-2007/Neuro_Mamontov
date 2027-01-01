@@ -28,6 +28,8 @@ export function updateWithTransition(update) {
     }
     try {
       const transition = document.startViewTransition(update);
+      transition.ready?.catch(() => null);
+      transition.updateCallbackDone?.catch(() => null);
       return transition.finished.catch(() => null);
     } catch {
       // A failed transition must never prevent the catalog from updating.
