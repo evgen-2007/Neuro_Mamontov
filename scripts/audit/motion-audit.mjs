@@ -98,6 +98,8 @@ try {
   await page.waitForTimeout(450);
   const firstHref = await page.locator("#diseaseList > .card a").first().getAttribute("href");
   const expectedImageName = await page.locator("#diseaseList > .card img").first().evaluate(el => el.style.viewTransitionName);
+  await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== "running"));
+  await page.waitForTimeout(300);
   await page.locator("#diseaseList > .card a").first().click();
   await page.waitForURL(/details\.html/);
   await page.locator("#diseaseTitle").waitFor();
