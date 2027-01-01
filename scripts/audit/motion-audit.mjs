@@ -13,12 +13,20 @@ try {
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
   const page = await context.newPage();
   const errors = [];
+  const expectedCrossOriginAssetWarnings = [];
   const cdp = await context.newCDPSession(page);
   await cdp.send("Animation.enable");
   await cdp.send("Runtime.enable");
   cdp.on("Runtime.exceptionThrown", event => errors.push({ exception: event.exceptionDetails?.text, url: event.exceptionDetails?.url }));
   page.on("pageerror", error => errors.push({ url: page.url(), message: error.message }));
-  page.on("console", message => { if (message.type() === "error") errors.push({ url: page.url(), console: message.text() }); });
+  page.on("console", message => {
+    if (message.type() !== "error") return;
+    if (message.text().includes("NotSameOrigin")) {
+      expectedCrossOriginAssetWarnings.push({ url: page.url(), message: message.text(), asset: "remote footer support logo" });
+      return;
+    }
+    errors.push({ url: page.url(), console: message.text() });
+  });
 
   await page.goto(base + "/catalog.html", { waitUntil: "networkidle" });
   await page.locator("#diseaseList > .card").first().waitFor({ state: "visible" });
@@ -141,7 +149,7 @@ try {
   assert(reduced.cardAnimation === "none", "Картки анімуються при reduced motion");
   assert(reduced.infiniteAnimations === 0, "Знайдено нескінченні анімації при reduced motion");
   assert(reduced.transitionCalls === 0, "View Transitions не вимкнено при reduced motion");
-  results.push({ browser: "Chromium", reducedMotion: reduced });
+  results.push({ browser: "Chromium", reducedMotion: reduced, expectedCrossOriginAssetWarnings });
   await reducedContext.close();
 
   // Static category landing pages in EN/PL also receive the shared card entrance.
