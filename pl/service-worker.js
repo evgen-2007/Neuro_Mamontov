@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'neuro-guide-offline-v15';
+const CACHE_NAME = 'neuro-guide-offline-v16';
 const CORE_FILES = [
     './',
     './index.html',
