@@ -76,6 +76,7 @@ try {
   const menuButton = page.locator('button[popovertarget="site-navigation"]');
   await menuButton.click();
   await page.waitForFunction(() => document.querySelector("#site-navigation")?.matches(":popover-open"));
+  await page.waitForFunction(() => document.querySelector('button[popovertarget="site-navigation"]')?.getAttribute("aria-expanded") === "true");
   const menuOpen = await menuButton.getAttribute("aria-expanded");
   assert(menuOpen === "true", "aria-expanded не синхронізовано з відкритим popover");
   await menuButton.click();
