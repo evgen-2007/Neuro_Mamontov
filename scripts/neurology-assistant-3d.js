@@ -192,6 +192,11 @@
       renderer.domElement.style.cursor=hit?'pointer':'grab';
     });
 
+    const help=document.createElement('div');
+    help.className='na-3d-help';
+    help.textContent=words.rotate;
+    stage.appendChild(help);
+
     const toolbar=document.createElement('div');
     toolbar.className='na-3d-toolbar';
     toolbar.innerHTML='<button type="button" data-zoom="in" aria-label="'+words.zoomIn+'" title="'+words.zoomIn+'">＋</button><button type="button" data-zoom="out" aria-label="'+words.zoomOut+'" title="'+words.zoomOut+'">−</button><button type="button" data-reset aria-label="'+words.reset+'" title="'+words.reset+'">↺</button><button type="button" data-spin aria-pressed="false">'+words.spin+'</button>';
