@@ -29,13 +29,13 @@
     </div>
   </header>
 <main class="catalog-section"><nav aria-label="Return Navigation"><a href="admin.html">← Back to administration</a></nav><h1>Edit disease</h1><p id="editStatus" role="status" aria-live="polite">Loading entry…</p><form id="editDiseaseForm" class="feedback-form" hidden><div class="form-group"><label for="editTitle">Name</label><input id="editTitle" name="title" required minlength="3" maxlength="160"></div><div class="form-group"><label for="editCode">ICD-11 code</label><input id="editCode" name="code" required maxlength="40"></div><div class="form-group"><label for="editCategory">Classification group</label><input id="editCategory" name="category" required maxlength="120"></div><div class="form-group"><label for="editText">Clinical description</label><textarea id="editText" name="text" required minlength="10" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Save changes</button><button type="button" data-open-delete>Delete entry</button></form><dialog id="deleteDialog"><h2>Confirm deletion</h2><p>Are you sure you want to delete this entry from the catalogue?</p><button type="button" data-confirm-delete>Yes, delete</button><button type="button" data-cancel-delete>Cancel</button></dialog></main>
-<footer><p>© 2026 NeuroGuide</p><div class="footer-support">
+<footer><p>© 2026 NeuroGuide</p><a class="footer-support" href="https://cs.sumdu.edu.ua/" target="_blank" rel="noopener noreferrer" aria-label="Sumy State University and Department of Computer Science">
   <span class="footer-support-mark" aria-hidden="true">CS</span>
   <span class="footer-support-copy">
     <span class="footer-support-kicker">With support from</span>
-    <strong>Department of Computer Science, Sumy State University</strong>
+    <strong>Sumy State University · Department of Computer Science</strong>
     <span class="footer-support-note">Official department website · cs.sumdu.edu.ua</span>
   </span>
-</div>
+</a>
     </footer><script type="module" src="scripts/motion.js"></script><script type="module" src="scripts/catalog-edit.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script>
 </body></html>
