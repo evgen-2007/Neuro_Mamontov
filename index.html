@@ -362,6 +362,78 @@
                 padding: 1.1rem 1.15rem;
             }
         }
+    
+        /* Rich homepage sections and accessible entrance motion. */
+        .home-overview { display:grid; gap:1.4rem; margin:0 0 1.75rem; }
+        .home-search-panel {
+            position:relative; overflow:hidden; padding:clamp(1.25rem,3vw,2rem);
+            border:1px solid var(--border-subtle); border-radius:18px;
+            background:linear-gradient(120deg,var(--bg-surface),var(--bg-elevated,var(--bg-surface)));
+            box-shadow:var(--shadow-sm);
+        }
+        .home-search-panel::after { content:""; position:absolute; width:190px; height:190px; right:-65px; top:-90px; border-radius:50%; background:rgba(37,99,235,.08); pointer-events:none; }
+        .home-eyebrow { display:inline-block; margin-bottom:.45rem; color:var(--accent-primary); font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+        .home-search-panel h2,.home-section-heading h2 { margin:.1rem 0 .55rem; font-size:clamp(1.3rem,2.3vw,1.75rem); }
+        .home-search-panel p,.home-section-heading p { max-width:780px; color:var(--text-secondary); line-height:1.65; margin:.25rem 0 1rem; }
+        .home-search-form { display:flex; gap:.65rem; flex-wrap:wrap; max-width:850px; }
+        .home-search-form input {
+            flex:1 1 280px; min-width:0; min-height:54px; box-sizing:border-box;
+            padding:.85rem 1rem; border:1px solid var(--border-subtle); border-radius:11px;
+            background:var(--bg-surface); color:var(--text-primary); font:inherit;
+            transition:border-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard),transform var(--motion-duration-fast) var(--motion-ease-standard);
+        }
+        .home-search-form input:focus-visible { outline:0; border-color:var(--accent-primary); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-primary) 18%,transparent); transform:translateY(-1px); }
+        .home-search-form button {
+            min-height:54px; padding:.8rem 1.25rem; border:0; border-radius:11px;
+            background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; font:inherit; font-weight:750; cursor:pointer;
+            box-shadow:0 8px 18px rgba(37,99,235,.22);
+            transition:transform var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard),filter var(--motion-duration-fast) var(--motion-ease-standard);
+        }
+        .home-search-form button:hover { transform:translateY(-2px); box-shadow:0 12px 24px rgba(37,99,235,.3); filter:brightness(1.06); }
+        .home-search-form button:active { transform:translateY(0) scale(.98); }
+        .home-search-form button:focus-visible,.home-category-card:focus-visible { outline:3px solid var(--accent-primary); outline-offset:3px; }
+        .home-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; }
+        .home-stat { padding:1.1rem 1.2rem; border:1px solid var(--border-subtle); border-radius:14px; background:var(--bg-surface); box-shadow:var(--shadow-sm); }
+        .home-stat strong { display:block; color:var(--accent-primary); font-size:clamp(1.65rem,3vw,2.2rem); line-height:1.1; margin-bottom:.35rem; }
+        .home-stat span { color:var(--text-secondary); font-size:.9rem; line-height:1.45; }
+        .home-section-heading { margin:.5rem 0 1rem; }
+        .home-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; }
+        .home-category-card {
+            display:flex; flex-direction:column; min-height:142px; padding:1.1rem 1.15rem;
+            border:1px solid var(--border-subtle); border-radius:14px; background:var(--bg-surface);
+            color:var(--text-primary); text-decoration:none; box-shadow:var(--shadow-sm);
+            transition:transform var(--motion-duration-fast) var(--motion-ease-standard),border-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+        }
+        .home-category-card:hover { transform:translateY(-4px); border-color:var(--accent-primary); box-shadow:0 12px 26px rgba(15,23,42,.1); }
+        .home-category-icon { font-size:1.45rem; margin-bottom:.55rem; }
+        .home-category-card strong { margin-bottom:.35rem; line-height:1.35; }
+        .home-category-card span:last-child { color:var(--text-secondary); font-size:.86rem; line-height:1.45; }
+        .home-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; margin:1.75rem 0; }
+        .home-step { padding:1.15rem; border-radius:14px; background:var(--bg-elevated,var(--bg-surface)); border:1px solid var(--border-subtle); }
+        .home-step b { display:grid; place-items:center; width:2rem; height:2rem; margin-bottom:.7rem; border-radius:50%; background:var(--accent-primary); color:#fff; }
+        .home-step strong { display:block; margin-bottom:.35rem; }
+        .home-step p { margin:0; color:var(--text-secondary); font-size:.9rem; line-height:1.55; }
+        .home-education-note { padding:1rem 1.2rem; border-left:4px solid var(--accent-primary); border-radius:8px; background:var(--bg-elevated,var(--bg-surface)); color:var(--text-secondary); font-size:.9rem; line-height:1.6; }
+        .home-overview > *, .home-category-card, .home-step { animation:home-section-enter 650ms var(--motion-ease-emphasized) both; }
+        .home-overview > :nth-child(2) { animation-delay:90ms; }
+        .home-overview > :nth-child(3) { animation-delay:160ms; }
+        .home-overview > :nth-child(4) { animation-delay:230ms; }
+        .home-search-form input { animation:home-field-enter 720ms var(--motion-ease-emphasized) 280ms both; }
+        .home-search-form button { animation:home-section-enter 650ms var(--motion-ease-emphasized) 360ms both; }
+        .home-category-card:nth-child(2),.home-step:nth-child(2) { animation-delay:70ms; }
+        .home-category-card:nth-child(3),.home-step:nth-child(3) { animation-delay:140ms; }
+        .home-category-card:nth-child(4) { animation-delay:210ms; }
+        .home-category-card:nth-child(5) { animation-delay:280ms; }
+        .home-category-card:nth-child(6) { animation-delay:350ms; }
+        @keyframes home-section-enter { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes home-field-enter { from { opacity:0; transform:translateY(10px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+        @media (max-width:760px) { .home-stat-grid,.home-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .home-steps { grid-template-columns:1fr; } }
+        @media (max-width:480px) { .home-stat-grid,.home-category-grid { grid-template-columns:1fr; } .home-search-form button { width:100%; } }
+        @media (prefers-reduced-motion:reduce) {
+            .home-overview > *, .home-category-card, .home-step, .home-search-form input, .home-search-form button { animation:none !important; }
+            .home-category-card,.home-search-form input,.home-search-form button { transition:none !important; }
+        }
+
     </style>
 </head>
 <body id="top">
@@ -407,6 +479,51 @@
                     <strong>📚 Корисна література</strong>
                     <span>Навчальні файли на сайті з вибором одразу кількох матеріалів для завантаження</span>
                 </div>
+            </div>
+        </section>
+
+        <section class="home-overview" aria-label="Огляд довідника">
+            <div class="home-search-panel">
+                <span class="home-eyebrow">Швидкий пошук</span>
+                <h2>Знайдіть неврологічний стан або код МКХ-11</h2>
+                <p>Шукайте за назвою захворювання, кодом класифікації або клінічною ознакою. Результат відкриється у повній довідковій таблиці.</p>
+                <form class="home-search-form" action="icd11-table.html" method="get">
+                    <label class="sr-only" for="homeDiseaseSearch">Назва захворювання, код або симптом</label>
+                    <input id="homeDiseaseSearch" name="q" type="search" placeholder="Наприклад: мігрень, інсульт, 8A80…" autocomplete="off">
+                    <button type="submit">Знайти в довіднику <span aria-hidden="true">→</span></button>
+                </form>
+            </div>
+            <div class="home-stat-grid" aria-label="Коротко про каталог">
+                <div class="home-stat"><strong>68</strong><span>клінічних позицій у довідковій таблиці</span></div>
+                <div class="home-stat"><strong>6</strong><span>основних тематичних груп неврологічних станів</span></div>
+                <div class="home-stat"><strong>2025-01</strong><span>редакція ICD-11 MMS, використана для кодів</span></div>
+            </div>
+            <div>
+                <div class="home-section-heading">
+                    <span class="home-eyebrow">Навігація за напрямами</span>
+                    <h2>Оберіть тематичний розділ</h2>
+                    <p>Перейдіть безпосередньо до потрібної групи або відкрийте загальний каталог для пошуку й фільтрації.</p>
+                </div>
+                <div class="home-category-grid">
+                    <a class="home-category-card" href="cerebrovascular.html"><span class="home-category-icon" aria-hidden="true">🧠</span><strong>Цереброваскулярні захворювання</strong><span>Інсульт, транзиторні ішемічні атаки та судинні ураження мозку.</span></a>
+                    <a class="home-category-card" href="neurodegenerative.html"><span class="home-category-icon" aria-hidden="true">🔬</span><strong>Нейродегенеративні захворювання</strong><span>Стани з прогресивними змінами функцій нервової системи.</span></a>
+                    <a class="home-category-card" href="demyelinating.html"><span class="home-category-icon" aria-hidden="true">⚡</span><strong>Демієлінізуючі захворювання</strong><span>Ураження мієліну та демієлінізуючі синдроми ЦНС.</span></a>
+                    <a class="home-category-card" href="headache-epilepsy.html"><span class="home-category-icon" aria-hidden="true">🌩️</span><strong>Епілепсія та головний біль</strong><span>Епілептичні розлади, мігрень та інші цефалгії.</span></a>
+                    <a class="home-category-card" href="infectious.html"><span class="home-category-icon" aria-hidden="true">🧬</span><strong>Інфекційні захворювання ЦНС</strong><span>Інфекційні ураження головного та спинного мозку.</span></a>
+                    <a class="home-category-card" href="traumatic.html"><span class="home-category-icon" aria-hidden="true">🩺</span><strong>Травматичні ураження</strong><span>Наслідки травм головного й спинного мозку та нервової системи.</span></a>
+                </div>
+            </div>
+            <div>
+                <div class="home-section-heading">
+                    <span class="home-eyebrow">Як користуватися</span>
+                    <h2>Від пошуку — до довідкового матеріалу</h2>
+                </div>
+                <div class="home-steps">
+                    <div class="home-step"><b>1</b><strong>Оберіть напрям або введіть запит</strong><p>Використайте тематичні картки чи пошук за назвою, кодом і клінічними ознаками.</p></div>
+                    <div class="home-step"><b>2</b><strong>Перегляньте довідкову інформацію</strong><p>Зіставте код, назву рубрики та короткий опис у відповідному розділі.</p></div>
+                    <div class="home-step"><b>3</b><strong>Поглибте знання</strong><p>Перейдіть до новин, опису проєкту та навчальної літератури.</p></div>
+                </div>
+                <p class="home-education-note"><strong>Важливо:</strong> матеріали сайту мають навчально-довідковий характер, не замінюють консультацію лікаря та не призначені для самостійного встановлення діагнозу. Для офіційного кодування перевіряйте правила й примітки у браузері ВООЗ ICD-11.</p>
             </div>
         </section>
 
