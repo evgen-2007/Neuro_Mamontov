@@ -53,7 +53,7 @@ try {
   });
   await page.locator("#catalogSort").selectOption("title-desc");
   await page.waitForTimeout(350);
-  await page.locator("#catalogPagination a").nth(1).click();
+  await page.locator("#catalogPagination a").nth(1).evaluate(element => element.click());
   await page.waitForURL(/page=2/);
   await page.waitForTimeout(350);
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
