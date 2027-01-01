@@ -9,6 +9,8 @@ on:
       - 'classifications.html'
       - 'details.html'
       - 'scripts/**'
+      - 'src/**'
+      - 'tests/**'
       - 'styles/**'
       - 'api/**'
       - 'docs/audit/**'
@@ -36,11 +38,19 @@ jobs:
         run: |
           npm install --no-save lighthouse playwright @axe-core/playwright
 
+      - name: Install Firefox for cross-browser fallback test
+        run: npx playwright install firefox --with-deps
+
       - name: Install Chrome
         id: chrome
         uses: browser-actions/setup-chrome@v1
         with:
           chrome-version: stable
+
+      - name: TypeScript and project checks
+        run: |
+          npm run typecheck
+          npm run checks
 
       - name: Prepare baseline revision
         run: |
@@ -68,6 +78,16 @@ jobs:
             done
             curl -fsS "http://127.0.0.1:${port}/" >/dev/null
           done
+
+      - name: Run motion and reduced-motion browser checks
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          MOTION_AUDIT_URL: http://127.0.0.1:8082
+          MOTION_AUDIT_OUTPUT: audit-results/motion
+        run: node scripts/audit/motion-audit.mjs
+
+      - name: Validate target HTML with W3C Nu Checker
+        run: node scripts/audit/validate-nu-html.mjs
 
       - name: Run baseline Lighthouse (Mobile and Desktop)
         run: |
