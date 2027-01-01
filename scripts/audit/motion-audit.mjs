@@ -47,6 +47,28 @@ try {
   await animationListPage.screenshot({ path: path.join(output, "animations-cdp-list.png"), fullPage: true });
   await animationListPage.close();
 
+  // Homepage hero entrance is staggered across text, CTA links and highlight cards.
+  await page.goto(base + "/index.html", { waitUntil: "networkidle" });
+  const heroEntrance = await page.evaluate(() => {
+    const selectors = [
+      ".hero-banner > .hero-badge",
+      ".hero-banner > h1",
+      ".hero-banner > .hero-lead",
+      ...[...document.querySelectorAll(".hero-actions > a")].map((_, i) => ".hero-actions > a:nth-child(" + (i + 1) + ")"),
+      ...[...document.querySelectorAll(".hero-highlights > .hero-highlight-item")].map((_, i) => ".hero-highlights > .hero-highlight-item:nth-child(" + (i + 1) + ")")
+    ];
+    return selectors.map(selector => {
+      const element = document.querySelector(selector);
+      const style = element ? getComputedStyle(element) : null;
+      return { selector, animation: style?.animationName ?? "missing", delay: style?.animationDelay ?? "missing" };
+    });
+  });
+  assert(heroEntrance.length >= 11, "Homepage hero is missing expected animated elements");
+  assert(heroEntrance.every(item => item.animation === "hero-content-enter"), "Homepage hero text or controls are missing entrance animation");
+  assert(heroEntrance.every((item, index) => index === 0 || Number.parseFloat(item.delay) >= Number.parseFloat(heroEntrance[index - 1].delay)), "Homepage hero stagger delays are not in ascending order");
+  await page.screenshot({ path: path.join(output, "homepage-hero-entrance.png"), fullPage: true });
+  results.push({ browser: "Chromium", homepageHeroEntrance: heroEntrance });
+
   // Repeat catalog/detail motion smoke checks for English and Polish.
   for (const prefix of ["en/", "pl/"]) {
     const localizedPage = await context.newPage();
