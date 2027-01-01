@@ -10,12 +10,15 @@ export function canUseViewTransitions(): boolean {
     typeof document.startViewTransition === "function";
 }
 
-export function updateWithTransition(update: () => void): ViewTransition | null {
+type ViewTransitionLike = { finished: Promise<void>; ready: Promise<void>; updateCallbackDone: Promise<void>; skipTransition(): void };
+
+export function updateWithTransition(update: () => void): ViewTransitionLike | null {
   if (!canUseViewTransitions()) {
     update();
     return null;
   }
-  return document.startViewTransition(update);
+  const transitionDocument = document as Document & { startViewTransition?: (callback: () => void) => ViewTransitionLike };
+  return transitionDocument.startViewTransition?.(update) ?? null;
 }
 
 export function setTransitionName(element: HTMLElement, id: string | number): string {
