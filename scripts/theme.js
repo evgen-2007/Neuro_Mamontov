@@ -483,6 +483,23 @@
             background-color: #ffffff !important;
             color: #172554 !important;
         }
+
+        /* Homepage assistant CTA: keep every glyph white against its blue surface,
+           overriding broad light/dark theme link and span rules. */
+        html[data-theme] main a.home-assistant-link,
+        html[data-theme] main a.home-assistant-link:link,
+        html[data-theme] main a.home-assistant-link:visited,
+        html[data-theme] main a.home-assistant-link:hover,
+        html[data-theme] main a.home-assistant-link:focus,
+        html[data-theme] main a.home-assistant-link:active,
+        html[data-theme] main a.home-assistant-link *,
+        html[data-theme] main a.home-assistant-link:hover *,
+        html[data-theme] main a.home-assistant-link:focus * {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            opacity: 1 !important;
+            text-decoration: none !important;
+        }
     `;
 
     let memoryTheme = null;
@@ -563,8 +580,8 @@
             btn.setAttribute('aria-pressed', String(isDark));
             btn.dataset.activeTheme = theme;
             const icon = isDark
-                ? '<svg class="theme-icon-svg theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8a8.8 8.8 0 1 0 11.3 11.3Z" fill="currentColor"/></svg>'
-                : '<svg class="theme-icon-svg theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5-1.5"/></g></svg>';
+                ? '<svg class="theme-icon-svg theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 15.25A8.7 8.7 0 0 1 8.75 3.7 8.9 8.9 0 1 0 20.3 15.25Z" fill="currentColor"/></svg>'
+                : '<svg class="theme-icon-svg theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.15" fill="none" stroke="currentColor" stroke-width="1.9"/><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></g></svg>';
             btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + icon + '</span>';
             btn.title = isDark ? 'Темна тема увімкнена — натисніть для світлої' : 'Світла тема увімкнена — натисніть для темної';
             btn.setAttribute('aria-label', isDark ? 'Перемкнути на світлу тему' : 'Перемкнути на темну тему');
