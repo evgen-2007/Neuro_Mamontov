@@ -28,6 +28,6 @@ export function setTransitionName(element: HTMLElement, id: string | number): st
     return /^[a-zA-Z0-9_-]$/.test(char) ? char : "-" + point.toString(16) + "-";
   }).join("");
   const name = "disease-" + (safeId || "unknown");
-  element.style.viewTransitionName = name;
+  element.style.setProperty("view-transition-name", name);
   return name;
 }
