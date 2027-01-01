@@ -12,7 +12,7 @@
     : new URL('../scripts/new-year-effects.js', document.baseURI).href;
   const cssUrl = new URL('../styles/new-year-effects.css', scriptUrl).href;
 
-  if (!document.querySelector('link[data-neuro-holiday-css]')) {
+  if (!document.querySelector('link[data-neuro-holiday-css], link[data-neuro-holiday-css-file]')) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = cssUrl + '?v=' + VERSION;
