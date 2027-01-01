@@ -7,7 +7,7 @@ function isRecord(value){return typeof value==="object"&&value!==null&&!Array.is
 function isDisease(value){return isRecord(value)&&(typeof value.id==="string"||typeof value.id==="number")&&["url","title","code","category","sectionUrl","text","rawText"].every(key=>typeof value[key]==="string");}
 function clone(value){return structuredClone(value);}
 function buildUrl(path){return new URL(path,API_BASE);}
-function makeParams(query){const params=new URLSearchParams();const where={};const q=query.q.trim().toLocaleLowerCase("uk-UA");if(q)where.or=[{title:{contains:q}},{code:{contains:q}},{text:{contains:q}},{rawText:{contains:q}}];if(query.category)where.category={equals:query.category};if(Object.keys(where).length)params.set("_where",JSON.stringify(where));const [field,order]=query.sort.split("-");params.set("_sort",field==="code"?"code":"title");params.set("_order",order==="desc"?"desc":"asc");params.set("_page",String(query.page));params.set("_limit","6");return params;}
+function makeParams(query){const params=new URLSearchParams();const where={};const q=query.q.trim().toLocaleLowerCase("uk-UA");if(q)where.or=[{title:{contains:q}},{code:{contains:q}},{text:{contains:q}},{rawText:{contains:q}}];if(query.category)where.category={equals:query.category};if(query.group)where.sectionUrl={equals:query.group};if(Object.keys(where).length)params.set("_where",JSON.stringify(where));const [field,order]=query.sort.split("-");params.set("_sort",field==="code"?"code":"title");params.set("_order",order==="desc"?"desc":"asc");params.set("_page",String(query.page));params.set("_limit","6");return params;}
 async function request(url,init={},read=true){
  const parent=init.signal;let last;
  for(let attempt=1;attempt<=(read?3:1);attempt+=1){
@@ -43,7 +43,7 @@ export function createMockService(seed){
  return {
   async getDiseases(){return clone(items);},
   async getDisease(id){return clone(find(id));},
-  async getPage(query){let rows=items.filter(item=>(!query.category||item.category===query.category)&&(!query.q||[item.title,item.code,item.text,item.rawText].some(value=>value.toLocaleLowerCase("uk-UA").includes(query.q.toLocaleLowerCase("uk-UA")))));const [field,order]=query.sort.split("-");rows.sort((a,b)=>String(field==="code"?a.code:a.title).localeCompare(String(field==="code"?b.code:b.title),"uk-UA")*(order==="desc"?-1:1));const total=rows.length;const totalPages=Math.max(1,Math.ceil(total/6));const page=Math.min(query.page,totalPages);return {data:clone(rows.slice((page-1)*6,page*6)),page,perPage:6,total,totalPages};},
+  async getPage(query){let rows=items.filter(item=>(!query.group||item.sectionUrl===query.group)&&(!query.category||item.category===query.category)&&(!query.q||[item.title,item.code,item.text,item.rawText].some(value=>value.toLocaleLowerCase("uk-UA").includes(query.q.toLocaleLowerCase("uk-UA")))));const [field,order]=query.sort.split("-");rows.sort((a,b)=>String(field==="code"?a.code:a.title).localeCompare(String(field==="code"?b.code:b.title),"uk-UA")*(order==="desc"?-1:1));const total=rows.length;const totalPages=Math.max(1,Math.ceil(total/6));const page=Math.min(query.page,totalPages);return {data:clone(rows.slice((page-1)*6,page*6)),page,perPage:6,total,totalPages};},
   async createItem(item){const created={...item,id:crypto.randomUUID()};items.push(created);return clone(created);},
   async updateItem(id,patch){const item=find(id);Object.assign(item,patch);return clone(item);},
   async deleteItem(id){find(id);items=items.filter(item=>String(item.id)!==String(id));}
