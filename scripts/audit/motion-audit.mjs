@@ -87,6 +87,11 @@ try {
   await page.waitForFunction(() => document.querySelector('button[popovertarget="site-navigation"]')?.getAttribute("aria-expanded") === "true");
   const menuOpen = await menuButton.getAttribute("aria-expanded");
   assert(menuOpen === "true", "aria-expanded не синхронізовано з відкритим popover");
+  const popoverMotion = await page.locator("#site-navigation").evaluate(element => ({
+    transitionDuration: getComputedStyle(element).transitionDuration,
+    animationCount: element.getAnimations().length
+  }));
+  assert(popoverMotion.transitionDuration !== "0s", "Popover does not declare an opening/closing transition");
   await menuButton.click();
   await page.waitForFunction(() => !document.querySelector("#site-navigation")?.matches(":popover-open"));
   results.push({ browser: "Chromium", popoverAriaExpanded: menuOpen });
@@ -118,6 +123,13 @@ try {
   await page.locator("[data-open-delete]").waitFor({ state: "visible" });
   await page.locator("[data-open-delete]").click();
   assert(await page.locator("#deleteDialog").evaluate(dialog => dialog.open), "Діалог видалення не відкрився");
+  const dialogMotion = await page.locator("#deleteDialog").evaluate(dialog => ({
+    transitionDuration: getComputedStyle(dialog).transitionDuration,
+    transitionBehavior: getComputedStyle(dialog).transitionBehavior,
+    animationCount: dialog.getAnimations().length
+  }));
+  assert(dialogMotion.transitionDuration !== "0s", "Delete dialog has no opening/closing transition");
+  assert(dialogMotion.transitionBehavior.includes("allow-discrete"), "Delete dialog does not animate discrete display/overlay state");
   await page.locator("[data-cancel-delete]").click();
   await page.waitForFunction(() => !document.querySelector("#deleteDialog")?.open);
   results.push({ browser: "Chromium", deleteDialog: "opened and closed without deleting" });
