@@ -60,16 +60,21 @@ function durationMs(token) {
 }
 
 export function observeTransientMessages(root = document) {
-  if (prefersReducedMotion() || typeof MutationObserver === "undefined") return null;
+  if (typeof MutationObserver === "undefined") return null;
 
+  const selector = '[role="status"],[role="alert"],[data-error-state],[data-empty-state],.rest-state';
   const activeAnimations = new WeakMap();
-  const animate = element => {
-    if (prefersReducedMotion() || !(element instanceof HTMLElement) || element.hidden) return;
-    if (!element.textContent.trim()) return;
-    if (!element.matches('[role="status"],[role="alert"],[data-error-state],[data-empty-state],.rest-state')) return;
 
+  const findMessage = element => {
+    if (!(element instanceof HTMLElement)) return null;
+    return element.matches(selector) ? element : element.closest(selector);
+  };
+
+  const animate = element => {
+    if (prefersReducedMotion() || !element || element.hidden || !element.textContent.trim()) return;
     const duration = durationMs("--motion-duration-normal");
     if (duration <= 0) return;
+
     activeAnimations.get(element)?.cancel();
     const animation = element.animate(
       [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
@@ -79,17 +84,20 @@ export function observeTransientMessages(root = document) {
   };
 
   const observer = new MutationObserver(records => {
+    const targets = new Set();
     for (const record of records) {
-      if (record.target instanceof HTMLElement) animate(record.target);
+      const changed = record.target instanceof HTMLElement
+        ? record.target
+        : record.target.parentElement;
+      const message = findMessage(changed);
+      if (message) targets.add(message);
+
       for (const node of record.addedNodes) {
-        if (!(node instanceof HTMLElement)) {
-          if (node.parentElement) animate(node.parentElement);
-          continue;
-        }
-        animate(node);
-        animate(node.closest?.('[role="status"],[role="alert"],[data-error-state],[data-empty-state],.rest-state'));
+        const addedMessage = findMessage(node instanceof HTMLElement ? node : node.parentElement);
+        if (addedMessage) targets.add(addedMessage);
       }
     }
+    targets.forEach(animate);
   });
 
   observer.observe(root, {
