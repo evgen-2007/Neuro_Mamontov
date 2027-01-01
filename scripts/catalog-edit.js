@@ -1,4 +1,3 @@
-import {observeTransientMessages} from "./motion.js";
 import {createCatalogService,describeError} from "./disease-runtime.js";
 const service=await createCatalogService();const form=document.querySelector("#editDiseaseForm");const status=document.querySelector("#editStatus");const id=new URLSearchParams(location.search).get("id")??"";const dialog=document.querySelector("#deleteDialog");let original=null;
 function message(value){status.textContent=value;}
@@ -10,5 +9,3 @@ form.querySelector("[data-open-delete]")?.addEventListener("click",()=>dialog.sh
 dialog.querySelector("[data-confirm-delete]")?.addEventListener("click",async()=>{const buttons=dialog.querySelectorAll("button");buttons.forEach(button=>button.disabled=true);form.setAttribute("aria-busy","true");message("Видалення позиції…");try{await service.deleteItem(id);if(!(location.hostname==="localhost"||location.hostname==="127.0.0.1"))sessionStorage.setItem("disease-mock-handoff",JSON.stringify(await service.getDiseases()));location.assign("classifications.html?notice="+encodeURIComponent("Позицію видалено"));}catch(error){console.error("Помилка DELETE:",error);message(describeError(error));}finally{buttons.forEach(button=>button.disabled=false);form.setAttribute("aria-busy","false");dialog.close();}});
 dialog.querySelector("[data-cancel-delete]")?.addEventListener("click",()=>dialog.close());
 
-// Observe status changes on the edit/delete screen; reduced-motion is handled centrally.
-observeTransientMessages();
