@@ -2,11 +2,11 @@
 const root=document.querySelector(".home-hero");if(!root)return;
 const lang=document.documentElement.lang.slice(0,2);
 const content={
-uk:{open:"Перейти до розділу",items:[
-["Головний біль та епілепсія","Мігрень, інші види головного болю та епілептичні розлади.","headache-epilepsy.html"],
-["Неврологічні симптоми","Запаморочення, порушення рівноваги та координації описані в довіднику симптомів.","symptoms.html"],
-["Неврологічні симптоми","Оніміння, поколювання та інші чутливі прояви — у тематичному довіднику.","symptoms.html"],
-["Нейродегенеративні захворювання","Пам’ять, увага та когнітивні зміни: перейдіть до тематичної групи.","neurodegenerative.html"]]},
+uk:{open:"Go to Section",items:[
+["Headache and epilepsy","Mags, other kinds of headaches and epileptic disorders.","headache-epilepsy.html"],
+["Non-natural symptoms","Poverty, equilibrium violations and coordination in the book of symptoms.","symptoms.html"],
+["Non-natural symptoms","Opium, education, and other sensitive occasions, in a theme textbook.","symptoms.html"],
+["Neurodegenerative disease.","Memory, attention and cognitive changes: go to the theme group.","neurodegenerative.html"]]},
 en:{open:"Explore this section",items:[
 ["Headache and epilepsy","Migraine, other headache disorders and epileptic conditions.","headache-epilepsy.html"],
 ["Neurological symptoms","Dizziness, balance and coordination changes are covered in the symptom guide.","symptoms.html"],

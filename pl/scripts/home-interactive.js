@@ -2,11 +2,11 @@
 const root=document.querySelector(".home-hero");if(!root)return;
 const lang=document.documentElement.lang.slice(0,2);
 const content={
-uk:{open:"Перейти до розділу",items:[
-["Головний біль та епілепсія","Мігрень, інші види головного болю та епілептичні розлади.","headache-epilepsy.html"],
-["Неврологічні симптоми","Запаморочення, порушення рівноваги та координації описані в довіднику симптомів.","symptoms.html"],
-["Неврологічні симптоми","Оніміння, поколювання та інші чутливі прояви — у тематичному довіднику.","symptoms.html"],
-["Нейродегенеративні захворювання","Пам’ять, увага та когнітивні зміни: перейдіть до тематичної групи.","neurodegenerative.html"]]},
+uk:{open:"Idź do sekcji.",items:[
+["Ból głowy i padaczka","Mags, inne rodzaje bólów głowy i zaburzeń padaczkowych.","headache-epilepsy.html"],
+["Objawy nienaturalne","Ubóstwo, naruszenia równowagi i koordynacja w księdze objawów.","symptoms.html"],
+["Objawy nienaturalne","Opium, edukacja i inne wrażliwe okazje, w podręczniku tematycznym.","symptoms.html"],
+["Choroba neurodegeneracyjna.","Pamięć, uwaga i zmiany poznawcze: przejdź do grupy tematycznej.","neurodegenerative.html"]]},
 en:{open:"Explore this section",items:[
 ["Headache and epilepsy","Migraine, other headache disorders and epileptic conditions.","headache-epilepsy.html"],
 ["Neurological symptoms","Dizziness, balance and coordination changes are covered in the symptom guide.","symptoms.html"],
