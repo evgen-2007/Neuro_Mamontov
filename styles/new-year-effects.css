@@ -1,7 +1,7 @@
 /* Realistic layered fir bough garland with wrapped lights and glossy ornaments. */
 .site-header.neuro-holiday-header {
   position: relative !important;
-  padding-top: 82px !important;
+  padding-top: 124px !important;
   overflow: visible !important;
 }
 .site-header .neuro-holiday-garland {
@@ -10,7 +10,7 @@
   top: 0;
   left: 50%;
   width: min(1120px, 98vw);
-  height: 84px;
+  height: 126px;
   transform: translateX(-50%);
   overflow: visible;
   pointer-events: none;
@@ -28,21 +28,32 @@
   stroke-width: 5;
   stroke-linecap: round;
 }
-.nh-pine-back .nh-twig {
+.nh-main-branch {
+  fill: none;
+  stroke: #54371f;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: .92;
+}
+.nh-fir-layer { filter: drop-shadow(0 2px 2px rgb(0 0 0 / 32%)); }
+.nh-bough-stem {
   fill: none;
   stroke: #76502b;
-  stroke-width: 2.8;
+  stroke-width: 3.2;
   stroke-linecap: round;
 }
-.nh-pine-back .nh-needles {
-  fill: none;
-  stroke: #176b3a;
-  stroke-width: 2.8;
-  stroke-linecap: round;
+.nh-needle {
+  stroke: #0a4328;
+  stroke-width: .45;
+  stroke-linejoin: round;
+  opacity: .98;
 }
-.nh-pine-back .nh-needles path:nth-child(3n) { stroke: #2d914e; }
-.nh-pine-back .nh-needles path:nth-child(3n + 1) { stroke: #0d512d; }
-.nh-pine-back .nh-needles path:nth-child(4n) { stroke-width: 3.4; }
+.nh-needle-deep { fill: #0b4328; }
+.nh-needle-forest { fill: #17643a; }
+.nh-needle-blue { fill: #164e39; }
+.nh-needle-bright { fill: #32834a; }
+.nh-needle:nth-child(3n) { filter: brightness(1.16); }
+.nh-needle:nth-child(4n) { opacity: .88; }
 .nh-wire {
   fill: none;
   stroke: #d5a64b;
@@ -136,10 +147,10 @@
   to { transform: translate3d(var(--drift), 110vh, 0); }
 }
 @media (max-width: 600px) {
-  .site-header.neuro-holiday-header { padding-top: 66px !important; }
+  .site-header.neuro-holiday-header { padding-top: 94px !important; }
   .site-header .neuro-holiday-garland {
     width: 100vw;
-    height: 69px;
+    height: 94px;
   }
   .nh-snowflakes { font-size: 18px; }
 }
