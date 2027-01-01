@@ -493,6 +493,16 @@
         @keyframes homeBrainFloat{50%{transform:translateY(-9px) rotate(4deg)}}@keyframes homeOrbit{to{transform:rotate(360deg)}}
         @media(max-width:700px){.home-navigator{grid-template-columns:1fr}.home-navigator-orbit{min-height:145px}.home-navigator-orbit b{width:82px;height:82px;font-size:2.6rem}.home-navigator-orbit span{width:125px;height:125px}.home-navigator-orbit i{width:100px;height:100px}.home-choice-list,.home-explore-grid{grid-template-columns:1fr}.home-choice{min-height:52px}}
         @media(prefers-reduced-motion:reduce){.home-navigator-orbit b,.home-navigator-orbit span,.home-navigator-orbit i{animation:none}.home-choice,.home-explore-card{transition:none}}
+
+/* Home hero visual and resource hub */
+.hero-banner.home-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);align-items:center;gap:1rem 2rem;padding:clamp(1.5rem,4vw,3rem);position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 82% 44%,rgba(59,130,246,.34),transparent 31%),linear-gradient(125deg,#101c3b 0%,#172e62 52%,#1d4ed8 100%);border:1px solid rgba(147,197,253,.3);box-shadow:0 18px 48px rgba(15,35,85,.22)}
+.home-hero-copy{min-width:0;position:relative;z-index:2}.home-hero .hero-badge{background:rgba(147,197,253,.16);color:#dbeafe;border-color:rgba(191,219,254,.3)}.home-hero h1{max-width:18ch;font-size:clamp(2rem,4vw,3.15rem);line-height:1.1;letter-spacing:-.035em;margin:.5rem 0 .9rem;color:#fff}.home-hero .hero-lead{max-width:66ch;color:#dbeafe;font-size:1.02rem;line-height:1.7}.home-hero .hero-actions{margin-bottom:1.15rem}.home-hero .hero-btn-primary{border-radius:999px;padding:.78rem 1.25rem}.home-hero .hero-btn-secondary{border-radius:999px;padding:.75rem 1.1rem}
+.home-quick-explorer{padding-top:1rem;border-top:1px solid rgba(191,219,254,.22)}.home-quick-label{display:block;margin-bottom:.65rem;color:#bfdbfe;font-size:.82rem;font-weight:750;letter-spacing:.04em}.home-quick-choices{display:flex;flex-wrap:wrap;gap:.5rem}.home-quick-choice{padding:.55rem .8rem;border:1px solid rgba(191,219,254,.35);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.84rem;font-weight:650;cursor:pointer;transition:background .2s ease,transform .2s ease,border-color .2s ease}.home-quick-choice:hover,.home-quick-choice[aria-pressed=true]{background:rgba(191,219,254,.23);border-color:#bfdbfe;transform:translateY(-2px)}.home-quick-result{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-top:.65rem;color:#dbeafe;font-size:.85rem;line-height:1.5}.home-quick-result strong{color:#fff}.home-quick-result a{color:#fff;font-weight:800;text-underline-offset:3px}
+.home-hero-visual{position:relative;display:grid;place-items:center;min-height:340px;isolation:isolate}.home-brain-core{position:relative;z-index:2;display:grid;place-items:center;width:clamp(130px,15vw,178px);height:clamp(130px,15vw,178px);border-radius:44% 56% 52% 48%;font-size:clamp(5rem,8vw,7rem);background:radial-gradient(circle at 35% 25%,#eff6ff,#bfdbfe 48%,#60a5fa);border:1px solid rgba(219,234,254,.9);box-shadow:0 18px 60px rgba(96,165,250,.38),inset 0 3px 18px rgba(255,255,255,.7);animation:homeBrainDrift 5s ease-in-out infinite}.home-brain-ring{position:absolute;width:220px;height:220px;border:1px solid rgba(191,219,254,.5);border-radius:50%;animation:homeRingSpin 22s linear infinite}.home-brain-ring.ring-b{width:290px;height:290px;border-style:dashed;opacity:.65;animation-direction:reverse}.home-brain-ring.ring-c{width:345px;height:185px;border-color:rgba(147,197,253,.32);transform:rotate(-28deg)}
+.home-brain-spark{position:absolute;z-index:3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(219,234,254,.5);background:rgba(15,35,75,.8);color:#bfdbfe;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:homeSparkPulse 3s ease-in-out infinite}.home-brain-spark.spark-a{top:15%;left:15%}.home-brain-spark.spark-b{top:22%;right:8%;animation-delay:.8s}.home-brain-spark.spark-c{bottom:13%;left:22%;animation-delay:1.5s}.home-orbit-link{position:absolute;z-index:4;display:grid;gap:0;padding:.55rem .8rem;border:1px solid rgba(219,234,254,.4);border-radius:12px;background:rgba(13,29,65,.88);color:#fff;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.2);backdrop-filter:blur(8px);transition:transform .2s ease,border-color .2s ease}.home-orbit-link:hover{transform:translateY(-4px) scale(1.03);border-color:#bfdbfe}.home-orbit-link strong{font-size:1.05rem}.home-orbit-link span{font-size:.7rem;color:#bfdbfe}.home-orbit-link.orbit-top{top:3%;left:2%}.home-orbit-link.orbit-right{right:0;top:48%}.home-orbit-link.orbit-bottom{bottom:2%;left:15%}
+.home-resource-hub{margin:2rem 0 2.2rem}.home-resource-heading{max-width:760px;margin-bottom:1.1rem}.home-resource-heading h2{margin:.3rem 0 .45rem;font-size:clamp(1.55rem,3vw,2.1rem)}.home-resource-heading p{color:var(--text-secondary);line-height:1.6}.home-resource-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem}.home-resource-card{display:flex;flex-direction:column;min-height:190px;padding:1.1rem;border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-surface);text-decoration:none;color:var(--text-primary);box-shadow:var(--shadow-sm);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.home-resource-card:hover{transform:translateY(-5px);border-color:var(--accent-primary);box-shadow:var(--shadow-md)}.home-resource-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:.75rem;border-radius:13px;background:var(--accent-soft);font-size:1.35rem}.home-resource-card strong{font-size:1rem;line-height:1.35}.home-resource-card p{margin:.45rem 0 .7rem;color:var(--text-secondary);font-size:.85rem;line-height:1.55}.home-resource-arrow{margin-top:auto;color:var(--accent-primary);font-size:.85rem;font-weight:800}
+@keyframes homeBrainDrift{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}@keyframes homeRingSpin{to{transform:rotate(360deg)}}@keyframes homeSparkPulse{50%{transform:scale(1.16);box-shadow:0 0 22px rgba(147,197,253,.35)}}@media(max-width:850px){.hero-banner.home-hero{grid-template-columns:1fr}.home-hero-visual{min-height:300px;grid-row:1}.home-hero h1{max-width:24ch}.home-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.home-hero-visual{min-height:250px}.home-brain-ring{width:185px;height:185px}.home-brain-ring.ring-b{width:245px;height:245px}.home-brain-ring.ring-c{width:285px;height:150px}.home-orbit-link{padding:.42rem .6rem}.home-orbit-link.orbit-top{left:0}.home-orbit-link.orbit-right{right:0}.home-resource-grid{grid-template-columns:1fr}.home-resource-card{min-height:0}.home-quick-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.home-quick-choice{min-height:44px}}@media(prefers-reduced-motion:reduce){.home-brain-core,.home-brain-ring,.home-brain-spark{animation:none}.home-quick-choice,.home-resource-card,.home-orbit-link{transition:none}}
+
 </style>
 </head>
 <body id="top">
@@ -507,39 +517,10 @@
 
     <!-- Основний вміст -->
     <main>
-        <section class="hero-banner" aria-labelledby="heroTitle">
-            <span class="hero-badge">International Classification of Diseases • Chapter 08 (ICD-11)</span>
-            <h1 id="heroTitle">NeuroGuide: Clinical Neurology Reference</h1>
-            <p class="hero-lead">
-                An educational clinical catalogue structured according to ICD-11. The site provides groups of neurological disorders, a complete classification table, analytics, and a selection of useful literature that you can choose and download.
-            </p>
-
-            <div class="hero-actions">
-                <a href="icd11-table.html" class="hero-btn-primary">📋 Full ICD-11 table →</a>
-                <a href="./news.html" class="hero-btn-secondary">📰 News →</a>
-                <a href="./about.html" class="hero-btn-secondary">XMP About and Statistics</a>
-                <a href="contacts.html" class="hero-btn-secondary">Contact</a>
-            </div>
-
-            <div class="hero-highlights">
-                <div class="hero-highlight-item">
-                    <strong>ICD-11 standard</strong>
-                    <span>Organisation by current codes and clinical groups</span>
-                </div>
-                <div class="hero-highlight-item">
-                    <strong>Complete ICD-11 table</strong>
-                    <span>A consolidated list of neurological conditions with search and chapter filters</span>
-                </div>
-                <div class="hero-highlight-item">
-                    <strong>Dedicated catalogue</strong>
-                    <span>6 groups of disease gathered in the "Classic" page</span>
-                </div>
-                <div class="hero-highlight-item">
-                    <strong>📚 Useful literature</strong>
-                    <span>Educational files available on the site, with the option to select several items for download</span>
-                </div>
-            </div>
-        </section>
+        <section class="hero-banner home-hero" aria-labelledby="heroTitle"><div class="home-hero-copy"><span class="hero-badge">NEUROLOGY · CLINICAL REFERENCE · ICD-11</span><h1 id="heroTitle">NeuroGuide — explore the nervous system in depth</h1><p class="hero-lead">An educational space for exploring neurological symptoms, conditions and their classification. Search by symptom or code, compare clinical groups and discover learning resources.</p><div class="hero-actions"><a href="symptoms.html" class="hero-btn-primary">Explore symptoms →</a><a href="classifications.html" class="hero-btn-secondary">Browse classifications</a><a href="catalog.html" class="hero-btn-secondary">Disease catalogue</a></div><div class="home-quick-explorer"><span class="home-quick-label">Where would you like to start?</span><div class="home-quick-choices"><button type="button" class="home-quick-choice" data-home-choice="0" aria-pressed="false">Headache</button>
+<button type="button" class="home-quick-choice" data-home-choice="1" aria-pressed="false">Dizziness</button>
+<button type="button" class="home-quick-choice" data-home-choice="2" aria-pressed="false">Numbness</button>
+<button type="button" class="home-quick-choice" data-home-choice="3" aria-pressed="false">Memory</button></div><div class="home-quick-result" aria-live="polite"><span data-home-quick-result>Choose a symptom and we’ll suggest where to start.</span><a data-home-quick-link href="symptoms.html" hidden>→</a></div></div></div><div class="home-hero-visual" aria-hidden="true"><div class="home-brain-ring ring-a"></div><div class="home-brain-ring ring-b"></div><div class="home-brain-ring ring-c"></div><span class="home-brain-spark spark-a">✦</span><span class="home-brain-spark spark-b">⌁</span><span class="home-brain-spark spark-c">◎</span><div class="home-brain-core">🧠</div><a class="home-orbit-link orbit-top" href="symptoms.html"><strong>18</strong><span>symptoms</span></a><a class="home-orbit-link orbit-right" href="classifications.html"><strong>6</strong><span>groups</span></a><a class="home-orbit-link orbit-bottom" href="icd11-table.html"><strong>ICD-11</strong><span>classification</span></a></div></section>
 
         <section class="home-overview" aria-label="Reference overview">
             <div class="home-search-panel">
@@ -586,22 +567,14 @@
             </div>
         </section>
 
-        <section class="home-interactive" aria-labelledby="homeNavigatorTitle">
- <div class="home-interactive-heading"><span class="home-eyebrow">Interactive navigator</span><h2 id="homeNavigatorTitle">Where would you like to start?</h2><p>Choose a feature you want to explore. The navigator points you to a relevant reference section for further reading — it is not a diagnostic tool.</p></div>
- <div class="home-navigator">
-  <div class="home-navigator-orbit" aria-hidden="true"><span>✦</span><i></i><b>🧠</b></div>
-  <div class="home-navigator-content"><div class="home-choice-list"><button type="button" class="home-choice" data-home-choice="head" aria-pressed="false">Headache</button>
-<button type="button" class="home-choice" data-home-choice="move" aria-pressed="false">Dizziness or movement problems</button>
-<button type="button" class="home-choice" data-home-choice="feel" aria-pressed="false">Numbness or tingling</button>
-<button type="button" class="home-choice" data-home-choice="memory" aria-pressed="false">Memory and concentration</button></div>
-   <div class="home-result" aria-live="polite"><span class="home-result-kicker">Suggested section</span><h3 data-home-result-title>Suggested section</h3><p data-home-result-text>Choose one of the options above to see a relevant topic.</p><a data-home-result-link href="symptoms.html">Explore section →</a></div>
-  </div>
- </div>
- <div class="home-section-heading"><span class="home-eyebrow">Interactive navigator</span><h2>Explore the guide in a new way</h2></div>
- <div class="home-explore-grid"><article class="home-explore-card"><span aria-hidden="true">🧭</span><h3>A guided route</h3><p>Start with a symptom, then continue to the relevant classification.</p></article>
-<article class="home-explore-card"><span aria-hidden="true">🧠</span><h3>Clear structure</h3><p>Six main groups make it easier to navigate the reference.</p></article>
-<article class="home-explore-card"><span aria-hidden="true">📚</span><h3>Learning resources</h3><p>Build your knowledge with literature and scientific updates.</p></article></div>
- </section>
+        <section class="home-resource-hub" aria-labelledby="homeResourceTitle"><div class="home-resource-heading"><span class="home-eyebrow">EXPLORE THE REFERENCE</span><h2 id="homeResourceTitle">Everything you need, in one place</h2><p>Choose the format that helps you find information quickly or deepen your knowledge.</p></div><div class="home-resource-grid"><a class="home-resource-card" href="symptoms.html"><span class="home-resource-icon" aria-hidden="true">🧠</span><strong>Neurological symptoms</strong><p>18 symptoms with explanations, categories, search and filters.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="classifications.html"><span class="home-resource-icon" aria-hidden="true">🗂️</span><strong>Disease classifications</strong><p>Six main clinical groups of neurological conditions.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="catalog.html"><span class="home-resource-icon" aria-hidden="true">📚</span><strong>Disease catalogue</strong><p>A compact list of clinical entries with search and sorting.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="icd11-table.html"><span class="home-resource-icon" aria-hidden="true">🔎</span><strong>Complete ICD-11 table</strong><p>Search by code, name and classification rubric.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="news.html"><span class="home-resource-icon" aria-hidden="true">📰</span><strong>Scientific news</strong><p>Neurology research publications and clinical updates.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="literature.html"><span class="home-resource-icon" aria-hidden="true">📖</span><strong>Useful literature</strong><p>Learning resources with file selection and download options.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="about.html"><span class="home-resource-icon" aria-hidden="true">📊</span><strong>About and statistics</strong><p>The guide’s purpose, structure and analytical information.</p><span class="home-resource-arrow">Explore →</span></a>
+<a class="home-resource-card" href="contacts.html"><span class="home-resource-icon" aria-hidden="true">✉️</span><strong>Contact</strong><p>Feedback and ways to get in touch with the team.</p><span class="home-resource-arrow">Explore →</span></a></div></section>
 
         <!-- Стрічка реальних неврологічних новин з автоматичним перегортанням -->
         <!-- Останні наукові новини неврології: джерела — JAMA Neurology та WashU Medicine -->
