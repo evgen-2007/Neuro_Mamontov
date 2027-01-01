@@ -98,14 +98,16 @@ try {
   await transitionPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await transitionPage.locator("#diseaseList .card").first().waitFor();
   await transitionPage.evaluate(() => {
-    for (const el of document.querySelectorAll("#diseaseList > .card, #diseaseList img")) {
-      el.style.setProperty("view-transition-name", "none", "important");
-    }
     const native = document.startViewTransition?.bind(document);
     window.__withoutNames = 0;
     if (native) document.startViewTransition = callback => {
       window.__withoutNames += 1;
-      return native(callback);
+      return native(() => {
+        callback();
+        for (const el of document.querySelectorAll("#diseaseList > .card, #diseaseList img")) {
+          el.style.setProperty("view-transition-name", "none", "important");
+        }
+      });
     };
   });
   await transitionPage.locator("#catalogSort").selectOption("title-desc");
