@@ -11,6 +11,10 @@ function fillForm(){for(const [name,value] of Object.entries(query)){const field
 function createCard(item,index){
  const card=document.createElement("article");card.className="card";
  card.style.setProperty("--stagger-index",String(Math.min(index,10)));
+ const step=getComputedStyle(document.documentElement).getPropertyValue("--motion-stagger-step").trim()||"0ms";
+ const amount=Number.parseFloat(step)||0;const unit=step.endsWith("ms")?"ms":"s";
+ card.style.setProperty("--stagger-delay",String(Math.min(index,10)*amount)+unit);
+ card.classList.add("motion-ready");
  card.style.viewTransitionName="match-element";
  const link=document.createElement("a");link.href="details.html?id="+encodeURIComponent(String(item.id));
  const image=document.createElement("img");image.src="Asset/1_img.jpg";image.alt="";image.width=640;image.height=360;image.loading=index===0?"eager":"lazy";image.decoding="async";image.setAttribute("aria-hidden","true");setTransitionName(image,item.id);
