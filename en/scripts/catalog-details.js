@@ -1,4 +1,5 @@
 import {createCatalogService,describeError} from "./disease-runtime.js";
+import {setTransitionName} from "./motion.js";
 
 const params=new URLSearchParams(location.search);
 const id=params.get("id")??"";
@@ -39,6 +40,8 @@ function renderDiseaseStructuredData(item){
   script.textContent=JSON.stringify(createDiseaseJsonLd(item));
 }
 function renderItem(item){
+  const heroImage=document.querySelector('.detail-picture img');
+  if(heroImage) setTransitionName(heroImage,item.id);
   titleElement.textContent=item.title;
   descriptionElement.textContent=String(item.rawText??item.text??"");
   codeElement.textContent="ICD-11 code: "+String(item.code??"");
