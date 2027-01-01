@@ -47,3 +47,56 @@ body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-s
 @media (prefers-reduced-motion: reduce) {
   .rest-skeleton::after { animation: none; translate: 0 0; opacity: 0; }
 }
+
+.rest-catalog-toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  align-items: end;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+.rest-catalog-search-field, .rest-catalog-select-field { min-width: 0; }
+.rest-catalog-panel .rest-catalog-toolbar label {
+  display: block;
+  margin-bottom: .4rem;
+  font-weight: 650;
+}
+.rest-catalog-panel .rest-catalog-toolbar input,
+.rest-catalog-panel .rest-catalog-toolbar select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: .65rem .8rem;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+.rest-catalog-panel .rest-catalog-toolbar button {
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #1e40af;
+  border-radius: 8px;
+  background: #1e40af;
+  color: #fff;
+  font: inherit;
+}
+#catalogPagination { margin-top: 1.25rem; }
+#catalogPagination nav { display: flex; flex-wrap: wrap; gap: .45rem; }
+#catalogPagination a {
+  display: inline-grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  color: #1e40af;
+  text-decoration: none;
+}
+#catalogPagination a[aria-current="page"] {
+  background: #1e40af;
+  color: #fff;
+  border-color: #1e40af;
+  font-weight: 700;
+}
