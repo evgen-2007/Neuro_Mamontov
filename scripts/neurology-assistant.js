@@ -97,9 +97,11 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 }));
 const panel=document.querySelectorAll('.na-panel')[1];
 const actions=panel&&panel.querySelector('.na-actions');
+let fields=[];
+let stepIndex=0;
+let stepBack=null,stepNext=null,stepProgress=null;
 if(panel&&actions){
  panel.querySelectorAll('fieldset').forEach(field=>field.remove());
- const fields=[];
  function addChoiceField(key,type,label,options){
   const fs=document.createElement('fieldset');fs.className='na-field na-question';
   const legend=document.createElement('legend');legend.textContent=label;fs.appendChild(legend);
@@ -131,8 +133,36 @@ if(panel&&actions){
   const ends=document.createElement('div');ends.className='na-severity-ends';
   const low=document.createElement('span');low.textContent=severity.low;
   const high=document.createElement('span');high.textContent=severity.high;
-  ends.append(low,high);wrap.append(range,value,ends);fs.appendChild(wrap);panel.insertBefore(fs,actions);
+  ends.append(low,high);wrap.append(range,value,ends);fs.appendChild(wrap);panel.insertBefore(fs,actions);fields.push(fs);
  }
+ const stepNav=document.createElement('div');stepNav.className='na-step-nav';
+ stepBack=document.createElement('button');stepBack.type='button';stepBack.className='na-step-back';
+ stepNext=document.createElement('button');stepNext.type='button';stepNext.className='na-step-next';
+ stepProgress=document.createElement('span');stepProgress.className='na-step-progress';stepProgress.setAttribute('aria-live','polite');
+ stepNav.append(stepBack,stepProgress,stepNext);panel.insertBefore(stepNav,actions);
+ const submit=document.getElementById('naSubmit');
+ const clear=document.getElementById('naClear');
+ stepBack.textContent=L==='en'?'Back':L==='pl'?'Wstecz':'Назад';
+ stepNext.textContent=L==='en'?'Next':L==='pl'?'Dalej':'Далі';
+ submit.textContent=d.show;
+ function renderStep(index){
+  stepIndex=Math.max(0,Math.min(index,fields.length-1));
+  fields.forEach((field,i)=>{field.hidden=i!==stepIndex;});
+  stepBack.hidden=stepIndex===0;
+  stepNext.hidden=stepIndex===fields.length-1;
+  submit.hidden=stepIndex!==fields.length-1;
+  stepProgress.textContent=(L==='en'?'Question ':L==='pl'?'Pytanie ':'Питання ')+(stepIndex+1)+' / '+fields.length;
+  error.textContent='';
+ }
+ stepBack.addEventListener('click',()=>renderStep(stepIndex-1));
+ stepNext.addEventListener('click',()=>{
+  if(stepIndex===0){
+   if(selected<0||!checked('symptoms').length){error.textContent=d.empty;return;}
+  }
+  renderStep(stepIndex+1);
+  if(matchMedia('(max-width: 700px)').matches)panel.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ });
+ renderStep(0);
 }
 function checked(key){return [...document.querySelectorAll('input[name="'+key+'"]:checked')].map(x=>Number(x.value));}
 function selectedOption(key,options){const input=document.querySelector('input[name="'+key+'"]:checked');return input?options[Number(input.value)]:'';}
