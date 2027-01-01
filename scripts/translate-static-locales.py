@@ -257,7 +257,6 @@ def apply_quality_fixes(path, target):
         replacements.update({
             "Classic neurologic disease (ICD-11)": "Neurological disease classifications (ICD-11)",
             "Ichemic stroke (heart heart infarction)": "Ischaemic stroke (cerebral infarction)",
-            "Ichemic stroke (heart heart infarction)": "Ischaemic stroke (cerebral infarction)",
         })
     else:
         replacements.update({
