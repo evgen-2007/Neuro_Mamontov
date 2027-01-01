@@ -481,7 +481,19 @@
             .home-category-card,.home-search-form input,.home-search-form button { transition:none !important; }
         }
 
-    </style>
+    
+        /* Interactive homepage navigator */
+        .home-interactive{margin:2rem 0 2.2rem;padding:clamp(1.2rem,3vw,2rem);border:1px solid var(--border-subtle);border-radius:20px;background:linear-gradient(145deg,var(--bg-surface),var(--bg-elevated));box-shadow:var(--shadow-sm)}
+        .home-interactive-heading{max-width:800px;margin-bottom:1.25rem}.home-interactive-heading h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:.2rem 0 .55rem}.home-interactive-heading p{line-height:1.65}
+        .home-navigator{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr);gap:1.2rem;align-items:center;padding:1.1rem;border-radius:16px;background:var(--bg-muted);border:1px solid var(--border-subtle)}
+        .home-navigator-orbit{position:relative;display:grid;place-items:center;min-height:190px}.home-navigator-orbit b{display:grid;place-items:center;width:108px;height:108px;border-radius:50%;font-size:3.4rem;background:radial-gradient(circle,#dbeafe,#93c5fd);box-shadow:0 0 0 12px rgba(37,99,235,.08),0 0 0 26px rgba(37,99,235,.045);animation:homeBrainFloat 4s ease-in-out infinite}.home-navigator-orbit span,.home-navigator-orbit i{position:absolute;width:160px;height:160px;border:1px dashed var(--accent-primary);border-radius:50%;opacity:.35;animation:homeOrbit 16s linear infinite}.home-navigator-orbit span{display:grid;place-items:start center;font-size:1.2rem;color:var(--accent-primary)}.home-navigator-orbit i{width:125px;height:125px;animation-direction:reverse}
+        .home-choice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.home-choice{min-height:58px;padding:.8rem 1rem;text-align:left;border:1px solid var(--border-subtle);border-radius:12px;background:var(--bg-surface);color:var(--text-primary);font:inherit;font-weight:650;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}.home-choice:hover{transform:translateY(-3px);border-color:var(--accent-primary);box-shadow:var(--shadow-md)}.home-choice[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-primary);color:var(--accent-primary-hover);box-shadow:inset 0 0 0 1px var(--accent-primary)}
+        .home-result{margin-top:.8rem;padding:1rem 1.1rem;border-left:4px solid var(--accent-primary);border-radius:0 12px 12px 0;background:var(--bg-surface)}.home-result-kicker{font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-primary)}.home-result h3{margin:.25rem 0;font-size:1.05rem}.home-result p{margin:0 0 .55rem}.home-result a{font-weight:750;text-decoration:none}
+        .home-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.home-explore-card{padding:1.05rem;border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.home-explore-card:hover{transform:translateY(-4px);border-color:var(--accent-primary);box-shadow:var(--shadow-md)}.home-explore-card>span{font-size:1.7rem}.home-explore-card h3{margin:.5rem 0 .3rem;font-size:1rem}.home-explore-card p{font-size:.9rem;line-height:1.55}
+        @keyframes homeBrainFloat{50%{transform:translateY(-9px) rotate(4deg)}}@keyframes homeOrbit{to{transform:rotate(360deg)}}
+        @media(max-width:700px){.home-navigator{grid-template-columns:1fr}.home-navigator-orbit{min-height:145px}.home-navigator-orbit b{width:82px;height:82px;font-size:2.6rem}.home-navigator-orbit span{width:125px;height:125px}.home-navigator-orbit i{width:100px;height:100px}.home-choice-list,.home-explore-grid{grid-template-columns:1fr}.home-choice{min-height:52px}}
+        @media(prefers-reduced-motion:reduce){.home-navigator-orbit b,.home-navigator-orbit span,.home-navigator-orbit i{animation:none}.home-choice,.home-explore-card{transition:none}}
+</style>
 </head>
 <body id="top">
 
@@ -573,6 +585,23 @@
                 <p class="home-education-note"><strong>Ważne:</strong> materiały mają charakter edukacyjny i informacyjny, nie zastępują konsultacji lekarskiej i nie służą do samodzielnego diagnozowania. W celu oficjalnego kodowania sprawdzaj zasady i uwagi w przeglądarce WHO ICD-11.</p>
             </div>
         </section>
+
+        <section class="home-interactive" aria-labelledby="homeNavigatorTitle">
+ <div class="home-interactive-heading"><span class="home-eyebrow">Interaktywny przewodnik</span><h2 id="homeNavigatorTitle">Od czego chcesz zacząć?</h2><p>Wybierz objaw, który chcesz poznać. Przewodnik wskaże odpowiedni dział informacyjny — nie jest to narzędzie diagnostyczne.</p></div>
+ <div class="home-navigator">
+  <div class="home-navigator-orbit" aria-hidden="true"><span>✦</span><i></i><b>🧠</b></div>
+  <div class="home-navigator-content"><div class="home-choice-list"><button type="button" class="home-choice" data-home-choice="head" aria-pressed="false">Ból głowy</button>
+<button type="button" class="home-choice" data-home-choice="move" aria-pressed="false">Zawroty głowy lub problemy z ruchem</button>
+<button type="button" class="home-choice" data-home-choice="feel" aria-pressed="false">Drętwienie lub mrowienie</button>
+<button type="button" class="home-choice" data-home-choice="memory" aria-pressed="false">Pamięć i koncentracja</button></div>
+   <div class="home-result" aria-live="polite"><span class="home-result-kicker">Polecany dział</span><h3 data-home-result-title>Polecany dział</h3><p data-home-result-text>Wybierz jedną z opcji powyżej, aby zobaczyć odpowiedni temat.</p><a data-home-result-link href="symptoms.html">Otwórz dział →</a></div>
+  </div>
+ </div>
+ <div class="home-section-heading"><span class="home-eyebrow">Interaktywny przewodnik</span><h2>Poznaj poradnik w nowy sposób</h2></div>
+ <div class="home-explore-grid"><article class="home-explore-card"><span aria-hidden="true">🧭</span><h3>Szybka ścieżka</h3><p>Zacznij od objawu, a następnie przejdź do odpowiedniej klasyfikacji.</p></article>
+<article class="home-explore-card"><span aria-hidden="true">🧠</span><h3>Przejrzysta struktura</h3><p>Sześć głównych grup ułatwia poruszanie się po materiałach.</p></article>
+<article class="home-explore-card"><span aria-hidden="true">📚</span><h3>Materiały edukacyjne</h3><p>Poszerzaj wiedzę dzięki literaturze i aktualnościom naukowym.</p></article></div>
+ </section>
 
         <!-- Стрічка реальних неврологічних новин з автоматичним перегортанням -->
         <!-- Останні наукові новини неврології: джерела — JAMA Neurology та WashU Medicine -->
@@ -690,5 +719,6 @@
     <script src="scripts/theme.js"></script>
     <script src="scripts/news-feed.js" defer></script>
 <script src="scripts/language-switcher.js"></script>
+    <script src="scripts/home-interactive.js" defer></script>
 </body>
 </html>
