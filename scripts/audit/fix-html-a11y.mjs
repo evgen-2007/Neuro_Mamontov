@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ignored = new Set([".git", "node_modules", "build", "dist", "coverage"]);
+// Idempotent normalizer for every published language and disease page.\nconst ignored = new Set([".git", "node_modules", "build", "dist", "coverage"]);
 const changed = [];
 
 function visit(directory) {
