@@ -2,15 +2,9 @@
   'use strict';
 
   const flags = {
-    uk: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" rx="7" fill="#fff"/><clipPath id="c"><rect width="60" height="40" rx="7"/></clipPath><g clip-path="url(#c)"><rect width="60" height="20" fill="#0057b8"/><rect y="20" width="60" height="20" fill="#ffd700"/></g><rect x="1" y="1" width="58" height="38" rx="6" fill="none" stroke="#fff" stroke-width="2"/></svg>',
-    en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><defs><clipPath id="c"><rect width="60" height="40" rx="7"/></clipPath></defs><g clip-path="url(#c)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="10"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="16"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/></g><rect x="1" y="1" width="58" height="38" rx="6" fill="none" stroke="#fff" stroke-width="2"/></svg>',
-    pl: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><rect width="60" height="40" rx="7" fill="#fff"/><path d="M0 20H60V40H0Z" fill="#dc143c"/><rect x="1" y="1" width="58" height="38" rx="6" fill="none" stroke="#fff" stroke-width="2"/></svg>'
-  };
-
-  const labels = {
-    uk: ['uk', 'ua', 'українська', 'український', 'ukrainian', 'ukraiński', 'ukrainski'],
-    en: ['en', 'english', 'англійська', 'английский'],
-    pl: ['pl', 'polski', 'polish', 'польська', 'польский']
+    uk: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><defs><clipPath id="uk-clip"><rect width="60" height="40" rx="7"/></clipPath></defs><g clip-path="url(#uk-clip)"><rect width="60" height="20" fill="#0057b8"/><rect y="20" width="60" height="20" fill="#ffd700"/></g></svg>',
+    en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><defs><clipPath id="en-clip"><rect width="60" height="40" rx="7"/></clipPath></defs><g clip-path="url(#en-clip)"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="10"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="4"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="16"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="8"/></g></svg>',
+    pl: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40"><defs><clipPath id="pl-clip"><rect width="60" height="40" rx="7"/></clipPath></defs><g clip-path="url(#pl-clip)"><rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#dc143c"/></g></svg>'
   };
 
   function localeFromPath(pathname) {
@@ -23,8 +17,7 @@
   function projectBase(pathname) {
     const parts = pathname.split('/').filter(Boolean);
     const repoIndex = parts.lastIndexOf('Neuro_Mamontov');
-    if (repoIndex >= 0) return '/' + parts.slice(0, repoIndex + 1).join('/') + '/';
-    return '/';
+    return repoIndex >= 0 ? '/' + parts.slice(0, repoIndex + 1).join('/') + '/' : '/';
   }
 
   function relativePage(pathname) {
@@ -35,14 +28,19 @@
     return relative.join('/') || 'index.html';
   }
 
-  function identifyLanguage(button) {
-    const flag = button.querySelector('[data-flag-code], img, span[aria-hidden="true"]');
-    const explicit = flag && (flag.getAttribute('data-flag-code') || flag.getAttribute('alt') || flag.textContent || '');
-    const content = (String(explicit) + ' ' + (button.getAttribute('aria-label') || '') + ' ' + button.textContent).toLowerCase();
-    if (content.includes('🇺🇦') || content.includes('ukrain') || content.includes('україн') || content.includes('ukrai')) return 'uk';
-    if (content.includes('🇬🇧') || content.includes('english') || content.includes('англій')) return 'en';
-    if (content.includes('🇵🇱') || content.includes('polski') || content.includes('polish') || content.includes('поль')) return 'pl';
-    const code = button.getAttribute('data-translate-lang');
+  function languageFor(button) {
+    const text = [
+      button.getAttribute('data-locale') || '',
+      button.getAttribute('aria-label') || '',
+      button.textContent || '',
+      button.querySelector('img')?.alt || ''
+    ].join(' ').toLowerCase();
+
+    if (/🇺🇦|ukrain|ukraiń|україн|украин/.test(text)) return 'uk';
+    if (/🇬🇧|english|англій|англий/.test(text)) return 'en';
+    if (/🇵🇱|polski|polish|польськ|польск/.test(text)) return 'pl';
+
+    const code = button.getAttribute('data-translate-lang') || button.getAttribute('data-language-option');
     return ['uk', 'en', 'pl'].includes(code) ? code : null;
   }
 
@@ -57,44 +55,48 @@
     return image;
   }
 
-  function decorateFlags(currentLanguage) {
+  function decorate(language) {
     document.querySelectorAll('[data-current-flag]').forEach(element => {
-      element.replaceChildren(sticker(currentLanguage));
+      element.replaceChildren(sticker(language));
       element.setAttribute('aria-hidden', 'true');
     });
-    document.querySelectorAll('.language-options [data-translate-lang], [data-language-option]').forEach(button => {
-      const language = identifyLanguage(button);
-      if (!language) return;
-      button.dataset.translateLang = language;
-      button.replaceChildren(sticker(language), document.createTextNode(
-        language === 'uk' ? 'Українська' : language === 'en' ? 'English' : 'Polski'
-      ));
-      button.setAttribute('aria-pressed', String(language === currentLanguage));
+
+    document.querySelectorAll('.language-options button, [data-language-option]').forEach(button => {
+      const code = languageFor(button);
+      if (!code) return;
+      button.dataset.translateLang = code;
+      button.dataset.locale = code;
+      button.setAttribute('aria-label', code === 'uk' ? 'Українська' : code === 'en' ? 'English' : 'Polski');
+      button.replaceChildren(
+        sticker(code),
+        document.createTextNode(code === 'uk' ? 'Українська' : code === 'en' ? 'English' : 'Polski')
+      );
+      button.setAttribute('aria-pressed', String(code === language));
     });
   }
 
   function navigate(language) {
-    const base = projectBase(location.pathname);
-    const page = relativePage(location.pathname);
+    const base = projectBase(window.location.pathname);
+    const page = relativePage(window.location.pathname);
     const prefix = language === 'uk' ? '' : language + '/';
-    try { localStorage.setItem('neuro_guide_language', language); } catch (_) {}
-    location.assign(base + prefix + page + location.search + location.hash);
+    const destination = base + prefix + page + window.location.search + window.location.hash;
+    window.location.href = destination;
   }
 
   function init() {
-    const language = localeFromPath(location.pathname);
+    const language = localeFromPath(window.location.pathname);
     document.documentElement.lang = language;
-    decorateFlags(language);
+    decorate(language);
 
     document.addEventListener('click', function (event) {
       const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
       const button = target && target.closest('.language-options button, [data-language-option]');
       if (!button) return;
-      const nextLanguage = identifyLanguage(button);
-      if (!nextLanguage) return;
+      const next = languageFor(button);
+      if (!next) return;
       event.preventDefault();
-      event.stopPropagation();
-      navigate(nextLanguage);
+      event.stopImmediatePropagation();
+      navigate(next);
     }, true);
   }
 
