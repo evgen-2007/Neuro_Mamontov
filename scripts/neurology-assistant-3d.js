@@ -170,8 +170,12 @@
         if (object.isMesh) {
           if (object.geometry) object.geometry.dispose();
           const materials = Array.isArray(object.material) ? object.material : [object.material];
-          materials.forEach(material => {
-            if (material && material.userData && material.userData.naHighlightMaterial) material.userData.naHighlightMaterial.dispose();
+          materials.forEach(material => material && material.dispose && material.dispose());
+          const source = object.userData.naSourceMaterial;
+          (Array.isArray(source) ? source : [source]).forEach(material => material && material.dispose && material.dispose());
+          const highlight = object.userData.naHighlightMaterial;
+          (Array.isArray(highlight) ? highlight : [highlight]).forEach(material => {
+            if (material && material !== object.material && material.dispose) material.dispose();
           });
         }
       });
@@ -266,6 +270,7 @@
           object.frustumCulled = true;
           object.userData.naRegion = regionForMesh(object);
           const base = object.material;
+          object.userData.naSourceMaterial = base;
           object.userData.naOriginalMaterial = base;
           const highlight = Array.isArray(base) ? base.map(material => {
             const clone = material.clone();
@@ -285,13 +290,13 @@
           }
           object.userData.naHighlightMaterial = highlight;
           if (object.name === 'skin') {
-            const skinMaterials = Array.isArray(base) ? base : [base];
-            skinMaterials.forEach(material => {
-              material = material.clone();
-              material.transparent = true;
-              material.opacity = 0.26;
-              material.depthWrite = false;
-              material.side = THREE.DoubleSide;
+            const skinMaterials = (Array.isArray(base) ? base : [base]).map(material => {
+              const translucent = material.clone();
+              translucent.transparent = true;
+              translucent.opacity = 0.26;
+              translucent.depthWrite = false;
+              translucent.side = THREE.DoubleSide;
+              return translucent;
             });
             object.material = Array.isArray(base) ? skinMaterials : skinMaterials[0];
             object.userData.naOriginalMaterial = object.material;
@@ -311,7 +316,8 @@
         const errorMessage = document.createElement('div');
         errorMessage.className = 'na-3d-status is-error';
         errorMessage.textContent = copy.failed;
-        host.replaceChildren(errorMessage);
+        stage.appendChild(errorMessage);
+        window.setTimeout(() => errorMessage.remove(), 9000);
       } finally {
         loading.remove();
       }
