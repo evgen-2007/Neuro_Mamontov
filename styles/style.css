@@ -2146,12 +2146,13 @@ html, html body {
     to { opacity: 1; translate: 0 0; }
   }
 
-  .catalog-grid > .card,
-  #diseaseList > .card,
-  .related-items > .card {
+  .catalog-grid > .card.motion-ready,
+  #diseaseList > .card.motion-ready,
+  .rest-catalog-grid > .card.motion-ready,
+  .related-items > .card.motion-ready {
     view-transition-name: match-element;
     animation: catalog-card-enter var(--motion-duration-normal) var(--motion-ease-emphasized) both;
-    animation-delay: calc(var(--motion-stagger-step) * var(--stagger-index, 0));
+    animation-delay: var(--stagger-delay, var(--motion-duration-instant));
   }
 
 
