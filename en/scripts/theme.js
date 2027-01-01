@@ -515,6 +515,8 @@ color: # 172554! important;
 })();
 
 
-// Load shared motion feedback on every page that uses the theme controller.
-const motionScript = document.currentScript?.src ? new URL("motion.js", document.currentScript.src).href : null;
-if (motionScript) import(motionScript).catch(error => console.warn("Motion module unavailable:", error));
+// Load shared motion feedback without creating global lexical bindings.
+(function loadSharedMotionModule() {
+    const scriptUrl = document.currentScript?.src ? new URL("motion.js", document.currentScript.src).href : null;
+    if (scriptUrl) import(scriptUrl).catch(error => console.warn("Motion module unavailable:", error));
+})();
