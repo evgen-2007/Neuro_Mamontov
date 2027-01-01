@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [css, motion, catalog, details, edit, html, page, restPages, sw, enSw, plSw, enCss, plCss, enMotion, plMotion, sitemap, classifications] = await Promise.all([
+const [css, motion, catalog, details, edit, html, page, runtime, restPages, sw, enSw, plSw, enCss, plCss, enMotion, plMotion, sitemap, classifications] = await Promise.all([
   readFile(new URL("../styles/style.css", import.meta.url), "utf8"),
   readFile(new URL("../scripts/motion.js", import.meta.url), "utf8"),
   readFile(new URL("../scripts/catalog-page.js", import.meta.url), "utf8"),
@@ -9,6 +9,7 @@ const [css, motion, catalog, details, edit, html, page, restPages, sw, enSw, plS
   readFile(new URL("../scripts/catalog-edit.js", import.meta.url), "utf8"),
   readFile(new URL("../edit-item.html", import.meta.url), "utf8"),
   readFile(new URL("../catalog.html", import.meta.url), "utf8"),
+  readFile(new URL("../scripts/disease-runtime.js", import.meta.url), "utf8"),
   readFile(new URL("../scripts/rest-pages.js", import.meta.url), "utf8"),
   readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
   readFile(new URL("../en/service-worker.js", import.meta.url), "utf8"),
@@ -36,9 +37,10 @@ const checks = [
   ["popover transition", /:popover-open/.test(css)],
   ["transient message observer can replay updated messages", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations\.get\(element\)\?\.cancel/.test(motion) && /observeTransientMessages/.test(motion) && !/observeTransientMessages/.test(edit)],
   ["full catalogue wires filter, sort and pagination", /id="catalogFilters"/.test(page) && /name="sort"/.test(page) && /id="catalogPagination"/.test(page) && /scripts\/catalog-page\.js/.test(page)],
+  ["main group and subcategory filters work together", /name="group"/.test(page) && /query\.group/.test(runtime) && /item\.sectionUrl===query\.group/.test(runtime) && /group:groups\.includes\(group\)/.test(catalog)],
   ["View Transitions support and reduced-motion guard", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /updateWithTransition/.test(catalog)],
   ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")],
-  ["offline caches invalidated for all locales", /neuro-guide-offline-v24/.test(sw) && /neuro-guide-offline-v18/.test(enSw) && /neuro-guide-offline-v15/.test(plSw) && /\.\/catalog\.html/.test(sw)],
+  ["offline caches invalidated for all locales", /neuro-guide-offline-v25/.test(sw) && /neuro-guide-offline-v19/.test(enSw) && /neuro-guide-offline-v16/.test(plSw) && /\.\/catalog\.html/.test(sw)],
   ["motion runtime and reduced-motion skeletons match in EN/PL", enMotion.includes("findMessage") && plMotion.includes("findMessage") && /--motion-skeleton-duration:\s*0ms/.test(enCss) && /--motion-skeleton-duration:\s*0ms/.test(plCss)],
   ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)],
   ["skeleton shimmer animates compositor transform only", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
