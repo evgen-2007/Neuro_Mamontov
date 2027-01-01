@@ -643,6 +643,107 @@
             applyTheme(readTheme(), false);
         }
     });
+
+    // Shared footer credits and automatic copyright year on every page.
+    function initSharedFooter() {
+        const footer = document.querySelector('footer');
+        if (!footer) return;
+
+        const year = new Date().getFullYear();
+        const copyright = footer.querySelector('p');
+        if (copyright) {
+            copyright.innerHTML = copyright.innerHTML.replace(/(?:©|&copy;|&#169;)\\s*\\d{4}/i, '© ' + year);
+            if (!/(?:©|&copy;|&#169;)/i.test(copyright.innerHTML)) {
+                copyright.insertAdjacentText('afterbegin', '© ' + year + ' ');
+            }
+        }
+
+        if (!footer.querySelector('.footer-support')) {
+            const lang = (document.documentElement.lang || 'uk').toLowerCase();
+            const copy = lang.startsWith('en')
+                ? { kicker: 'With support from', name: 'Sumy State University · Department of Computer Science', alt: 'Department of Computer Science, Sumy State University logo' }
+                : lang.startsWith('pl')
+                    ? { kicker: 'Przy wsparciu', name: 'Sumskiego Uniwersytetu Państwowego · Katedry Nauk Komputerowych', alt: 'Logo Katedry Nauk Komputerowych Sumskiego Uniwersytetu Państwowego' }
+                    : { kicker: 'За підтримки', name: 'Сумського державного університету · Кафедри комп’ютерних наук', alt: 'Логотип кафедри комп’ютерних наук СумДУ' };
+
+            const support = document.createElement('div');
+            support.className = 'footer-support';
+            support.innerHTML = '<img class="footer-support-logo" src="https://cs.sumdu.edu.ua/wp-content/uploads/2026/11/cs-sumdu-logo-140.webp" alt="' + copy.alt + '" width="70" loading="lazy" decoding="async"><span class="footer-support-copy"><span class="footer-support-kicker"></span><strong></strong></span>';
+            support.querySelector('.footer-support-kicker').textContent = copy.kicker;
+            support.querySelector('strong').textContent = copy.name;
+            footer.appendChild(support);
+        }
+    }
+
+    // New Year decoration: active from 25 December through 19 January (local calendar).
+    function initSeasonalNewYear() {
+        const now = new Date();
+        const month = now.getMonth();
+        const day = now.getDate();
+        const inSeason = (month === 11 && day >= 25) || (month === 0 && day <= 19);
+        if (!inSeason || document.documentElement.classList.contains('new-year-season')) return;
+
+        document.documentElement.classList.add('new-year-season');
+        const title = document.querySelector('.site-header .brand-title');
+        if (title && !title.parentElement.classList.contains('brand-title-wrap')) {
+            const wrap = document.createElement('span');
+            wrap.className = 'brand-title-wrap';
+            title.parentNode.insertBefore(wrap, title);
+            wrap.appendChild(title);
+            const garland = document.createElement('span');
+            garland.className = 'seasonal-garland';
+            garland.setAttribute('aria-hidden', 'true');
+            garland.innerHTML = '<span class="garland-wire"></span><i></i><i></i><i></i><i></i><i></i><b>✦</b>';
+            wrap.insertBefore(garland, title);
+        }
+
+        const style = document.createElement('style');
+        style.id = 'neuro-new-year-style';
+        style.textContent = `
+            .brand-title-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;padding-top:17px}
+            .seasonal-garland{position:absolute;left:2px;right:2px;top:0;height:19px;pointer-events:none;z-index:2}
+            .seasonal-garland .garland-wire{position:absolute;left:0;right:0;top:1px;height:13px;border-bottom:2px solid #16865a;border-radius:0 0 50% 50%;transform:rotate(-1deg)}
+            .seasonal-garland i{position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:#dc3545;border:1px solid #fff8;box-shadow:0 0 5px #fbbf24}
+            .seasonal-garland i:nth-of-type(1){left:12%;top:9px;background:#dc3545}.seasonal-garland i:nth-of-type(2){left:31%;top:12px;background:#fbbf24}.seasonal-garland i:nth-of-type(3){left:51%;top:8px;background:#60a5fa}.seasonal-garland i:nth-of-type(4){left:72%;top:12px;background:#dc3545}.seasonal-garland i:nth-of-type(5){left:90%;top:8px;background:#fbbf24}
+            .seasonal-garland b{position:absolute;left:48%;top:-5px;color:#fbbf24;font-size:12px;text-shadow:0 0 5px #f59e0b}
+            .new-year-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998}
+            .new-year-snow span{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 5px rgba(255,255,255,.65);opacity:var(--opacity);animation:new-year-fall var(--duration) linear var(--delay) infinite}
+            @keyframes new-year-fall{0%{transform:translate3d(0,-3vh,0)}100%{transform:translate3d(var(--drift),105vh,0)}}
+            @media(prefers-reduced-motion:reduce){.new-year-snow span{animation:none;display:none}.seasonal-garland i{box-shadow:none}}
+            @media(max-width:520px){.brand-title-wrap{padding-top:15px}.seasonal-garland{height:16px}.seasonal-garland .garland-wire{height:11px}}
+        `;
+        document.head.appendChild(style);
+
+        const snow = document.createElement('div');
+        snow.className = 'new-year-snow';
+        snow.setAttribute('aria-hidden', 'true');
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+            for (let i = 0; i < 48; i++) {
+                const flake = document.createElement('span');
+                const x = (i * 37) % 100;
+                flake.style.setProperty('--x', x + '%');
+                flake.style.setProperty('--size', (2 + (i % 4)) + 'px');
+                flake.style.setProperty('--opacity', (0.35 + (i % 6) * 0.1).toFixed(2));
+                flake.style.setProperty('--duration', (9 + (i % 11)) + 's');
+                flake.style.setProperty('--delay', (-((i * 7) % 19)) + 's');
+                flake.style.setProperty('--drift', (((i % 7) - 3) * 22) + 'px');
+                snow.appendChild(flake);
+            }
+        }
+        document.body.appendChild(snow);
+    }
+
+    function initSharedSiteEnhancements() {
+        initSharedFooter();
+        initSeasonalNewYear();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSharedSiteEnhancements, { once: true });
+    } else {
+        initSharedSiteEnhancements();
+    }
 })();
 
 
