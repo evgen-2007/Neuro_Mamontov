@@ -2740,3 +2740,16 @@ body[data-theme="light"] {
   background-color: #f8fafc !important;
   color: #0f172a !important;
 }
+
+
+/* Reduced motion: disable the independent skeleton shimmer token as well. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-skeleton-duration: 0ms;
+    --motion-dialog-duration: 0ms;
+  }
+  .rest-skeleton::after {
+    animation: none !important;
+    will-change: auto;
+  }
+}
