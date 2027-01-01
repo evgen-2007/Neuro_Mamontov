@@ -311,3 +311,62 @@ html body main.page-container.neuro-assistant-page section.na-hero .na-stats str
   .neuro-assistant-page .na-options label:hover,
   .neuro-assistant-page .na-3d-sexbar button:hover {transform:none}
 }
+
+
+/* Final layout: the questionnaire follows the anatomical model in a single column. */
+.neuro-assistant-page .na-workspace {
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start;
+}
+.neuro-assistant-page .na-workspace>.na-panel {width:100%;min-width:0}
+.neuro-assistant-page .na-question[hidden],
+.neuro-assistant-page .na-step-next[hidden],
+.neuro-assistant-page .na-step-back[hidden],
+.neuro-assistant-page #naSubmit[hidden] {display:none!important}
+.neuro-assistant-page .na-step-nav {
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  margin:1.1rem 0 .35rem;padding-top:.85rem;border-top:1px solid var(--border-subtle);
+}
+.neuro-assistant-page .na-step-progress {
+  flex:1;text-align:center;color:var(--text-secondary);font-size:.82rem;font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.neuro-assistant-page .na-step-back,
+.neuro-assistant-page .na-step-next {
+  min-height:43px;padding:.65rem 1rem;border:1px solid var(--border-subtle);
+  border-radius:11px;background:var(--bg-elevated,var(--bg-surface));
+  color:var(--text-primary);font:inherit;font-weight:700;cursor:pointer;
+}
+.neuro-assistant-page .na-step-next {
+  border-color:var(--accent-primary);background:var(--accent-primary);color:#fff;
+}
+.neuro-assistant-page .na-step-back:hover,
+.neuro-assistant-page .na-step-next:hover {transform:translateY(-1px);filter:brightness(1.04)}
+.neuro-assistant-page .na-stats,
+.neuro-assistant-page .na-stats *,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats span,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats strong {
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;border:0!important;
+}
+.neuro-assistant-page .na-stats span {display:grid!important;gap:.1rem;padding:0!important}
+.neuro-assistant-page .na-stats strong {display:block!important;padding:0!important}
+.language-current [data-current-flag],
+.language-options .language-flag-sticker {
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:30px!important;height:20px!important;min-width:30px!important;
+  padding:0!important;margin:0 .35rem 0 0!important;overflow:hidden;
+  border-radius:5px;vertical-align:middle;line-height:0;
+}
+.language-current [data-current-flag] {margin:0!important}
+.language-flag-sticker {object-fit:cover!important;max-width:none!important}
+.language-current [data-current-flag] .language-flag-sticker {display:block!important;width:30px!important;height:20px!important}
+@media(max-width:600px) {
+ .neuro-assistant-page .na-step-nav {gap:.45rem}
+ .neuro-assistant-page .na-step-back,.neuro-assistant-page .na-step-next {min-height:42px;padding:.6rem .8rem}
+ .neuro-assistant-page .na-step-progress {font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ .neuro-assistant-page .na-step-back:hover,
+ .neuro-assistant-page .na-step-next:hover {transform:none}
+}
