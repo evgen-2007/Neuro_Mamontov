@@ -331,7 +331,28 @@
             border-top: 1px solid #1e40af;
             margin-top: 3rem;
         }
-    </style>
+    
+        .mortality-dashboard{display:grid;gap:1rem;margin:1.25rem 0}
+        .mortality-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+        .mortality-controls label{font-weight:650}
+        .mortality-controls select{min-width:min(100%,280px);padding:.7rem 2.2rem .7rem .9rem;border:1px solid var(--border-color,#cbd5e1);border-radius:12px;background:var(--card-bg,#fff);color:var(--text-color,inherit);font:inherit}
+        .mortality-status{min-height:1.5rem;color:var(--text-secondary,#64748b)}
+        .mortality-chart-card{padding:1.1rem;border:1px solid var(--border-color,rgba(148,163,184,.3));border-radius:18px;background:var(--card-bg,rgba(148,163,184,.06));box-shadow:0 10px 30px rgba(15,23,42,.06)}
+        .mortality-chart-card h3{margin:.1rem 0 1rem;font-size:1.08rem}
+        .mortality-svg-wrap{width:100%;overflow-x:auto}
+        .mortality-svg-wrap svg{display:block;width:100%;min-width:520px;height:auto;overflow:visible}
+        .mortality-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:mortality-draw 1.35s ease forwards}
+        @keyframes mortality-draw{to{stroke-dashoffset:0}}
+        .mortality-legend{display:flex;flex-wrap:wrap;gap:1rem;margin:0 0 .65rem;font-size:.9rem}
+        .mortality-legend span{display:inline-flex;align-items:center;gap:.45rem}
+        .mortality-legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+        .mortality-unit,.mortality-no-data{font-size:.88rem;color:var(--text-secondary,#64748b)}
+        .mortality-notes{padding:1rem 1.1rem;border-left:3px solid #3b82f6;background:rgba(59,130,246,.07);border-radius:0 12px 12px 0;font-size:.9rem}
+        .mortality-notes p:last-child{margin-bottom:0}
+        @media(prefers-reduced-motion:reduce){.mortality-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+        @media(max-width:600px){.mortality-chart-card{padding:.75rem}.mortality-svg-wrap svg{min-width:480px}}
+
+</style>
 </head>
 <body id="top">
 
@@ -417,52 +438,15 @@
             </section>
 
             <section id="stats">
-                <h2>Статистика захворювань за класифікаціями</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <caption>Орієнтовні епідеміологічні показники за класами захворювань (дані ВООЗ / GBD)</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Класифікація</th>
-                                <th scope="col">Код МКХ-11</th>
-                                <th scope="col">Ключові епідеміологічні показники</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Цереброваскулярні захворювання</th>
-                                <td>8B00–8B6Z</td>
-                                <td>Один із найбільших внесків у неврологічний тягар DALYs (~42 %; понад 156 млн DALYs через інсульт у 2023 р.)</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Нейродегенеративні захворювання</th>
-                                <td>8A00–8A0Z, 8A20–8A2Z</td>
-                                <td>Хвороба Альцгеймера та інші деменції — ~2,2 млн смертей у 2023 р.; поширеність хвороби Паркінсона зростає з віком</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Демієлінізуючі захворювання ЦНС</th>
-                                <td>8A40–8A4Z</td>
-                                <td>Менша глобальна частка DALYs порівняно з інсультом і мігренню; вища виявлюваність у жінок та регіонах із доступною МРТ</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Розлади з головним болем та епілепсія</th>
-                                <td>8A80–8A8Z</td>
-                                <td>Первинні цефалгії (зокрема мігрень) — серед найпоширеніших неврологічних станів; епілепсія — десятки мільйонів пацієнтів у світі</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Інфекційні захворювання ЦНС</th>
-                                <td>8C10–8C4Z</td>
-                                <td>Менінгіти та енцефаліти формують мільйони випадків щороку; високий ризик у дітей та за недостатнього охоплення вакцинацією</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Травматичні ураження ЦНС</th>
-                                <td>NA00–NA0Z</td>
-                                <td>Черепно-мозкові травми — одна з провідних причин травматичної інвалідності та смертності (зокрема через ДТП і падіння)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+  <h2>Смертність за неврологічними причинами: Україна та світ</h2>
+  <div class="mortality-dashboard" data-mortality-dashboard>
+    <div class="mortality-controls"><label for="mortality-group">Тематична група</label><select id="mortality-group" data-group><option value="cerebrovascular">Цереброваскулярні</option><option value="neurodegenerative">Нейродегенеративні</option><option value="demyelinating">Демієлінізуючі</option><option value="epilepsy">Епілепсія</option><option value="infections">Інфекції ЦНС</option><option value="tbi">Черепно-мозкові травми</option></select></div>
+    <p class="mortality-status" data-status role="status" aria-live="polite">Завантаження даних ВООЗ…</p>
+    <article class="mortality-chart-card"><h3 data-count-title>Кількість смертей</h3><div data-count-chart></div></article>
+    <article class="mortality-chart-card"><h3 data-rate-title>Смертність на 100 000 населення (грубий коефіцієнт)</h3><div data-rate-chart></div></article>
+    <div class="mortality-notes" data-notes hidden><p data-note-text></p><p data-caution-text></p><p data-source-text></p><p><a href="https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-leading-causes-of-death" target="_blank" rel="noopener noreferrer">Відкрити набір даних ВООЗ (GHE)</a> · <a href="https://xmart-api-public.who.int/DATA_/DEX_CMS/GHE_FULL" target="_blank" rel="noopener noreferrer">WHO xMart API</a></p></div>
+  </div>
+</section>
 
             <section id="media">
                 <h2>Відео про неврологію та її напрямки</h2>
@@ -512,5 +496,6 @@
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
+    <script src="scripts/mortality-chart.js" defer></script>
 </body>
 </html>
