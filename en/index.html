@@ -259,21 +259,27 @@
         }
 
         .news-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 999px;
-            border: none;
-            padding: 0;
-            background-color: #94a3b8;
-            opacity: 0.45;
-            cursor: pointer;
-            transition: width 0.2s ease, opacity 0.2s ease;
+            width: 6px !important;
+            min-width: 6px !important;
+            height: 6px !important;
+            min-height: 6px !important;
+            flex: 0 0 6px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 50% !important;
+            background: #94a3b8 !important;
+            opacity: .5;
+            transform: none !important;
         }
-
         .news-dot[aria-selected="true"] {
-            width: 24px;
+            width: 6px !important;
+            min-width: 6px !important;
+            height: 6px !important;
+            min-height: 6px !important;
+            flex-basis: 6px !important;
+            border-radius: 50% !important;
+            background: #2563eb !important;
             opacity: 1;
-            background-color: #2563eb;
         }
 
         /* Виразна кнопка переходу до літератури */
