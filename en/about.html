@@ -331,7 +331,28 @@
             border-top: 1px solid #1e40af;
             margin-top: 3rem;
         }
-    </style>
+    
+        .mortality-dashboard{display:grid;gap:1rem;margin:1.25rem 0}
+        .mortality-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+        .mortality-controls label{font-weight:650}
+        .mortality-controls select{min-width:min(100%,280px);padding:.7rem 2.2rem .7rem .9rem;border:1px solid var(--border-color,#cbd5e1);border-radius:12px;background:var(--card-bg,#fff);color:var(--text-color,inherit);font:inherit}
+        .mortality-status{min-height:1.5rem;color:var(--text-secondary,#64748b)}
+        .mortality-chart-card{padding:1.1rem;border:1px solid var(--border-color,rgba(148,163,184,.3));border-radius:18px;background:var(--card-bg,rgba(148,163,184,.06));box-shadow:0 10px 30px rgba(15,23,42,.06)}
+        .mortality-chart-card h3{margin:.1rem 0 1rem;font-size:1.08rem}
+        .mortality-svg-wrap{width:100%;overflow-x:auto}
+        .mortality-svg-wrap svg{display:block;width:100%;min-width:520px;height:auto;overflow:visible}
+        .mortality-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:mortality-draw 1.35s ease forwards}
+        @keyframes mortality-draw{to{stroke-dashoffset:0}}
+        .mortality-legend{display:flex;flex-wrap:wrap;gap:1rem;margin:0 0 .65rem;font-size:.9rem}
+        .mortality-legend span{display:inline-flex;align-items:center;gap:.45rem}
+        .mortality-legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+        .mortality-unit,.mortality-no-data{font-size:.88rem;color:var(--text-secondary,#64748b)}
+        .mortality-notes{padding:1rem 1.1rem;border-left:3px solid #3b82f6;background:rgba(59,130,246,.07);border-radius:0 12px 12px 0;font-size:.9rem}
+        .mortality-notes p:last-child{margin-bottom:0}
+        @media(prefers-reduced-motion:reduce){.mortality-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+        @media(max-width:600px){.mortality-chart-card{padding:.75rem}.mortality-svg-wrap svg{min-width:480px}}
+
+</style>
 </head>
 <body id="top">
 
@@ -417,52 +438,15 @@
             </section>
 
             <section id="stats">
-                <h2>Disease statistics by classification</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <caption>Approximate epidemiological indicators by disease class (WHO / GBD data)</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Classification</th>
-                                <th scope="col">ICD-11 code</th>
-                                <th scope="col">Key epidemiological indicators</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Cerebrovascular diseases</th>
-                                <td>8B00–8B6Z</td>
-                                <td>One of the largest contributors to neurological DALYs (~42%; more than 156 million stroke-related DALYs in 2023).</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Neurodegenerative diseases</th>
-                                <td>8A00–8A0Z, 8A20–8A2Z</td>
-                                <td>Alzheimer disease and other dementias accounted for ~2.2 million deaths in 2023; Parkinson disease prevalence increases with age.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">CNS demyelinating diseases</th>
-                                <td>8A40–8A4Z</td>
-                                <td>A smaller global share of DALYs than stroke and migraine; higher detection rates among women and in regions with access to MRI.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Headache disorders and epilepsy</th>
-                                <td>8A80–8A8Z</td>
-                                <td>Primary headache disorders (including migraine) are among the most prevalent neurological conditions; epilepsy affects tens of millions worldwide.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">CNS infectious diseases</th>
-                                <td>8C10–8C4Z</td>
-                                <td>Meningitis and encephalitis cause millions of cases each year; risk is high in children and where vaccination coverage is insufficient.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Traumatic CNS injuries</th>
-                                <td>NA00–NA0Z</td>
-                                <td>Traumatic brain injuries are a leading cause of disability and death due to trauma, particularly from road traffic collisions and falls.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+  <h2>Mortality by neurological causes: Ukraine and the world</h2>
+  <div class="mortality-dashboard" data-mortality-dashboard>
+    <div class="mortality-controls"><label for="mortality-group">Topic group</label><select id="mortality-group" data-group><option value="cerebrovascular">Cerebrovascular</option><option value="neurodegenerative">Neurodegenerative</option><option value="demyelinating">Demyelinating</option><option value="epilepsy">Epilepsy</option><option value="infections">CNS infections</option><option value="tbi">Traumatic brain injury</option></select></div>
+    <p class="mortality-status" data-status role="status" aria-live="polite">Loading WHO data…</p>
+    <article class="mortality-chart-card"><h3 data-count-title>Number of deaths</h3><div data-count-chart></div></article>
+    <article class="mortality-chart-card"><h3 data-rate-title>Deaths per 100,000 population (crude rate)</h3><div data-rate-chart></div></article>
+    <div class="mortality-notes" data-notes hidden><p data-note-text></p><p data-caution-text></p><p data-source-text></p><p><a href="https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-leading-causes-of-death" target="_blank" rel="noopener noreferrer">Open WHO GHE dataset</a> · <a href="https://xmart-api-public.who.int/DATA_/DEX_CMS/GHE_FULL" target="_blank" rel="noopener noreferrer">WHO xMart API</a></p></div>
+  </div>
+</section>
 
             <section id="media">
                 <h2>Video about neurology and its fields</h2>
@@ -512,5 +496,6 @@
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
+    <script src="scripts/mortality-chart.js" defer></script>
 </body>
 </html>
