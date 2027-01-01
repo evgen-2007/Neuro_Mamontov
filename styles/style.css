@@ -2565,8 +2565,8 @@ html, html body {
     from { transform: translateX(0); }
     to { transform: translateX(282%); }
   }
-  .rest-skeleton:nth-child(2) { animation-delay: 80ms; }
-  .rest-skeleton:nth-child(3) { animation-delay: 160ms; }
+  .rest-skeleton:nth-child(2)::after { animation-delay: 80ms; }
+  .rest-skeleton:nth-child(3)::after { animation-delay: 160ms; }
 
   /* A card remains stable in layout; entrance uses opacity and translate only. */
   #diseaseList[aria-busy="true"] { pointer-events: none; }
