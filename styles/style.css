@@ -2388,3 +2388,29 @@ html, html body {
 @media (prefers-reduced-motion: reduce) {
   .footer-support { transition: none; }
 }
+
+
+.mortality-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: .45rem 0 .2rem .55rem;
+  padding: .42rem .75rem;
+  border: 1px solid var(--accent-primary, #2563eb);
+  border-radius: 9px;
+  background: var(--accent-primary, #2563eb);
+  color: #fff;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.mortality-retry:hover,
+.mortality-retry:focus-visible {
+  background: var(--accent-primary-hover, #1d4ed8);
+  color: #fff;
+}
+.mortality-retry:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
