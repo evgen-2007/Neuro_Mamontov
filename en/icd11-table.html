@@ -496,6 +496,8 @@
 
             if (filterInput) filterInput.addEventListener('input', applyFilters);
             if (groupSelect) groupSelect.addEventListener('change', applyFilters);
+            const initialQuery = new URLSearchParams(window.location.search).get('q');
+            if (filterInput && initialQuery) filterInput.value = initialQuery;
             applyFilters();
         })();
     </script>
