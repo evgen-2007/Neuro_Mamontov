@@ -2219,3 +2219,25 @@ html[lang="en"] .page-header-banner[style*="#064e3b"] a,
 html[lang="pl"] .page-header-banner[style*="#064e3b"] a {
     text-decoration-color: rgba(255,255,255,.85) !important;
 }
+
+
+/* Dark-mode override for inline-styled disease cards on translated section pages */
+html[lang="en"][data-theme="dark"] .catalog-grid > a.card,
+html[lang="pl"][data-theme="dark"] .catalog-grid > a.card,
+html[lang="en"][data-theme="dark"] .catalog-grid > a.card *,
+html[lang="pl"][data-theme="dark"] .catalog-grid > a.card * {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+
+html[lang="en"][data-theme="dark"] .catalog-grid > a.card > div,
+html[lang="pl"][data-theme="dark"] .catalog-grid > a.card > div {
+    background-color: transparent !important;
+}
+
+html[lang="en"][data-theme="dark"] .catalog-grid > a.card span,
+html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
+    background-color: var(--bg-elevated) !important;
+}
