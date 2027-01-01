@@ -5,9 +5,9 @@ export function prefersReducedMotion(): boolean {
 }
 
 export function canUseViewTransitions(): boolean {
-  return !prefersReducedMotion() &&
-    typeof document !== "undefined" &&
-    typeof document.startViewTransition === "function";
+  if (prefersReducedMotion() || typeof document === "undefined") return false;
+  const transitionDocument = document as Document & { startViewTransition?: unknown };
+  return typeof transitionDocument.startViewTransition === "function";
 }
 
 type ViewTransitionLike = { finished: Promise<void>; ready: Promise<void>; updateCallbackDone: Promise<void>; skipTransition(): void };
