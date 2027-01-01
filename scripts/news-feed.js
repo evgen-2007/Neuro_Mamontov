@@ -113,12 +113,12 @@
             : "Відкрийте оригінальну бібліографічну картку, щоб переглянути анотацію та відомості про дослідження.";
 
         const sourceUrl = article.doi
-            ? `https://doi.org/${article.doi.replace(/^https?:\\/\\/doi.org\\//i, "")}`
+            ? `https://doi.org/${article.doi.replace(/^https?:\/\/doi\.org\//i, "")}`
             : article.pmid
                 ? `https://europepmc.org/article/MED/${encodeURIComponent(article.pmid)}`
                 : "https://europepmc.org/";
         const articleKey = article.doi
-            ? article.doi.replace(/^https?:\\/\\/doi.org\\//i, "")
+            ? article.doi.replace(/^https?:\/\/doi\.org\//i, "")
             : article.pmid || article.title || "publication";
         const localId = `live-${String(articleKey).replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 
