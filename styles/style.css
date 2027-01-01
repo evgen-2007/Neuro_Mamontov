@@ -2249,10 +2249,8 @@ html, html body {
     [data-error-state], [data-empty-state], .rest-state,
     #catalogStatus, #formStatus, #detailStatus {
       animation: none;
-      animation-delay: 0ms;
     }
     .site-nav[popover], dialog, dialog::backdrop {
-      transition-duration: 0ms;
       transform: none;
     }
   }
