@@ -18,7 +18,7 @@ function createCard(item,index){
  const desc=document.createElement("p");desc.textContent=item.text;
  const code=document.createElement("p");code.textContent="Код МКХ-11: "+item.code;
  const reviewed=document.createElement("p");reviewed.textContent=item.reviewedAt?item.reviewedAt:"";
- link.append(image,title,desc,code,reviewed);card.append(link);return card;
+ const content=document.createElement("div");content.className="card-content";content.append(title,desc,code,reviewed);link.append(image,content);card.append(link);return card;
 }
 function render(items){list.replaceChildren();items.forEach((item,index)=>list.append(createCard(item,index)));}
 function renderPages(page){pagination.replaceChildren();if(page.totalPages<=1)return;const nav=document.createElement("nav");nav.setAttribute("aria-label","Сторінки каталогу");for(let n=1;n<=page.totalPages;n++){const a=document.createElement("a");const next={...query,page:n};a.href=location.pathname+(writeQuery(next)?"?"+writeQuery(next):"");a.textContent=String(n);if(n===page.page)a.setAttribute("aria-current","page");a.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();query=next;setAddress("push");void load().then(()=>heading.focus());});nav.append(a);}pagination.append(nav);}
