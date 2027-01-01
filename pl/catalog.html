@@ -67,7 +67,19 @@
         <input id="catalogQuery" name="q" type="search" placeholder="Nazwa, kod lub słowo kluczowe" autocomplete="off">
       </div>
       <div class="form-group">
-        <label for="catalogCategory">Kategoria kliniczna</label>
+        <label for="catalogGroup">Główna grupa</label>
+        <select id="catalogGroup" name="group">
+          <option value="">Wszystkie grupy</option>
+          <option value="cerebrovascular.html">Choroby naczyniowo-mózgowe</option>
+          <option value="demyelinating.html">Choroby demielinizacyjne</option>
+          <option value="headache-epilepsy.html">Bóle głowy i padaczka</option>
+          <option value="infectious.html">Choroby zakaźne</option>
+          <option value="neurodegenerative.html">Choroby neurodegeneracyjne</option>
+          <option value="traumatic.html">Urazy</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="catalogCategory">Podkategoria</label>
         <select id="catalogCategory" name="category">
           <option value="">Wszystkie kategorie kliniczne</option>
           <optgroup label="Choroby naczyniowo-mózgowe">
