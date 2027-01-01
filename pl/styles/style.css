@@ -2346,6 +2346,31 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
 
 
 @layer motion {
+
+  @keyframes skeleton-shimmer {
+    from { translate: -100% 0; }
+    to { translate: 100% 0; }
+  }
+
+  .rest-skeleton {
+    position: relative;
+    min-height: 15rem;
+    overflow: hidden;
+    border: 1px solid var(--border-color, #dbe2ea);
+    border-radius: 1rem;
+    background: var(--bg-muted, #eef2f7);
+  }
+
+  .rest-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 55%) 48%, transparent 76%);
+    translate: -100% 0;
+    animation: skeleton-shimmer 1.4s linear infinite;
+    pointer-events: none;
+  }
+
   @keyframes catalog-card-enter {
     from { opacity: 0; translate: 0 12px; }
     to { opacity: 1; translate: 0 0; }
@@ -2427,6 +2452,7 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
     .site-nav[popover], dialog, dialog::backdrop {
       transform: none;
     }
+    .rest-skeleton::after { animation: none; translate: 0 0; }
   }
 }
 
