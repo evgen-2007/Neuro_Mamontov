@@ -23,3 +23,27 @@ body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-s
 
 .rest-code-note{display:block;margin-top:.55rem;color:#64748b;font-size:.85rem;font-weight:400;line-height:1.5}
 .rest-details-panel .rest-code-note{font-size:.95rem}
+
+/* Compositor-only skeleton shimmer: the pseudo-element moves, the card does not. */
+.rest-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e2e8f0;
+  background-image: none;
+  animation: none;
+}
+.rest-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.68), transparent);
+  translate: -160% 0;
+  animation: rest-shimmer var(--motion-duration-slow) linear infinite;
+}
+@keyframes rest-shimmer {
+  to { translate: 260% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rest-skeleton::after { animation: none; translate: 0 0; opacity: 0; }
+}
