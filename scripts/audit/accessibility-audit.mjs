@@ -35,12 +35,16 @@ try {
       className: document.activeElement?.className?.toString?.() ?? ""
     }));
     const skipLinkFocused = firstFocus.className.includes("skip-link");
-    if (skipLinkFocused) {
-      await page.keyboard.press("Enter");
+    if (!skipLinkFocused) {
+      throw new Error(`${target.name}: skip link is not the first keyboard focus target.`);
     }
+    await page.keyboard.press("Enter");
     const skipTargetFocused = await page.evaluate(() =>
       document.activeElement?.id === "main-content" || document.activeElement?.closest?.("#main-content") !== null
     );
+    if (!skipTargetFocused) {
+      throw new Error(`${target.name}: skip link does not move focus to main content.`);
+    }
 
     const cdp = await page.context().newCDPSession(page);
     const axTree = await cdp.send("Accessibility.getFullAXTree");
@@ -78,7 +82,9 @@ try {
     }
 
     const formLabels = await page.locator("form").first().evaluate(form =>
-      [...form.querySelectorAll("input,select,textarea")].map(control => ({
+      [...form.querySelectorAll("input,select,textarea")]
+        .filter(control => !(control instanceof HTMLInputElement && control.type === "hidden"))
+        .map(control => ({
         id: control.id || null,
         name: control.getAttribute("name"),
         hasAccessibleName: Boolean(
