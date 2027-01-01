@@ -370,3 +370,25 @@ html body main.page-container.neuro-assistant-page section.na-hero .na-stats str
  .neuro-assistant-page .na-step-back:hover,
  .neuro-assistant-page .na-step-next:hover {transform:none}
 }
+
+
+/* Definitive reset for hero statistic labels: no chip/pill surface. */
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats *,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats *::before,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats *::after {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  text-decoration: none !important;
+}
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats span,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats strong {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
