@@ -114,3 +114,200 @@
  .na-options label,.na-submit,.na-clear,.na-regions button,.na-3d-toolbar button,.na-3d-sexbar button,.na-3d-layerbar button{transition:none}
  .na-options label:hover,.na-submit:hover,.na-clear:hover,.na-regions button:hover{transform:none}
 }
+
+
+/* Final visual pass: high-specificity white hero text in both themes */
+html body main.page-container.neuro-assistant-page section.na-hero,
+html body main.page-container.neuro-assistant-page section.na-hero :is(h1,h2,h3,p,span,strong,small,a,em,b) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body main.page-container.neuro-assistant-page section.na-hero .classification-eyebrow,
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats span {
+  color:#f8fbff!important;
+}
+html body main.page-container.neuro-assistant-page section.na-hero .na-stats strong {
+  color:#fff!important;
+}
+
+/* Modern, custom checkbox and radio controls */
+.neuro-assistant-page .na-options label {
+  position:relative;
+  gap:.75rem;
+  min-height:52px;
+  padding:.7rem .85rem;
+  border-radius:14px;
+  background:var(--bg-surface);
+  border:1px solid var(--border-subtle);
+  box-shadow:0 1px 2px #0f172a08;
+  transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.neuro-assistant-page .na-options label:hover {
+  border-color:var(--accent-primary);
+  background:color-mix(in srgb,var(--accent-primary) 5%,var(--bg-surface));
+  transform:translateY(-1px);
+}
+.neuro-assistant-page .na-options input[type="checkbox"],
+.neuro-assistant-page .na-options input[type="radio"] {
+  appearance:none;
+  -webkit-appearance:none;
+  position:relative;
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  margin:0;
+  display:inline-grid;
+  place-content:center;
+  border:1.7px solid color-mix(in srgb,var(--text-secondary) 55%,var(--border-subtle));
+  background:var(--bg-elevated,var(--bg-surface));
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+.neuro-assistant-page .na-options input[type="checkbox"] {border-radius:7px}
+.neuro-assistant-page .na-options input[type="radio"] {border-radius:50%}
+.neuro-assistant-page .na-options input[type="checkbox"]::after {
+  content:"";
+  width:5px;
+  height:10px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg) scale(0);
+  transform-origin:center;
+  margin-top:-2px;
+  transition:transform .14s ease;
+}
+.neuro-assistant-page .na-options input[type="radio"]::after {
+  content:"";
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#fff;
+  transform:scale(0);
+  transition:transform .14s ease;
+}
+.neuro-assistant-page .na-options input:checked {
+  background:var(--accent-primary);
+  border-color:var(--accent-primary);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-primary) 13%,transparent);
+}
+.neuro-assistant-page .na-options input[type="checkbox"]:checked::after,
+.neuro-assistant-page .na-options input[type="radio"]:checked::after {transform:scale(1)}
+.neuro-assistant-page .na-options label:has(input:checked) {
+  border-color:var(--accent-primary);
+  background:color-mix(in srgb,var(--accent-primary) 8%,var(--bg-surface));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-primary) 13%,transparent);
+}
+.neuro-assistant-page .na-options input:focus-visible {
+  outline:3px solid color-mix(in srgb,var(--accent-primary) 32%,transparent);
+  outline-offset:3px;
+}
+.neuro-assistant-page .na-options label:focus-within {
+  outline:2px solid color-mix(in srgb,var(--accent-primary) 24%,transparent);
+  outline-offset:2px;
+}
+.neuro-assistant-page .na-question legend {margin-bottom:.75rem}
+.neuro-assistant-page .na-severity-control {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:.5rem .9rem;
+}
+.neuro-assistant-page .na-severity-control input[type="range"] {
+  width:100%;
+  accent-color:var(--accent-primary);
+  cursor:pointer;
+}
+.neuro-assistant-page .na-severity-value {
+  min-width:64px;
+  padding:.35rem .6rem;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--text-primary);
+  text-align:center;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.neuro-assistant-page .na-severity-ends {
+  grid-column:1/-1;
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  color:var(--text-secondary);
+  font-size:.75rem;
+}
+
+/* The 3D scene has only sex and front/back choices; no layer or floating tool panels */
+.neuro-assistant-page .na-3d-toolbar,
+.neuro-assistant-page .na-3d-layerbar,
+.neuro-assistant-page .na-3d-help {display:none!important}
+.neuro-assistant-page .na-stage {
+  min-height:500px;
+  grid-template-rows:minmax(0,1fr);
+  padding:.25rem;
+  background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--accent-primary) 8%,transparent),transparent 66%),var(--bg-elevated,var(--bg-surface));
+}
+.neuro-assistant-page .na-person-3d {
+  width:100%!important;
+  max-width:560px!important;
+  height:485px!important;
+  margin-inline:auto;
+}
+.neuro-assistant-page .na-3d-controls {
+  width:100%;
+  margin:.85rem auto .15rem;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.neuro-assistant-page .na-3d-sexbar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  flex-wrap:wrap;
+  width:fit-content;
+  max-width:100%;
+  margin:0 auto;
+  padding:.45rem .65rem;
+  border:1px solid var(--border-subtle);
+  border-radius:999px;
+  background:var(--bg-surface);
+  box-shadow:var(--shadow-sm);
+}
+.neuro-assistant-page .na-3d-sexbar button {
+  min-width:100px;
+  min-height:38px;
+  padding:.45rem .9rem;
+  border:1px solid var(--border-subtle);
+  border-radius:999px;
+  background:var(--bg-elevated,var(--bg-surface));
+  color:var(--text-primary);
+  font:inherit;
+  font-size:.82rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.neuro-assistant-page .na-3d-sexbar button:hover {transform:translateY(-1px);border-color:var(--accent-primary)}
+.neuro-assistant-page .na-3d-sexbar button[aria-pressed="true"] {
+  background:var(--accent-primary);
+  border-color:var(--accent-primary);
+  color:#fff;
+}
+.neuro-assistant-page .na-3d-control-label {padding:0 .4rem;font-size:.78rem;font-weight:750;color:var(--text-secondary)}
+.neuro-assistant-page .na-switch {flex:0 0 auto}
+.neuro-assistant-page .na-switch button {min-width:74px}
+@media(max-width:600px) {
+  .neuro-assistant-page .na-stage {min-height:420px}
+  .neuro-assistant-page .na-person-3d {height:400px!important}
+  .neuro-assistant-page .na-3d-sexbar {gap:.3rem;padding:.35rem .45rem}
+  .neuro-assistant-page .na-3d-sexbar button {min-width:88px;min-height:36px;font-size:.76rem}
+  .neuro-assistant-page .na-control-label {font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .neuro-assistant-page .na-options label,
+  .neuro-assistant-page .na-options input,
+  .neuro-assistant-page .na-3d-sexbar button {transition:none}
+  .neuro-assistant-page .na-options label:hover,
+  .neuro-assistant-page .na-3d-sexbar button:hover {transform:none}
+}
