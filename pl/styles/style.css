@@ -2622,3 +2622,13 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
   user-select: none;
   -webkit-user-select: none;
 }
+
+
+/* Footer copyright must stay white on both light and dark themes. */
+footer > p,
+footer > p *,
+.site-footer > p,
+.site-footer > p * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
