@@ -1773,6 +1773,7 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   flex: 0 0 auto;
 }
 .site-header .language-current {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   display: grid;
   place-items: center;
   width: 48px;
@@ -1810,6 +1811,7 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   box-shadow: 0 12px 30px rgb(2 6 23 / 35%);
 }
 .site-header .language-options button {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   display: flex;
   align-items: center;
   gap: .65rem;
