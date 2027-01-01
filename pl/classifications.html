@@ -149,7 +149,7 @@
             font-weight: 800;
             letter-spacing: .09em;
         }
-        .classification-search-panel h1 {
+        .classification-search-panel h2 {
             margin: 0 0 .9rem;
             color: var(--text-primary);
             font-size: clamp(1.25rem, 2.2vw, 1.65rem);
@@ -240,10 +240,17 @@
 
     <!-- Основний вміст -->
     <main id="main-content" tabindex="-1">
-<section id="catalog">
+<section class="page-header-banner" aria-labelledby="classPageTitle">
+            <h2 id="classificationSearchTitle">Klasyfikacje chorób neurologicznych (ICD-11)</h2>
+            <p>
+                Sześć podstawowych grup chorób z rozdziału 08 Międzynarodowej Klasyfikacji Chorób, rewizja 11: przykłady stanów klinicznych, zakresy kodów, dane epidemiologiczne i szybki dostęp do szczegółów.
+            </p>
+        </section>
+
+        <section id="catalog">
             <h2>Grupy chorób</h2>
 
-            <section class="classification-search-panel" aria-labelledby="classPageTitle">
+            <section class="classification-search-panel" aria-labelledby="classificationSearchTitle">
                 <span class="classification-eyebrow">KLASYFIKACJE ICD-11</span>
                 <h1 id="classPageTitle">Wybierz obszar neurologii</h1>
                 <div class="classification-search-field">
