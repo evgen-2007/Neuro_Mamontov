@@ -1,29 +1,29 @@
 const locale=document.documentElement.lang==="pl"?"pl":document.documentElement.lang==="en"?"en":"uk";
 const copy={
-uk:{categories:{pain:"Біль і головний біль",sensory:"Чутливість",motor:"Рух і координація",cognitive:"Пам’ять і мислення",speech:"Мовлення та свідомість",autonomic:"Інші прояви"},related:"Можливі супутні прояви",more:"Докладніше",less:"Згорнути",found:"Знайдено",empty:"За вашим запитом нічого не знайдено."},
+uk:{categories:{pain:"Ból i ból głowy",sensory:"Wrażliwość",motor:"Ruch i współrzędne",cognitive:"Pamięć i myślenie",speech:"Przemowa i świadomość",autonomic:"Pozostałe końcówki"},related:"Możliwe wyrażenia satelitarne",more:"Szczegóły",less:"Shade",found:"Znaleziono",empty:"Żadnych pytań za twoją prośbą."},
 en:{categories:{pain:"Pain and headache",sensory:"Sensation",motor:"Movement and coordination",cognitive:"Memory and thinking",speech:"Speech and awareness",autonomic:"Other symptoms"},related:"Possible accompanying features",more:"Learn more",less:"Collapse",found:"Found",empty:"No symptoms match your search."},
 pl:{categories:{pain:"Ból i ból głowy",sensory:"Czucie",motor:"Ruch i koordynacja",cognitive:"Pamięć i myślenie",speech:"Mowa i świadomość",autonomic:"Inne objawy"},related:"Możliwe objawy towarzyszące",more:"Więcej informacji",less:"Zwiń",found:"Znaleziono",empty:"Nie znaleziono objawów pasujących do wyszukiwania."}
 };
 const rows={
 uk:[
-["headache","pain","Головний біль","Біль або відчуття тиску в ділянці голови. Він може відрізнятися за локалізацією, інтенсивністю, тривалістю та характером.","Нудота, чутливість до світла чи звуків, напруження м’язів шиї."],
-["migraine","pain","Мігренозний біль","Напади головного болю, часто пульсуючого, нерідко з одного боку. Мігрень може супроводжуватися неврологічними та загальними симптомами.","Нудота, блювання, світло- і звукобоязнь; іноді аура."],
-["dizziness","motor","Запаморочення","Відчуття нестійкості, обертання навколишнього середовища або власного тіла. Причини можуть стосуватися внутрішнього вуха, нервової системи, кровообігу та інших станів.","Нудота, порушення рівноваги, нечіткість зору."],
-["vertigo","motor","Вертиго (системне запаморочення)","Ілюзія обертання або руху, хоча людина чи оточення нерухомі. Часто пов’язане з вестибулярною системою.","Нудота, блювання, ністагм, погіршення рівноваги."],
-["numbness","sensory","Оніміння","Зниження або втрата чутливості в певній ділянці тіла. Може виникати тимчасово або зберігатися тривалий час.","Поколювання, печіння, слабкість або незграбність рухів."],
-["tingling","sensory","Поколювання (парестезії)","Незвичні відчуття на шкірі — «мурашки», поколювання, повзання або печіння — без очевидного зовнішнього подразника.","Оніміння, зміна чутливості до дотику чи температури."],
-["weakness","motor","М’язова слабкість","Зменшення сили, через яке важче виконувати звичні рухи, утримувати предмети, вставати або ходити. Важливо відрізняти справжню втрату сили від втоми.","Швидка втомлюваність, незграбність, труднощі під час ходьби."],
-["tremor","motor","Тремор","Мимовільні ритмічні коливальні рухи частини тіла. Тремор може з’являтися у спокої, під час утримання пози або руху.","Скутість, сповільнення рухів, порушення точності."],
-["seizure","speech","Судомний напад","Раптовий епізод надмірної або синхронної електричної активності мозку, який може проявлятися по-різному — від короткого завмирання до судом.","Зміна усвідомлення, мимовільні рухи, сплутаність після епізоду."],
-["balance","motor","Порушення рівноваги та ходи","Труднощі з утриманням стійкого положення або координованою ходою. Вони можуть мати вестибулярні, мозочкові, сенсорні чи м’язові причини.","Хиткість, падіння, широка постановка ніг, невпевненість."],
-["memory","cognitive","Порушення пам’яті","Труднощі із запам’ятовуванням нової інформації, пригадуванням подій або утриманням потрібних відомостей.","Повторення запитань, забування домовленостей, труднощі з орієнтацією."],
-["concentration","cognitive","Порушення концентрації уваги","Складність зосередитися, підтримувати увагу або перемикатися між завданнями. На це можуть впливати сон, стрес, ліки та різні захворювання.","Швидка розумова втома, неуважність, повільніше виконання завдань."],
-["speech","speech","Порушення мовлення","Зміни здатності добирати слова, розуміти мовлення, вимовляти звуки або формувати зв’язні речення.","Пошук слів, нечітка вимова, труднощі з розумінням."],
-["vision","sensory","Порушення зору","Зміни гостроти, поля зору або сприйняття зображення. Причина може бути в очах, зорових шляхах або інших структурах нервової системи.","Двоїння, випадіння частини поля зору, спалахи або затуманення."],
-["hearing","sensory","Шум у вухах","Сприйняття дзвону, гулу, шипіння або іншого звуку без відповідного зовнішнього джерела.","Зниження слуху, відчуття закладеності, запаморочення."],
-["sleep","autonomic","Порушення сну","Труднощі із засинанням, підтриманням сну, надмірна сонливість або незвичні рухи й поведінка уві сні.","Денна сонливість, втома, зміни настрою та уваги."],
-["pain_neuropathic","sensory","Нейропатичний біль","Біль, пов’язаний із ураженням або хворобою соматосенсорної нервової системи. Часто описується як пекучий, стріляючий або схожий на електричний розряд.","Поколювання, алодинія, підвищена або знижена чутливість."],
-["consciousness","speech","Сплутаність свідомості","Порушення ясності мислення, уваги або орієнтації. Раптова поява сплутаності потребує термінової медичної оцінки.","Дезорієнтація, незв’язне мовлення, незвична поведінка."]
+["headache","pain","Ból głowy","Ból lub uczucie ciśnienia w głowie. Może być inny niż lokalizacja, intensywność, cierpliwość i charakter.","Nusa, wrażliwość na światło lub dźwięki, napięcie mięśni szyi."],
+["migraine","pain","Ból mifurilli","Przyczyny bólu głowy, często pulsujące, z jednej strony. Migrenom mogą towarzyszyć objawy neurologiczne i częste.","Nusa, wymioty, światło i dźwięk; czasami aura."],
+["dizziness","motor","Często","Poczucie odporności, zmiany otoczenia lub własnego ciała. Przyczyny mogą krążyć wokół wewnętrznych uszu, układu nerwowego, układu krążenia i innych stanów.","Nusa, zaburzenia równowagi, niejasne widzenie."],
+["vertigo","motor","Zawroty głowy (system zamrażania)","Iluzja obrotu lub ruchu, choć osoba lub środowisko są nieruchome. Często podłączony do systemu operacyjnego.","Nastu, rzyganie, pokorne, pogorszenie równowagi."],
+["numbness","sensory","Bezczynny","Niszczenie lub utrata wrażliwości w określonym obszarze ciała. Może spędzisz tu trochę czasu albo trochę czasu.","Palenie, pieczenie, słabe lub niezręczne ruchy."],
+["tingling","sensory","Zamiatanie (partyzja)","To dziwne uczucie, jeśli chodzi o skórę - \"mrówki\", ocenę, leczenie lub picie - bez oczywistego zewnętrznego ołowiu.","Opium, zmiana wrażliwości na dotyk lub temperaturę."],
+["weakness","motor","osłabienie mięśni","Zmniejszenie siły, która jest trudniejsza do wykonywania normalnych ruchów, zachować obiekty, wstać lub chodzić. Ważne jest, aby odróżnić prawdziwą utratę siły od drugiej.","Szybko zmęczony, niezręczny, trudności w chodzeniu."],
+["tremor","motor","Tremore","Bezmyślny ruch rytmiczny części ciała. Tremore może pojawić się w pokoju, gdy postawa lub ruch jest utrzymywany.","Nacisk, powolne ruchy, precyzyjne naruszenie."],
+["seizure","speech","Atak powierzchniowy","Nagły epizod nadmiernej lub synchronicznej aktywności elektrycznej mózgu, który może wystąpić inaczej od krótkiego wyginięcia do osądu.","Zmiana świadomości, pokojowe ruchy, dezorientacja po odcinku."],
+["balance","motor","Popraw równowagę i idź","Ciężko utrzymać stałą pozycję lub skoordynowany chód. Mogą mieć konta, mozaiki, sensoryczne lub mięśni.","Pasja, upadek, szeroki projekt nóg, niepewność."],
+["memory","cognitive","Naruszenie pamięci","Nowe problemy z informacjami, korekcja zdarzeń lub obsługa wymaganych informacji.","Ponowne pytania, ustalenia, trudności z orientacją."],
+["concentration","cognitive","Uwaga Koncentracja","Skup się, zachowaj uwagę lub przełącz między zadaniami. Może wpływać na sen, stres, leki i różne choroby.","Szybkie umysłowe wtórne, zaniedbanie, wolniejsze zadania."],
+["speech","speech","Rozdzielczość mowy","Zmiana możliwości podróżowania słowami, rozumienia mowy, mówienia dźwiękami lub tworzenia powiązanych zdań.","Szukanie słów, trochę wymowy, problem z zrozumieniem."],
+["vision","sensory","Zobacz naruszenie","Zmiana nagości, pola widzenia lub widoku. Powodem może być w oczach, czapki wizualne lub inne struktury układu nerwowego.","Wiertło, spadające część pola widzenia, flary lub mgławice."],
+["hearing","sensory","Hałas w uszach","Biorąc dzwonek, gęś, syczenie lub inny dźwięk bez odpowiedniego zewnętrznego źródła.","Uczucie destrukcji słuchu, poczucie instytucji, zawroty głowy."],
+["sleep","autonomic","Naruszenie zasad snu","Problemy ze snem, wsparcie snu, nadmierna senność lub niezwykłe ruchy i zachowanie w snach.","Senność Denna, wtórne, wahania nastroju i uwaga."],
+["pain_neuropathic","sensory","Ból neurosoryczny","Ból związany z uranem lub naczyniowym układem nerwowym. Jest często opisywany jako jaskinia, strzelanina lub rodzaj wyładowań elektrycznych.","Polowanie, powietrze, zwiększona lub zmniejszona wrażliwość."],
+["consciousness","speech","Zużycie świadomości","Uzgodnienie jasności myślenia, uwagi lub orientacji. Nagle pojawiają się komplikacje, które wymagają pilnych ocen medycznych.","Dezorientacja, niezwiązana mowa, niezwykłe zachowanie."]
 ],
 en:[
 ["headache","pain","Headache","Pain or pressure in the head. It can vary in location, intensity, duration and character.","Nausea, sensitivity to light or sound, neck muscle tension."],
@@ -94,7 +94,7 @@ function render(){
   const summary=document.createElement("summary");summary.textContent=ui.more;
   const relatedTitle=document.createElement("strong");relatedTitle.textContent=ui.related;
   const related=document.createElement("p");related.textContent=item.related;
-  const note=document.createElement("small");note.className="symptom-education-note";note.textContent=locale==="uk"?"Інформація для ознайомлення, не діагноз.":locale==="en"?"For information only; not a diagnosis.":"Informacja edukacyjna, nie diagnoza.";
+  const note=document.createElement("small");note.className="symptom-education-note";note.textContent=locale==="uk"?"Informacje do odczytania, nie diagnozy.":locale==="en"?"For information only; not a diagnosis.":"Informacja edukacyjna, nie diagnoza.";
   details.append(summary,relatedTitle,related,note);article.append(top,title,description,details);fragment.append(article);
  }
  grid.replaceChildren(fragment);
