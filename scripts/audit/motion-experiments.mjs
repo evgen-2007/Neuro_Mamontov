@@ -5,7 +5,7 @@ import path from "node:path";
 const base = process.env.MOTION_AUDIT_URL || "http://127.0.0.1:8082";
 const output = process.env.MOTION_AUDIT_OUTPUT || "audit-results/motion";
 fs.mkdirSync(output, { recursive: true });
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH, args: ["--no-sandbox"] });
 const results = [];
 try {
   // Experiment 1: duration is zero, but the stagger token is deliberately left intact.
