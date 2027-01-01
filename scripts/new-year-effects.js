@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '20270102-new-year-8';
+  const VERSION = '20270102-new-year-9';
   const month = new Date().getMonth();
   if (month !== 11 && month !== 0) return;
 
@@ -22,12 +22,12 @@
   function createFirBough(x, y, angle, scale, tone, flip) {
     const leaves = [];
     const length = 104;
-    for (let i = 0; i < 15; i += 1) {
-      const t = 0.12 + i * 0.052;
+    for (let i = 0; i < 24; i += 1) {
+      const t = 0.075 + i * 0.037;
       const px = length * t;
-      const spread = (9 + Math.sin(t * Math.PI) * 17) * (0.75 + (i % 4) * 0.11);
+      const spread = (8 + Math.sin(t * Math.PI) * 18) * (0.78 + (i % 5) * 0.075);
       const side = flip ? -1 : 1;
-      const leafLen = 15 + (i % 5) * 2.2;
+      const leafLen = 13 + (i % 6) * 1.8;
       const bend = (i % 2 ? 1 : -1) * 3.5;
       for (const sign of [-1, 1]) {
         const dy = sign * spread;
@@ -38,7 +38,8 @@
           ' ' + tipX + ' ' + tipY +
           ' Q' + (px - leafLen * 0.18) + ' ' + (dy + sign * leafLen * 0.25) +
           ' ' + (px + 1) + ' ' + (dy + 1) + ' Z';
-        leaves.push('<path class="nh-needle nh-needle-' + tone + '" d="' + d + '"/>');
+        leaves.push('<path class="nh-needle nh-needle-' + tone + '" d="' + d + '"/>',
+          '<path class="nh-needle-highlight" d="M' + (px - 2) + ' ' + dy + ' Q' + (px - leafLen * 0.22) + ' ' + (dy + sign * leafLen * 0.42) + ' ' + tipX + ' ' + tipY + '"/>');
       }
     }
     return '<g class="nh-fir-bough" transform="translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + scale + ')">' +
@@ -94,7 +95,7 @@
       '<path class="nh-wire" d="M12 54 C75 101 112 17 177 58 S279 111 341 58 S443 17 505 59 S607 111 669 58 S771 17 833 59 S935 111 997 58 S1110 17 1188 59"/>' +
       bulbs.join('') + ornaments +
       '<g class="nh-snowflakes"><text x="245" y="26">❄</text><text x="470" y="135">❄</text><text x="735" y="23">❄</text><text x="970" y="132">❄</text></g>' +
-      '<path class="nh-star" d="M600 2 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1z"/>' +
+      '<path class="nh-star" d="M600 1 L606 13 L619 5 L612 19 L628 22 L612 27 L619 41 L606 33 L600 47 L594 33 L581 41 L588 27 L572 22 L588 19 L581 5 L594 13 Z"/>' +
       '</svg>';
   }
 
