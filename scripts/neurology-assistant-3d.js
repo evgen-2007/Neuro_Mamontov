@@ -323,6 +323,10 @@
       }
     }
 
+    const controlsDock = document.createElement('div');
+    controlsDock.className = 'na-3d-controls';
+    stage.insertAdjacentElement('afterend', controlsDock);
+
     const toolbar = document.createElement('div');
     toolbar.className = 'na-3d-toolbar';
     toolbar.innerHTML =
@@ -330,7 +334,7 @@
       '<button type="button" data-zoom="out" aria-label="' + copy.zoomOut + '" title="' + copy.zoomOut + '">−</button>' +
       '<button type="button" data-reset aria-label="' + copy.reset + '" title="' + copy.reset + '">↺</button>' +
       '<button type="button" data-spin aria-pressed="false">' + copy.spin + '</button>';
-    stage.appendChild(toolbar);
+    controlsDock.appendChild(toolbar);
 
     const sexbar = document.createElement('div');
     sexbar.className = 'na-3d-sexbar';
@@ -338,7 +342,7 @@
       '<span class="na-3d-control-label">' + (lang === 'uk' ? 'Модель' : lang === 'pl' ? 'Model' : 'Model') + '</span>' +
       '<button type="button" data-sex="male" aria-pressed="true">' + copy.male + '</button>' +
       '<button type="button" data-sex="female" aria-pressed="false">' + copy.female + '</button>';
-    stage.appendChild(sexbar);
+    controlsDock.appendChild(sexbar);
     sexbar.querySelectorAll('[data-sex]').forEach(button => button.addEventListener('click', () => {
       if (button.dataset.sex !== currentSex) loadModel(button.dataset.sex);
     }));
@@ -349,7 +353,7 @@
     layerbar.innerHTML = layerNames.map(layer =>
       '<button type="button" data-layer="' + layer + '" aria-pressed="' + String(layerDefaults[layer]) + '">' + copy[layer] + '</button>'
     ).join('');
-    stage.appendChild(layerbar);
+    controlsDock.appendChild(layerbar);
     layerbar.querySelectorAll('[data-layer]').forEach(button => {
       const layer = button.dataset.layer;
       layerButtons.set(layer, button);
@@ -362,7 +366,7 @@
     const help = document.createElement('div');
     help.className = 'na-3d-help';
     help.textContent = copy.rotate;
-    stage.appendChild(help);
+    controlsDock.appendChild(help);
 
     const attribution = document.createElement('p');
     attribution.className = 'na-3d-attribution';
@@ -379,7 +383,7 @@
     licenceLink.textContent = 'CC BY 4.0';
     attribution.append(projectLink, ' · ', licenceLink);
     const panel = stage.closest('.na-panel');
-    if (panel) panel.appendChild(attribution);
+    if (panel) controlsDock.after(attribution);
 
     toolbar.querySelector('[data-zoom="in"]').addEventListener('click', () => {
       camera.position.sub(controls.target).multiplyScalar(0.86).add(controls.target);
@@ -469,6 +473,7 @@
       controls.dispose();
       disposeModel();
       renderer.dispose();
+      controlsDock.remove();
       toolbar.remove();
       sexbar.remove();
       layerbar.remove();
