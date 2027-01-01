@@ -182,30 +182,44 @@
     if (document.title && dictionary[document.title]) document.title = dictionary[document.title];
   }
 
+  const parts = location.pathname.split('/').filter(Boolean);
+  const localeIndex = parts.findIndex(part => part === 'en' || part === 'pl');
+  const language = localeIndex >= 0 ? parts[localeIndex] : 'uk';
+
+  // Restore canonical language codes from the visible flag. Locale generation
+  // may translate button attributes, so the flag is the stable identifier.
+  const flagToLanguage = { '🇺🇦': 'uk', '🇬🇧': 'en', '🇵🇱': 'pl' };
+  document.querySelectorAll('[data-translate-lang]').forEach(button => {
+    const flag = button.querySelector('span[aria-hidden="true"]');
+    const detected = flag && flagToLanguage[flag.textContent.trim()];
+    if (detected) button.setAttribute('data-translate-lang', detected);
+  });
+
   document.addEventListener('click', event => {
-    const button = event.target.closest('[data-translate-lang]');
+    const target = event.target instanceof Element ? event.target : event.target.parentElement;
+    const button = target && target.closest('[data-translate-lang]');
     if (!button) return;
-    const language = button.getAttribute('data-translate-lang');
-    if (!['uk', 'en', 'pl'].includes(language)) return;
+    const nextLanguage = button.getAttribute('data-translate-lang');
+    if (!['uk', 'en', 'pl'].includes(nextLanguage)) return;
     event.preventDefault();
     event.stopPropagation();
-    navigate(language);
+    navigate(nextLanguage);
   }, true);
 
-  const parts = location.pathname.split('/').filter(Boolean);
-  const language = parts.includes('en') ? 'en' : parts.includes('pl') ? 'pl' : 'uk';
   document.documentElement.lang = language;
   document.querySelectorAll('[data-current-flag]').forEach(element => {
     element.textContent = language === 'en' ? '🇬🇧' : language === 'pl' ? '🇵🇱' : '🇺🇦';
+    element.setAttribute('aria-hidden', 'true');
   });
   document.querySelectorAll('[data-translate-lang]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.getAttribute('data-translate-lang') === language));
   });
   if (language !== 'uk') {
+    const applyTranslation = () => translatePage(language);
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => translatePage(language), { once: true });
+      document.addEventListener('DOMContentLoaded', applyTranslation, { once: true });
     } else {
-      translatePage(language);
+      applyTranslation();
     }
   }
 })();
