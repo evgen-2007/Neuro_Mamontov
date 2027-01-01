@@ -177,10 +177,11 @@ document.getElementById('naSubmit').addEventListener('click',()=>{
  document.getElementById('naMeta').textContent=details.join(' · ');
  const associated=checked('associated').map(i=>locale.associated.options[i]);
  const urgentOnset=when===d.whenOpts[0];
- const urgentAssociated=associated.some(x=>/мовлен|speech|mowy|розумін|understanding|twarz|oblicz|асиметр|facial|widzenia|vision|зору|непритом|faint|omdlen|судом|seizure|drgawk|груд|chest|klatce|задиш|breath|duszno|температур|fever|gorącz|bladder|pęcherz|сечовипуск|контролю сеч|stiffness|sztywność|скутіст|neck|karku/i.test(x));
+ const urgentAssociated=associated.some(x=>/непритом|faint|omdlen|судом|seizure|drgawk|груд|chest|klatce|задиш|breath|duszno|температур|fever|gorącz|bladder|pęcherz|сечовипуск|контролю сеч|stiffness|sztywność|скутіст|neck|karku/i.test(x));
+ const suddenNeurological=urgentOnset&&associated.some(x=>/мовлен|speech|mowy|розумін|understanding|twarz|oblicz|асиметр|facial|widzenia|vision|зору|headache|головний біль|ból głowy/i.test(x));
  const suddenFocal=urgentOnset&&side&&(/ліворуч|праворуч|left side|right side|lewej|prawej/i.test(side))&&symptoms.some(i=>[1,3,6,8].includes(i));
  const worsening=trend===locale.trend.options[0]&&Number(severity&&severity.value)>=8;
- const urgent=urgentAssociated||suddenFocal||(urgentOnset&&symptoms.some(i=>[3,6,8].includes(i)))||worsening;
+ const urgent=urgentAssociated||suddenNeurological||suddenFocal||(urgentOnset&&symptoms.some(i=>[3,6,8].includes(i)))||worsening;
  document.getElementById('naWarning').hidden=!urgent;
  result.hidden=false;
  result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
