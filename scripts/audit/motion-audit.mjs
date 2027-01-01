@@ -15,16 +15,17 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await page.locator("#catalogGrid .card").first().waitFor();
+  await page.locator("#diseaseList .card").first().waitFor();
 
   const initial = await page.evaluate(() => {
-    const cards = [...document.querySelectorAll("#catalogGrid > .card")];
+    const cards = [...document.querySelectorAll("#diseaseList > .card")];
     return {
       count: cards.length,
       firstAnimation: getComputedStyle(cards[0]).animationName,
       firstDelay: getComputedStyle(cards[0]).animationDelay,
       secondDelay: cards[1] ? getComputedStyle(cards[1]).animationDelay : null,
       firstCardName: cards[0]?.style.viewTransitionName,
+      firstImageName: cards[0]?.querySelector("img")?.style.viewTransitionName,
       nativeViewTransitions: typeof document.startViewTransition === "function",
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches
     };
@@ -32,6 +33,7 @@ try {
   assert(initial.count > 0, "Каталог не створив статичні картки");
   assert(initial.firstAnimation === "catalog-card-enter", "Картка не має keyframes-анімації");
   assert(initial.firstCardName === "match-element", "Картці не призначено match-element");
+  assert(initial.firstImageName?.startsWith("disease-"), "Зображенню картки не призначено спільне ім’я за ID");
   assert(initial.secondDelay !== null, "Не знайдено другу картку для перевірки stagger");
   assert(Number.parseFloat(initial.secondDelay) > 0, "Stagger-крок не застосувався до другої картки");
   await page.screenshot({ path: path.join(output, "catalog-entrance.png"), fullPage: true });
@@ -44,15 +46,16 @@ try {
       return native(callback);
     };
   });
-  const search = page.locator("#searchInput");
-  if (await search.count()) {
-    await search.fill("ischemic stroke");
+  const sort = page.locator("#catalogSort");
+  if (await sort.count()) {
+    await sort.selectOption("title-desc");
     await page.waitForTimeout(500);
   }
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
   results.push({ browser: "Chromium", initial, transitionCalls, consoleErrors: errors });
 
-  await page.goto(base + "/details.html?id=ischemic-stroke", { waitUntil: "networkidle" });
+  await page.locator("#diseaseList .card a").first().click();
+  await page.waitForURL(/details\\.html/);
   await page.locator("#diseaseTitle").waitFor();
   const detail = await page.evaluate(() => ({
     title: document.querySelector("#diseaseTitle")?.textContent,
@@ -65,9 +68,9 @@ try {
   const reducedContext = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1365, height: 900 } });
   const reducedPage = await reducedContext.newPage();
   await reducedPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await reducedPage.locator("#catalogGrid .card").first().waitFor();
+  await reducedPage.locator("#diseaseList .card").first().waitFor();
   const reduced = await reducedPage.evaluate(() => {
-    const cards = [...document.querySelectorAll("#catalogGrid > .card")];
+    const cards = [...document.querySelectorAll("#diseaseList > .card")];
     const infinite = document.getAnimations().filter(animation => {
       const timing = animation.effect?.getTiming?.();
       return timing?.iterations === Infinity && animation.playState !== "finished";
@@ -98,11 +101,11 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await page.locator("#catalogGrid .card").first().click();
+  await page.locator("#diseaseList .card").first().click();
   await page.waitForURL(/cerebrovascular\.html/);
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
   assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
-  results.push({ browser: "Firefox", status: "catalog-to-section-navigation-ok", viewTransitionsSupported: supported, fallbackWorks: true });
+  results.push({ browser: "Firefox", status: "catalog-to-details-navigation-ok", viewTransitionsSupported: supported, fallbackWorks: true });
 } finally {
   await firefoxBrowser.close();
 }
