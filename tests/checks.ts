@@ -4,6 +4,7 @@ import { isDisease, parseList, parseOne } from "../src/parse.js";
 import { createMockService, readMockOptions } from "../src/mock-service.js";
 import { createLatestRequest, withTimeout } from "../src/latest-request.js";
 import { loadDetails } from "../src/details-loader.js";
+import { prefersReducedMotion, canUseViewTransitions, updateWithTransition, setTransitionName } from "../src/motion.js";
 import type { Disease } from "../src/types/disease.js";
 import type { DiseaseService } from "../src/disease-service.js";
 
@@ -136,6 +137,20 @@ async function checkOptions(): Promise<void> {
   const invalid = readMockOptions("?delay=-1&failureRate=4");
   assert(invalid.delay === undefined && invalid.failureRate === 0, "некоректні параметри замінюються типовими");
 }
+
+async function checkMotionUtilities(): Promise<void> {
+  assert(prefersReducedMotion() === false, "Node test environment defaults to no reduced-motion preference");
+  assert(canUseViewTransitions() === false, "View Transitions are unavailable without a browser document");
+  let updated = false;
+  const transition = updateWithTransition(() => { updated = true; });
+  assert(updated && transition === null, "updateWithTransition runs synchronously without browser support");
+  const element = { style: { viewTransitionName: "" } } as unknown as HTMLElement;
+  assert(setTransitionName(element, "c1") === "disease-c1", "safe alphanumeric identifier");
+  assert(setTransitionName(element, "1f3a") === "disease-1f3a", "leading digit is protected by prefix");
+  assert(setTransitionName(element, "alpha beta") === "disease-alpha-20-beta", "spaces are escaped in transition identifiers");
+  assert(element.style.viewTransitionName === "disease-alpha-20-beta", "transition name is applied to the element");
+}
+
 async function checkParallelTiming(): Promise<void> {
   const api = service(0, 100);
   const sequentialStart = performance.now();
@@ -167,7 +182,8 @@ async function runChecks(): Promise<void> {
     ["details NotFoundError", checkDetailsNotFound],
     ["latest request", checkLatestRequest],
     ["readMockOptions", checkOptions],
-    ["parallel timing", checkParallelTiming]
+    ["parallel timing", checkParallelTiming],
+    ["motion utilities", checkMotionUtilities]
   ];
   for (const [name, check] of checks) {
     await check();
