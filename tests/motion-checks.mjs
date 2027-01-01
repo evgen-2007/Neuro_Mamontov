@@ -38,7 +38,7 @@ const checks = [
   ["full catalogue wires filter, sort and pagination", /id="catalogFilters"/.test(page) && /name="sort"/.test(page) && /id="catalogPagination"/.test(page) && /scripts\/catalog-page\.js/.test(page)],
   ["View Transitions support and reduced-motion guard", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /updateWithTransition/.test(catalog)],
   ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")],
-  ["offline caches invalidated for all locales", /neuro-guide-offline-v24/.test(sw) && /neuro-guide-offline-v17/.test(enSw) && /neuro-guide-offline-v14/.test(plSw) && /\.\/catalog\.html/.test(sw)],
+  ["offline caches invalidated for all locales", /neuro-guide-offline-v24/.test(sw) && /neuro-guide-offline-v18/.test(enSw) && /neuro-guide-offline-v15/.test(plSw) && /\.\/catalog\.html/.test(sw)],
   ["motion runtime and reduced-motion skeletons match in EN/PL", enMotion.includes("findMessage") && plMotion.includes("findMessage") && /--motion-skeleton-duration:\s*0ms/.test(enCss) && /--motion-skeleton-duration:\s*0ms/.test(plCss)],
   ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)],
   ["skeleton shimmer animates compositor transform only", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
