@@ -4,6 +4,85 @@
     const STYLE_ID = 'neuro-guide-theme-runtime';
 
     const THEME_CSS = `
+
+        /* Contact intro intentionally mirrors the homepage hero, without its badge. */
+        html[data-theme] .contacts-page-banner {
+            display: block !important;
+            box-sizing: border-box !important;
+            padding: 2.25rem 2.25rem !important;
+            margin-bottom: 1.75rem !important;
+            border-radius: 14px !important;
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #1d4ed8 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.22) !important;
+            border: 1px solid rgba(147, 197, 253, 0.25) !important;
+        }
+        html[data-theme] .contacts-page-banner :is(h1, p, span, strong, small) {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }
+        html[data-theme] .contacts-page-banner p { color: #e2e8f0 !important; }
+        html[data-theme] .contacts-page-banner .contacts-banner-eyebrow { display: none !important; }
+
+        /* Keep the selected theme and native controls in sync on mobile browsers. */
+        html[data-theme="light"] { color-scheme: light !important; }
+        html[data-theme="dark"] { color-scheme: dark !important; }
+
+        /* Homepage cards and search controls use a deliberate palette in both themes. */
+        html[data-theme="light"] main .home-search-panel,
+        html[data-theme="light"] main .home-stat,
+        html[data-theme="light"] main .home-category-card,
+        html[data-theme="light"] main .home-step {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        html[data-theme="light"] main .home-search-form input {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+            -webkit-text-fill-color: #0f172a !important;
+        }
+        html[data-theme="light"] main .home-search-form input::placeholder {
+            color: #64748b !important;
+            -webkit-text-fill-color: #64748b !important;
+            opacity: 1 !important;
+        }
+        html[data-theme="light"] main :is(.home-search-panel, .home-stat, .home-category-card, .home-step) :is(h2, h3, p, strong, span) {
+            color: inherit;
+        }
+
+        html[data-theme="dark"] main .home-search-panel,
+        html[data-theme="dark"] main .home-stat,
+        html[data-theme="dark"] main .home-category-card,
+        html[data-theme="dark"] main .home-step {
+            background: #1e293b !important;
+            background-color: #1e293b !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+        }
+        html[data-theme="dark"] main .home-search-form input {
+            background: #172338 !important;
+            background-color: #172338 !important;
+            color: #f8fafc !important;
+            border-color: #475569 !important;
+            -webkit-text-fill-color: #f8fafc !important;
+        }
+        html[data-theme="dark"] main .home-search-form input::placeholder {
+            color: #cbd5e1 !important;
+            -webkit-text-fill-color: #cbd5e1 !important;
+            opacity: 1 !important;
+        }
+        html[data-theme="dark"] main :is(.home-search-panel, .home-stat, .home-category-card, .home-step) :is(h2, h3, p, strong, span) {
+            color: inherit;
+        }
+
+        @media (max-width: 600px) {
+            html[data-theme] .contacts-page-banner { padding: 1.5rem 1.25rem !important; }
+        }
+
         /* =========================================================
            ФУТЕР, БАНЕРИ ТА КНОПКИ ДІЙ: ЗАВЖДИ ЧІТКИЙ БІЛИЙ ТЕКСТ
            ========================================================= */
