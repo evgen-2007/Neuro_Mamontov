@@ -40,7 +40,7 @@ const checks = [
   ["main group and subcategory filters work together", /name="group"/.test(page) && /data-group=/.test(page) && /option\.disabled=Boolean\(query\.group/.test(catalog) && /item\.sectionUrl===query\.group/.test(catalog) && /item\.category===query\.category/.test(catalog) && /group:groups\.includes\(group\)/.test(catalog)],
   ["catalogue controls filter the complete list without page reload", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /filteredItems\(\)/.test(catalog) && /history\[method\+"State"\]/.test(catalog)],
   ["compact catalogue tabs link directly to each disease page", /link\.href=item\.url/.test(catalog) && /catalog-disease-tab/.test(catalog) && details.includes("setTransitionName(heroImage,item.id)")],
-  ["offline caches invalidated for all locales", /neuro-guide-offline-v27/.test(sw) && /neuro-guide-offline-v21/.test(enSw) && /neuro-guide-offline-v18/.test(plSw) && /\.\/catalog\.html/.test(sw)],
+  ["offline caches invalidated for all locales", /neuro-guide-offline-v31/.test(sw) && /neuro-guide-offline-v25/.test(enSw) && /neuro-guide-offline-v22/.test(plSw) && /\.\/catalog\.html/.test(sw)],
   ["motion runtime and reduced-motion skeletons match in EN/PL", enMotion.includes("findMessage") && plMotion.includes("findMessage") && /--motion-skeleton-duration:\s*0ms/.test(enCss) && /--motion-skeleton-duration:\s*0ms/.test(plCss)],
   ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)],
   ["skeleton shimmer animates compositor transform only", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
