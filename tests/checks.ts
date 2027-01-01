@@ -144,11 +144,12 @@ async function checkMotionUtilities(): Promise<void> {
   let updated = false;
   const transition = updateWithTransition(() => { updated = true; });
   assert(updated && transition === null, "updateWithTransition runs synchronously without browser support");
-  const element = { style: { viewTransitionName: "" } } as unknown as HTMLElement;
+  let appliedName = "";
+  const element = { style: { setProperty: (_property: string, value: string) => { appliedName = value; } } } as unknown as HTMLElement;
   assert(setTransitionName(element, "c1") === "disease-c1", "safe alphanumeric identifier");
   assert(setTransitionName(element, "1f3a") === "disease-1f3a", "leading digit is protected by prefix");
   assert(setTransitionName(element, "alpha beta") === "disease-alpha-20-beta", "spaces are escaped in transition identifiers");
-  assert(element.style.viewTransitionName === "disease-alpha-20-beta", "transition name is applied to the element");
+  assert(appliedName === "disease-alpha-20-beta", "transition name is applied to the element");
 }
 
 async function checkParallelTiming(): Promise<void> {
