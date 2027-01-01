@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [css, motion, catalog, details, edit, html, page, restPages, sw, sitemap, classifications] = await Promise.all([
+const [css, motion, catalog, details, edit, html, page, restPages, sw, enSw, plSw, enCss, plCss, enMotion, plMotion, sitemap, classifications] = await Promise.all([
   readFile(new URL("../styles/style.css", import.meta.url), "utf8"),
   readFile(new URL("../scripts/motion.js", import.meta.url), "utf8"),
   readFile(new URL("../scripts/catalog-page.js", import.meta.url), "utf8"),
@@ -11,6 +11,12 @@ const [css, motion, catalog, details, edit, html, page, restPages, sw, sitemap, 
   readFile(new URL("../catalog.html", import.meta.url), "utf8"),
   readFile(new URL("../scripts/rest-pages.js", import.meta.url), "utf8"),
   readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
+  readFile(new URL("../en/service-worker.js", import.meta.url), "utf8"),
+  readFile(new URL("../pl/service-worker.js", import.meta.url), "utf8"),
+  readFile(new URL("../en/styles/style.css", import.meta.url), "utf8"),
+  readFile(new URL("../pl/styles/style.css", import.meta.url), "utf8"),
+  readFile(new URL("../en/scripts/motion.js", import.meta.url), "utf8"),
+  readFile(new URL("../pl/scripts/motion.js", import.meta.url), "utf8"),
   readFile(new URL("../sitemap.xml", import.meta.url), "utf8"),
   readFile(new URL("../classifications.html", import.meta.url), "utf8")
 ]);
@@ -32,7 +38,8 @@ const checks = [
   ["full catalogue wires filter, sort and pagination", /id="catalogFilters"/.test(page) && /name="sort"/.test(page) && /id="catalogPagination"/.test(page) && /scripts\/catalog-page\.js/.test(page)],
   ["View Transitions support and reduced-motion guard", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /updateWithTransition/.test(catalog)],
   ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")],
-  ["offline cache version bumped for catalog page", /neuro-guide-offline-v24/.test(sw) && /\.\/catalog\.html/.test(sw)],
+  ["offline caches invalidated for all locales", /neuro-guide-offline-v24/.test(sw) && /neuro-guide-offline-v17/.test(enSw) && /neuro-guide-offline-v14/.test(plSw) && /\.\/catalog\.html/.test(sw)],
+  ["motion runtime and reduced-motion skeletons match in EN/PL", enMotion.includes("findMessage") && plMotion.includes("findMessage") && /--motion-skeleton-duration:\s*0ms/.test(enCss) && /--motion-skeleton-duration:\s*0ms/.test(plCss)],
   ["full catalog linked and indexed", /href="catalog\.html"/.test(classifications) && /Neuro_Mamontov\/catalog\.html/.test(sitemap)],
   ["skeleton shimmer animates compositor transform only", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
   ["dialog has open/close discrete transitions", /dialog\[open\]/.test(css) && /transition-behavior:\s*allow-discrete/.test(css) && /transition-property:[^;]*display[^;]*overlay/.test(css) && /@starting-style[\s\S]*dialog\[open\]/.test(css)],
