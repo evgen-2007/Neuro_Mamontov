@@ -1489,9 +1489,6 @@
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .menu-toggle, .menu-toggle-lines span { transition: none; }
-  }
 }
 
 
@@ -1564,9 +1561,6 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
 }
 @media (width >= 48rem) {
   button.menu-toggle { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  button.menu-toggle, .menu-toggle-lines > span { transition: none; }
 }
 
 
@@ -1731,10 +1725,6 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   background: #1e3a8a !important;
   color: #fff !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .site-header .menu-toggle-icon,
-  .site-header .theme-toggle-btn { transition: none !important; }
-}
 
 
 /* Єдина адаптивна шапка на всіх сторінках */
@@ -1862,10 +1852,6 @@ html[ data-translation-error="true"] .language-switcher::after {
   .site-header .brand-title { font-size: .82rem; }
   .site-header .menu-toggle { margin-left: 0 !important; }
   .site-header .header-controls { margin-left: auto; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-header .language-current,
-  .site-header .language-options button { transition: none !important; }
 }
 
 /* На синьому банері новин текст завжди білий у світлій і темній темах. */
