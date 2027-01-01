@@ -2154,7 +2154,6 @@ html, html body {
     animation-delay: calc(var(--motion-stagger-step) * var(--stagger-index, 0));
   }
 
-  @view-transition { navigation: auto; }
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -2235,3 +2234,5 @@ html, html body {
   .site-header .language-options button:hover { background: #1e3a8a; color: #fff; }
   .site-header .header-container .theme-toggle-btn:hover { transform: translateY(-2px) rotate(-8deg); }
 }
+
+@view-transition { navigation: auto; }
