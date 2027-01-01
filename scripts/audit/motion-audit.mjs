@@ -23,7 +23,7 @@ try {
     animationEvents.push({
       id: animation.id,
       type: animation.type,
-      name: animation.source?.keyframesRule?.name ?? null,
+      name: animation.name ?? animation.source?.keyframesRule?.name ?? animation.source?.animationName ?? null,
       duration: animation.source?.duration ?? null
     });
   });
@@ -59,6 +59,28 @@ try {
   assert(initial.firstCardName === "match-element", "Картці не призначено match-element");
   assert(initial.firstImageName?.startsWith("disease-"), "Зображенню картки не призначено ID переходу");
   assert(initial.secondDelay !== null && Number.parseFloat(initial.secondDelay) > 0, "Stagger-крок не застосовано");
+
+  const transientMotion = await page.evaluate(async () => {
+    const selectors = ["[role='status']", "[data-error-state]", "[data-empty-state]"];
+    const elements = selectors.map(selector => {
+      const element = document.createElement("div");
+      if (selector === "[role='status']") element.setAttribute("role", "status");
+      else element.setAttribute(selector.slice(1, -1), "");
+      element.textContent = "Motion observer test";
+      document.body.append(element);
+      return element;
+    });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const result = elements.map(element => ({
+      selector: element.getAttribute("role") ? "[role=status]" :
+        element.hasAttribute("data-error-state") ? "[data-error-state]" : "[data-empty-state]",
+      animationCount: element.getAnimations().length,
+      animationName: element.getAnimations()[0]?.effect?.getTiming?.().duration ?? null
+    }));
+    elements.forEach(element => element.remove());
+    return result;
+  });
+  assert(transientMotion.every(item => item.animationCount > 0), "Error/empty/status messages did not animate");
   await page.screenshot({ path: path.join(output, "catalog-entrance.png"), fullPage: true });
 
   await page.evaluate(() => {
@@ -80,11 +102,13 @@ try {
     browser: "Chromium",
     catalog: initial,
     transitionCalls,
+    transientMotion,
     animationsPanelEvidence: {
       capturedByChromeDevToolsProtocol: true,
       animationEvents,
       observedCardEntrance: animationEvents.some(item => item.name === "catalog-card-enter"),
-      observedSkeletonShimmer: animationEvents.some(item => item.name === "skeleton-shimmer")
+      observedSkeletonShimmer: animationEvents.some(item => ["skeleton-shimmer", "rest-skeleton-shimmer"].includes(item.name)),
+      observedAnimationNames: [...new Set(animationEvents.map(item => item.name).filter(Boolean))]
     }
   });
 
