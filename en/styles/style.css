@@ -2622,3 +2622,45 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
   user-select: none;
   -webkit-user-select: none;
 }
+
+
+/* ENGLISH HEADER BRAND LINK: prevent inherited/global hover highlighting. */
+.site-header .header-container > a.logo-link,
+.site-header .header-container > a.logo-link:link,
+.site-header .header-container > a.logo-link:visited,
+.site-header .header-container > a.logo-link:hover,
+.site-header .header-container > a.logo-link:focus,
+.site-header .header-container > a.logo-link:focus-visible,
+.site-header .header-container > a.logo-link:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--header-text, #f8fafc) !important;
+  -webkit-text-fill-color: var(--header-text, #f8fafc) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-decoration: none !important;
+  outline: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.site-header .header-container > a.logo-link > *,
+.site-header .header-container > a.logo-link:hover > *,
+.site-header .header-container > a.logo-link:focus > *,
+.site-header .header-container > a.logo-link:active > * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--header-text, #f8fafc) !important;
+  -webkit-text-fill-color: var(--header-text, #f8fafc) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-decoration: none !important;
+}
+.site-header .header-container > a.logo-link::before,
+.site-header .header-container > a.logo-link::after {
+  content: none !important;
+  display: none !important;
+}
