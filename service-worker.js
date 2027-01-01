@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'neuro-guide-offline-v10';
+const CACHE_NAME = 'neuro-guide-offline-v11';
 const CORE_FILES = [
     './',
     './index.html',
@@ -8,6 +8,10 @@ const CORE_FILES = [
     './scripts/offline-images.js',
     './scripts/theme.js',
     './scripts/language-switcher.js',
+    './scripts/mortality-chart.js',
+    './about.html',
+    './en/about.html',
+    './pl/about.html',
     './no_internet.png'
 ];
 
