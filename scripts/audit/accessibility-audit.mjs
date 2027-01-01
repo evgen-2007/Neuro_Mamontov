@@ -17,7 +17,8 @@ const browser = await chromium.launch({ headless: true, executablePath: process.
 const results = [];
 try {
   for (const target of targets) {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(new URL(target.url, base).href, { waitUntil: "domcontentloaded", timeout: 45000 });
@@ -89,7 +90,7 @@ try {
       accessibilityTree,
       pageErrors: errors
     });
-    await page.close();
+    await context.close();
   }
 } finally {
   await browser.close();
