@@ -658,21 +658,52 @@
             }
         }
 
-        if (!footer.querySelector('.footer-support')) {
-            const lang = (document.documentElement.lang || 'uk').toLowerCase();
-            const copy = lang.startsWith('en')
-                ? { kicker: 'With support from', name: 'Sumy State University · Department of Computer Science', alt: 'Department of Computer Science, Sumy State University logo' }
-                : lang.startsWith('pl')
-                    ? { kicker: 'Przy wsparciu', name: 'Sumskiego Uniwersytetu Państwowego · Katedry Nauk Komputerowych', alt: 'Logo Katedry Nauk Komputerowych Sumskiego Uniwersytetu Państwowego' }
-                    : { kicker: 'За підтримки', name: 'Сумського державного університету · Кафедри комп’ютерних наук', alt: 'Логотип кафедри комп’ютерних наук СумДУ' };
+        const lang = (document.documentElement.lang || 'uk').toLowerCase();
+        const copy = lang.startsWith('en')
+            ? { kicker: 'With support from', name: 'Sumy State University · Department of Computer Science', alt: 'Department of Computer Science, Sumy State University logo' }
+            : lang.startsWith('pl')
+                ? { kicker: 'Przy wsparciu', name: 'Sumskiego Uniwersytetu Państwowego · Katedry Nauk Komputerowych', alt: 'Logo Katedry Nauk Komputerowych Sumskiego Uniwersytetu Państwowego' }
+                : { kicker: 'За підтримки', name: 'Сумського державного університету · Кафедри комп’ютерних наук', alt: 'Логотип кафедри комп’ютерних наук СумДУ' };
 
-            const support = document.createElement('div');
+        let support = footer.querySelector('.footer-support');
+        if (!support) {
+            support = document.createElement('div');
             support.className = 'footer-support';
-            support.innerHTML = '<img class="footer-support-logo" src="https://cs.sumdu.edu.ua/wp-content/uploads/2026/11/cs-sumdu-logo-140.webp" alt="' + copy.alt + '" width="70" loading="lazy" decoding="async"><span class="footer-support-copy"><span class="footer-support-kicker"></span><strong></strong></span>';
-            support.querySelector('.footer-support-kicker').textContent = copy.kicker;
-            support.querySelector('strong').textContent = copy.name;
             footer.appendChild(support);
         }
+
+        let logo = support.querySelector('.footer-support-logo');
+        if (!logo) {
+            logo = document.createElement('img');
+            logo.className = 'footer-support-logo';
+            support.prepend(logo);
+        }
+        logo.src = 'https://cs.sumdu.edu.ua/wp-content/uploads/2026/11/cs-sumdu-logo-140.webp';
+        logo.alt = copy.alt;
+        logo.width = 70;
+        logo.loading = 'lazy';
+        logo.decoding = 'async';
+
+        let copyWrap = support.querySelector('.footer-support-copy');
+        if (!copyWrap) {
+            copyWrap = document.createElement('span');
+            copyWrap.className = 'footer-support-copy';
+            support.appendChild(copyWrap);
+        }
+        let kicker = copyWrap.querySelector('.footer-support-kicker');
+        if (!kicker) {
+            kicker = document.createElement('span');
+            kicker.className = 'footer-support-kicker';
+            copyWrap.prepend(kicker);
+        }
+        kicker.textContent = copy.kicker;
+
+        let name = copyWrap.querySelector('strong');
+        if (!name) {
+            name = document.createElement('strong');
+            copyWrap.appendChild(name);
+        }
+        name.textContent = copy.name;
     }
 
     // New Year decoration: active from 25 December through 19 January (local calendar).
