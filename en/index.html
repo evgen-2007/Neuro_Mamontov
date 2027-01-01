@@ -311,6 +311,48 @@
             transform: translateY(0);
         }
 
+
+        /* Staggered entrance for the homepage hero content. */
+        @keyframes hero-content-enter {
+            from { opacity: 0; translate: 0 14px; }
+            to { opacity: 1; translate: 0 0; }
+        }
+
+        .hero-banner > .hero-badge,
+        .hero-banner > h1,
+        .hero-banner > .hero-lead,
+        .hero-banner > .hero-actions > a,
+        .hero-banner > .hero-highlights > .hero-highlight-item,
+        .hero-banner :is(input, textarea, select) {
+            animation: hero-content-enter var(--motion-duration-slow) var(--motion-ease-emphasized) both;
+        }
+
+        .hero-banner > .hero-badge { animation-delay: 60ms; }
+        .hero-banner > h1 { animation-delay: 140ms; }
+        .hero-banner > .hero-lead { animation-delay: 220ms; }
+        .hero-banner > .hero-actions > a:nth-child(1) { animation-delay: 320ms; }
+        .hero-banner > .hero-actions > a:nth-child(2) { animation-delay: 390ms; }
+        .hero-banner > .hero-actions > a:nth-child(3) { animation-delay: 460ms; }
+        .hero-banner > .hero-actions > a:nth-child(4) { animation-delay: 530ms; }
+        .hero-banner > .hero-highlights > .hero-highlight-item:nth-child(1) { animation-delay: 620ms; }
+        .hero-banner > .hero-highlights > .hero-highlight-item:nth-child(2) { animation-delay: 700ms; }
+        .hero-banner > .hero-highlights > .hero-highlight-item:nth-child(3) { animation-delay: 780ms; }
+        .hero-banner > .hero-highlights > .hero-highlight-item:nth-child(4) { animation-delay: 860ms; }
+        .hero-banner :is(input, textarea, select) { animation-delay: 560ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-banner > .hero-badge,
+            .hero-banner > h1,
+            .hero-banner > .hero-lead,
+            .hero-banner > .hero-actions > a,
+            .hero-banner > .hero-highlights > .hero-highlight-item,
+            .hero-banner :is(input, textarea, select) {
+                animation: none;
+                translate: none;
+                opacity: 1;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero-banner {
                 padding: 1.45rem 1.2rem;
