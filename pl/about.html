@@ -331,7 +331,28 @@
             border-top: 1px solid #1e40af;
             margin-top: 3rem;
         }
-    </style>
+    
+        .mortality-dashboard{display:grid;gap:1rem;margin:1.25rem 0}
+        .mortality-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+        .mortality-controls label{font-weight:650}
+        .mortality-controls select{min-width:min(100%,280px);padding:.7rem 2.2rem .7rem .9rem;border:1px solid var(--border-color,#cbd5e1);border-radius:12px;background:var(--card-bg,#fff);color:var(--text-color,inherit);font:inherit}
+        .mortality-status{min-height:1.5rem;color:var(--text-secondary,#64748b)}
+        .mortality-chart-card{padding:1.1rem;border:1px solid var(--border-color,rgba(148,163,184,.3));border-radius:18px;background:var(--card-bg,rgba(148,163,184,.06));box-shadow:0 10px 30px rgba(15,23,42,.06)}
+        .mortality-chart-card h3{margin:.1rem 0 1rem;font-size:1.08rem}
+        .mortality-svg-wrap{width:100%;overflow-x:auto}
+        .mortality-svg-wrap svg{display:block;width:100%;min-width:520px;height:auto;overflow:visible}
+        .mortality-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:mortality-draw 1.35s ease forwards}
+        @keyframes mortality-draw{to{stroke-dashoffset:0}}
+        .mortality-legend{display:flex;flex-wrap:wrap;gap:1rem;margin:0 0 .65rem;font-size:.9rem}
+        .mortality-legend span{display:inline-flex;align-items:center;gap:.45rem}
+        .mortality-legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+        .mortality-unit,.mortality-no-data{font-size:.88rem;color:var(--text-secondary,#64748b)}
+        .mortality-notes{padding:1rem 1.1rem;border-left:3px solid #3b82f6;background:rgba(59,130,246,.07);border-radius:0 12px 12px 0;font-size:.9rem}
+        .mortality-notes p:last-child{margin-bottom:0}
+        @media(prefers-reduced-motion:reduce){.mortality-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+        @media(max-width:600px){.mortality-chart-card{padding:.75rem}.mortality-svg-wrap svg{min-width:480px}}
+
+</style>
 </head>
 <body id="top">
 
@@ -417,52 +438,15 @@
             </section>
 
             <section id="stats">
-                <h2>Statystyki chorób według klasyfikacji</h2>
-                <div class="table-wrapper">
-                    <table>
-                        <caption>Orientacyjne wskaźniki epidemiologiczne według klas chorób (dane WHO / GBD)</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Klasyfikacja</th>
-                                <th scope="col">Kod ICD-11</th>
-                                <th scope="col">Najważniejsze wskaźniki epidemiologiczne</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Choroby naczyniowo-mózgowe</th>
-                                <td>8B00–8B6Z</td>
-                                <td>Jeden z największych udziałów w obciążeniu neurologicznym DALY (~42%; ponad 156 mln DALY związanych z udarem w 2023 r.).</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Choroby neurodegeneracyjne</th>
-                                <td>8A00–8A0Z, 8A20–8A2Z</td>
-                                <td>Choroba Alzheimera i inne otępienia odpowiadały za ok. 2,2 mln zgonów w 2023 r.; częstość choroby Parkinsona rośnie wraz z wiekiem.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Choroby demielinizacyjne OUN</th>
-                                <td>8A40–8A4Z</td>
-                                <td>Mniejszy globalny udział w DALY niż udar i migrena; większa wykrywalność u kobiet i w regionach z dostępem do MRI.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Bóle głowy i padaczka</th>
-                                <td>8A80–8A8Z</td>
-                                <td>Pierwotne bóle głowy (w tym migrena) należą do najczęstszych chorób neurologicznych; padaczka dotyka dziesiątek milionów ludzi na świecie.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Choroby zakaźne OUN</th>
-                                <td>8C10–8C4Z</td>
-                                <td>Zapalenia opon mózgowo-rdzeniowych i mózgu powodują miliony przypadków rocznie; ryzyko jest wysokie u dzieci i przy niewystarczającym poziomie szczepień.</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Urazowe uszkodzenia OUN</th>
-                                <td>NA00–NA0Z</td>
-                                <td>Urazy czaszkowo-mózgowe są jedną z głównych przyczyn niepełnosprawności i zgonów wskutek urazów, zwłaszcza w wyniku wypadków drogowych i upadków.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+  <h2>Umieralność z przyczyn neurologicznych: Ukraina i świat</h2>
+  <div class="mortality-dashboard" data-mortality-dashboard>
+    <div class="mortality-controls"><label for="mortality-group">Grupa tematyczna</label><select id="mortality-group" data-group><option value="cerebrovascular">Choroby naczyniowo-mózgowe</option><option value="neurodegenerative">Neurodegeneracyjne</option><option value="demyelinating">Demielinizacyjne</option><option value="epilepsy">Padaczka</option><option value="infections">Zakażenia OUN</option><option value="tbi">Urazowe uszkodzenia mózgu</option></select></div>
+    <p class="mortality-status" data-status role="status" aria-live="polite">Pobieranie danych WHO…</p>
+    <article class="mortality-chart-card"><h3 data-count-title>Liczba zgonów</h3><div data-count-chart></div></article>
+    <article class="mortality-chart-card"><h3 data-rate-title>Zgony na 100 000 mieszkańców (współczynnik surowy)</h3><div data-rate-chart></div></article>
+    <div class="mortality-notes" data-notes hidden><p data-note-text></p><p data-caution-text></p><p data-source-text></p><p><a href="https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-leading-causes-of-death" target="_blank" rel="noopener noreferrer">Otwórz zbiór danych WHO (GHE)</a> · <a href="https://xmart-api-public.who.int/DATA_/DEX_CMS/GHE_FULL" target="_blank" rel="noopener noreferrer">WHO xMart API</a></p></div>
+  </div>
+</section>
 
             <section id="media">
                 <h2>Film o neurologii i jej dziedzinach</h2>
@@ -512,5 +496,6 @@
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
+    <script src="scripts/mortality-chart.js" defer></script>
 </body>
 </html>
