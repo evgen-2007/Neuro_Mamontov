@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         activeDiseasePanel = document.createElement('section');
         activeDiseasePanel.id = 'matchedDiseasesPanel';
-        activeDiseasePanel.setAttribute('aria-label', 'Zażądana karta stanu');
+        activeDiseasePanel.setAttribute('aria-label', 'Вкладка знайденого захворювання');
         activeDiseasePanel.style.cssText = `
             display: none;
             margin-bottom: 1.5rem;
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rawCardHref = card.getAttribute('href') || card.getAttribute('data-href');
             const normCardUrl = normalizeUrl(rawCardHref);
             const sectionUrl = normCardUrl ? normCardUrl.split('#')[0] : window.location.href.split('#')[0];
-            const sectionTitle = card.querySelector('h3')?.textContent?.trim() || 'Розділ';
+            const sectionTitle = card.querySelector('h3')?.textContent?.trim() || 'Sekcja';
             const cardCode = extractCodes(card.textContent || '');
 
             card.querySelectorAll('li').forEach((li) => {
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const docTitle = (doc.querySelector('title')?.textContent || '')
             .replace(/\s*—\s*НейроДовідник.*$/i, '')
             .trim();
-        const title = h1Text || docTitle || decodeURIComponent(url.split('/').pop() || 'Сторінка');
+        const title = h1Text || docTitle || decodeURIComponent(url.split('/').pop() || 'Strona');
 
         const breadcrumbItems = Array.from(doc.querySelectorAll('.breadcrumbs li'));
         const category = breadcrumbItems.length > 1
@@ -346,13 +346,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 crawlController.signal
             );
             if (!response.ok) {
-                throw new Error('Не вдалося завантажити індекс захворювань (HTTP ' + response.status + ').');
+                throw new Error('Nie udało się załadować indeksu chorób (HTTP ' + response.status + ').');
             }
 
             const payload = await response.json();
             const diseases = Array.isArray(payload) ? payload : payload?.diseases;
             if (!Array.isArray(diseases)) {
-                throw new Error('REST API повернув некоректний список захворювань.');
+                throw new Error('REST API zwróciło nieprawidłową listę chorób.');
             }
 
             const searchRecords = diseases
@@ -372,10 +372,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }));
 
             asyncTools.service.setIndex(searchRecords);
-            console.info('Пошуковий індекс завантажено з REST API:', searchRecords.length, 'записів; HTML-сторінки інших захворювань не завантажувалися.');
+            console.info('Indeks wyszukiwania załadowany z REST API:', searchRecords.length, 'rekordów; strony HTML pozostałych chorób nie zostały załadowane.');
         } catch (error) {
             if (error?.name !== 'AbortError') {
-                console.error('Не вдалося завантажити метадані для пошуку:', error);
+                console.error('Nie udało się załadować metadanych wyszukiwania:', error);
             }
             const asyncTools = await asyncToolsPromise;
             asyncTools.service.setIndex([]);
@@ -397,11 +397,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderRelatedDiseaseTabs(details.related);
                 document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 document.querySelector('main')?.setAttribute('data-async-details-loaded', 'true');
-                console.info('Час асинхронного завантаження матеріалу:', Math.round(performance.now() - startedAt), 'мс');
+                console.info('Czas asynchronicznego ładowania materiału:', Math.round(performance.now() - startedAt), 'ms');
             } catch (error) {
                 document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 if (error?.name !== 'AbortError') {
-                    console.error('Не вдалося завантажити матеріал поточної сторінки:', error);
+                    console.error('Nie udało się załadować materiału bieżącej strony:', error);
                 }
             }
         }
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div style="font-size: 0.84rem; color: #475569; line-height: 1.4;">${escapeHtml(snippet)}</div>
                     <div style="font-size: 0.8rem; font-weight: 700; color: #1d4ed8;">
-                        ${item.category ? `Розділ: ${escapeHtml(item.category)} · ` : ''}Відкрити →
+                        ${item.category ? `Sekcja: ${escapeHtml(item.category)} · ` : ''}Відкрити →
                     </div>
                 </a>
             `;
@@ -646,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.cssText = 'margin:2rem auto;padding:1.25rem;max-width:1100px;border-top:1px solid #e2e8f0;';
         const heading = document.createElement('h2');
         heading.id = 'relatedDiseaseTabsTitle';
-        heading.textContent = 'Inne choroby z tej sekcji';
+        heading.textContent = 'Інші захворювання цього розділу';
         heading.style.cssText = 'color:#1e3a8a;margin:0 0 1rem;';
         const tabs = document.createElement('div');
         tabs.style.cssText = 'display:flex;flex-wrap:wrap;gap:.65rem;';
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const reportAsyncError = error => {
-        if (error?.name !== 'AbortError') console.error('Wyszukaj błąd asynchroniczny:', error);
+        if (error?.name !== 'AbortError') console.error('Помилка асинхронної роботи пошуку:', error);
     };
     const startIndexing = () => {
         void crawlSitePages().catch(error => {
