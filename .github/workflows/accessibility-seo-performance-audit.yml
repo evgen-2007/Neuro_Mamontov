@@ -1,0 +1,111 @@
+name: Accessibility, SEO and performance audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'admin.html'
+      - 'classifications.html'
+      - 'details.html'
+      - 'scripts/**'
+      - 'styles/**'
+      - 'api/**'
+      - 'docs/audit/**'
+      - '.github/workflows/accessibility-seo-performance-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout current revision
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser audit tools
+        run: |
+          npm install --no-save lighthouse playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+
+      - name: Prepare baseline revision
+        run: |
+          git worktree add /tmp/neuro-baseline 2d3541b60f67d4af87678cae1e911788ea923bf4
+          mkdir -p audit-results/before audit-results/after
+
+      - name: Start baseline and current static servers
+        run: |
+          (cd /tmp/neuro-baseline && python3 -m http.server 8081 --bind 127.0.0.1 > /tmp/baseline-server.log 2>&1 &)
+          (python3 -m http.server 8082 --bind 127.0.0.1 > /tmp/current-server.log 2>&1 &)
+          for port in 8081 8082; do
+            for attempt in $(seq 1 30); do
+              if curl -fsS "http://127.0.0.1:${port}/" >/dev/null; then break; fi
+              sleep 1
+            done
+            curl -fsS "http://127.0.0.1:${port}/" >/dev/null
+          done
+
+      - name: Run baseline Lighthouse (Mobile and Desktop)
+        env:
+          CHROME_PATH: ${{ github.workspace }}/node_modules/.bin/playwright
+        run: |
+          set -e
+          pages=("catalog:classifications.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
+          for entry in "${pages[@]}"; do
+            name="${entry%%:*}"
+            path="${entry#*:}"
+            npx lighthouse "http://127.0.0.1:8081/${path}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="audit-results/before/${name}-mobile" --quiet
+            npx lighthouse "http://127.0.0.1:8081/${path}" --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="audit-results/before/${name}-desktop" --quiet
+          done
+
+      - name: Run current Lighthouse (Mobile and Desktop)
+        run: |
+          set -e
+          pages=("catalog:classifications.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
+          for entry in "${pages[@]}"; do
+            name="${entry%%:*}"
+            path="${entry#*:}"
+            npx lighthouse "http://127.0.0.1:8082/${path}" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="audit-results/after/${name}-mobile" --quiet
+            npx lighthouse "http://127.0.0.1:8082/${path}" --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="audit-results/after/${name}-desktop" --quiet
+          done
+
+      - name: Run axe accessibility and keyboard smoke checks
+        run: node scripts/audit/accessibility-audit.mjs http://127.0.0.1:8082 audit-results/after
+
+      - name: Build score comparison
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const rows = [];
+          for (const phase of ['before','after']) {
+            for (const file of fs.readdirSync(`audit-results/${phase}`).filter(x => x.endsWith('.json') && !x.startsWith('axe-'))) {
+              const report = JSON.parse(fs.readFileSync(path.join('audit-results',phase,file),'utf8'));
+              const score = id => Math.round((report.categories?.[id]?.score ?? 0) * 100);
+              rows.push({phase,page:file.replace(/-(mobile|desktop)\.json$/,''),device:file.match(/-(mobile|desktop)\.json$/)?.[1],performance:score('performance'),accessibility:score('accessibility'),bestPractices:score('best-practices'),seo:score('seo'),lcp:report.audits?.['largest-contentful-paint']?.displayValue ?? 'n/a',tbt:report.audits?.['total-blocking-time']?.displayValue ?? 'n/a',cls:report.audits?.['cumulative-layout-shift']?.displayValue ?? 'n/a'});
+            }
+          }
+          fs.writeFileSync('audit-results/comparison.json',JSON.stringify(rows,null,2));
+          const md = ['| Етап | Сторінка | Пристрій | Performance | Accessibility | Best Practices | SEO | LCP | TBT | CLS |','|---|---|---|---:|---:|---:|---:|---:|---:|---:|',...rows.map(r=>`| ${r.phase} | ${r.page} | ${r.device} | ${r.performance} | ${r.accessibility} | ${r.bestPractices} | ${r.seo} | ${r.lcp} | ${r.tbt} | ${r.cls} |`)].join('\n');
+          fs.writeFileSync('audit-results/comparison.md',md);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md+'\n');
+          NODE
+
+      - name: Upload Lighthouse and accessibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neuro-mamontov-audit-${{ github.run_number }}
+          path: audit-results/
+          if-no-files-found: warn
+          retention-days: 30
