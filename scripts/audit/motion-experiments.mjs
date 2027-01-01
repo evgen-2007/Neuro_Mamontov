@@ -105,7 +105,7 @@ try {
       return native(() => {
         callback();
         for (const el of document.querySelectorAll("#diseaseList > .card, #diseaseList img")) {
-          el.style.setProperty("view-transition-name", "none", "important");
+          el.style.viewTransitionName = "none";
         }
       });
     };
