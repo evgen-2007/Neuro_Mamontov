@@ -55,7 +55,7 @@ try {
   results.push({ browser: "Chromium", initial, transitionCalls, consoleErrors: errors });
 
   await page.locator("#diseaseList .card a").first().click();
-  await page.waitForURL(/details\\.html/);
+  await page.waitForURL(/details\.html/);
   await page.locator("#diseaseTitle").waitFor();
   const detail = await page.evaluate(() => ({
     title: document.querySelector("#diseaseTitle")?.textContent,
