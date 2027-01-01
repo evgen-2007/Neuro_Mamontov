@@ -126,6 +126,23 @@ jobs:
             npx lighthouse "http://127.0.0.1:8082/${path}" --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="audit-results/after/${name}-desktop" --quiet
           done
 
+      - name: Assert composited animations and catalog CLS
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for (const device of ['mobile','desktop']) {
+            const file = `audit-results/after/catalog-${device}.report.json`;
+            const report = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const audit = report.audits['non-composited-animations'];
+            if (!audit) throw new Error('Lighthouse non-composited-animations audit is missing');
+            const items = audit.details?.items ?? [];
+            if (items.length) throw new Error(`${device}: non-composited animations found: ${items.length}`);
+            const cls = report.audits['cumulative-layout-shift']?.numericValue ?? Infinity;
+            if (cls > 0.1) throw new Error(`${device}: catalog CLS ${cls} exceeds 0.1`);
+            console.log(`${device}: non-composited animations=0, CLS=${cls}`);
+          }
+          NODE
+
       - name: Repeat mobile catalog measurement five times (before and after)
         run: |
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
