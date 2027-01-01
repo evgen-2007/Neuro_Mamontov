@@ -99,7 +99,7 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await page.locator("#catalogGrid .card").first().click();
-  await page.waitForURL(/cerebrovascular\\.html/);
+  await page.waitForURL(/cerebrovascular\.html/);
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
   assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
   results.push({ browser: "Firefox", status: "catalog-to-section-navigation-ok", viewTransitionsSupported: supported, fallbackWorks: true });
