@@ -9,6 +9,7 @@
     <meta name="description" content="The directory of six clinical groups of neurologic diseases for MBA-11: an overview of where and how to go to pages of individual nozology."><meta name="robots" content="index,follow"><link rel="canonical" href="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Neutral Guide"><meta property="og:title" content="Classfigures neurologic diseases - Neurlicer"><meta property="og:description" content="Six clinical groups of neurologic diseases at ICD-11."><meta property="og:url" content="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:image" content="https://evgen-2007.github.io/Neuro_Mamontov/assets/social-preview.svg"><meta name="twitter:card" content="summary_large_image">
     <title>Neurological disease classifications (ICD-11) — NeuroGuide</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/rest-api.css">
     <style>
         .catalog-search {
             position: relative;
@@ -326,7 +327,46 @@
 
             </div>
         </section>
-    </main>
+    
+    <section class="rest-catalog-panel" aria-labelledby="catalogHeading">
+      <h2 id="catalogHeading" tabindex="-1">Complete disease catalogue</h2>
+      <p class="rest-source-note">Search, filter and sort ICD-11 conditions. Published pages use the local data set.</p>
+      <form id="catalogFilters" class="rest-catalog-toolbar">
+        <div class="rest-catalog-search-field">
+          <label for="catalogQuery">Search by name, code or description</label>
+          <input id="catalogQuery" name="q" type="search" maxlength="120" autocomplete="off">
+        </div>
+        <div class="rest-catalog-select-field">
+          <label for="catalogCategory">Category</label>
+          <select id="catalogCategory" name="category">
+            <option value="">All categories</option>
+            <option value="Acute cerebrovascular disorders">Acute cerebrovascular disorders</option>
+<option value="Vascular disorders and anomalies">Vascular disorders and anomalies</option>
+<option value="Chronic cerebrovascular conditions">Chronic cerebrovascular conditions</option>
+<option value="Sequelae of cerebrovascular events">Sequelae of cerebrovascular events</option>
+<option value="CNS demyelinating diseases">CNS demyelinating diseases</option>
+<option value="Headache disorders and epilepsy">Headache disorders and epilepsy</option>
+<option value="CNS infectious diseases">CNS infectious diseases</option>
+<option value="Neurodegenerative diseases">Neurodegenerative diseases</option>
+<option value="Traumatic CNS injuries">Traumatic CNS injuries</option>
+          </select>
+        </div>
+        <div class="rest-catalog-select-field">
+          <label for="catalogSort">Sort</label>
+          <select id="catalogSort" name="sort">
+            <option value="title-asc">Name: A–Z</option>
+<option value="title-desc">Name: Z–A</option>
+<option value="code-asc">Code: ascending</option>
+<option value="code-desc">Code: descending</option>
+          </select>
+        </div>
+        <button type="reset">Reset</button>
+      </form>
+      <p id="catalogStatus" class="rest-state" role="status" aria-live="polite" hidden></p>
+      <div id="diseaseList" class="rest-catalog-grid" aria-live="polite" aria-busy="false"></div>
+      <div id="catalogPagination" aria-label="Catalogue pages"></div>
+    </section>
+</main>
 
     <section class="form-container-card" aria-labelledby="reviewFormTitle" style="margin-top: 2rem;">
     <h2 id="reviewFormTitle">Feedback and comments on this material</h2>
@@ -404,6 +444,7 @@
     <script src="scripts/search.js"></script>
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/forms-inspector.js"></script>
+    <script type="module" src="scripts/catalog-page.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
 </body>
