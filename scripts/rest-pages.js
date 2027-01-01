@@ -234,12 +234,18 @@ function addCatalogStyles() {
     .rest-catalog-status[hidden], .rest-skeleton[hidden] { display:none !important; }
     .rest-catalog-status button { margin-left:10px; }
     .rest-skeleton {
-      min-height:150px; border-radius:14px;
-      background:linear-gradient(100deg, rgba(148,163,184,.10) 20%, rgba(148,163,184,.25) 38%, rgba(148,163,184,.10) 56%);
-      background-size:220% 100%; animation:rest-skeleton-loading 1.25s ease-in-out infinite;
+      position:relative; min-height:150px; overflow:hidden; isolation:isolate;
+      border-radius:14px; background:rgba(148,163,184,.13);
     }
-    @keyframes rest-skeleton-loading { to { background-position-x:-220%; } }
-    @media (prefers-reduced-motion: reduce) { .rest-skeleton { animation:none; } }
+    .rest-skeleton::after {
+      content:""; position:absolute; inset-block:0; inset-inline-start:-55%;
+      width:55%; pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
+      transform:translateX(0); will-change:transform;
+      animation:rest-skeleton-shimmer 1.2s cubic-bezier(.2,0,0,1) infinite;
+    }
+    @keyframes rest-skeleton-shimmer { to { transform:translateX(282%); } }
+    @media (prefers-reduced-motion: reduce) { .rest-skeleton::after { animation:none; transform:none; } }
     .rest-auxiliary-panel {
       margin:28px 0; padding:20px; border:1px solid rgba(148,163,184,.35);
       border-radius:14px; background:rgba(127,127,127,.055); color:inherit;
