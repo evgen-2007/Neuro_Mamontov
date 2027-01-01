@@ -14,6 +14,8 @@ try {
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send("Animation.enable");
+  await cdp.send("Runtime.enable");
+  cdp.on("Runtime.exceptionThrown", event => errors.push({ cdpException: event.exceptionDetails?.text, url: event.exceptionDetails?.url, lineNumber: event.exceptionDetails?.lineNumber, columnNumber: event.exceptionDetails?.columnNumber, stackTrace: event.exceptionDetails?.stackTrace }));
   const animationsObserved = [];
   cdp.on("Animation.animationStarted", event => animationsObserved.push({ name: event.animation.name, type: event.animation.type, duration: event.animation.source?.duration, iterations: event.animation.source?.iterations }));
   const errors = [];
