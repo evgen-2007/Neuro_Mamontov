@@ -62,19 +62,20 @@ function durationMs(token) {
 export function observeTransientMessages(root = document) {
   if (prefersReducedMotion() || typeof MutationObserver === "undefined") return null;
 
-  const animated = new WeakSet();
+  const activeAnimations = new WeakMap();
   const animate = element => {
-    if (!(element instanceof HTMLElement) || element.hidden || animated.has(element)) return;
+    if (!(element instanceof HTMLElement) || element.hidden) return;
     if (!element.textContent.trim()) return;
     if (!element.matches('[role="status"],[role="alert"],[data-error-state],[data-empty-state],.rest-state')) return;
 
     const duration = durationMs("--motion-duration-normal");
     if (duration <= 0) return;
-    animated.add(element);
-    element.animate(
+    activeAnimations.get(element)?.cancel();
+    const animation = element.animate(
       [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
       { duration, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "both" }
     );
+    activeAnimations.set(element, animation);
   };
 
   const observer = new MutationObserver(records => {
