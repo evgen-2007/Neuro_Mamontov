@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         activeDiseasePanel = document.createElement('section');
         activeDiseasePanel.id = 'matchedDiseasesPanel';
-        activeDiseasePanel.setAttribute('aria-label', 'Вкладка знайденого захворювання');
+        activeDiseasePanel.setAttribute('aria-label', 'Found disease tab');
         activeDiseasePanel.style.cssText = `
             display: none;
             margin-bottom: 1.5rem;
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rawCardHref = card.getAttribute('href') || card.getAttribute('data-href');
             const normCardUrl = normalizeUrl(rawCardHref);
             const sectionUrl = normCardUrl ? normCardUrl.split('#')[0] : window.location.href.split('#')[0];
-            const sectionTitle = card.querySelector('h3')?.textContent?.trim() || 'Section';
+            const sectionTitle = card.querySelector('h3')?.textContent?.trim() || 'Розділ';
             const cardCode = extractCodes(card.textContent || '');
 
             card.querySelectorAll('li').forEach((li) => {
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const docTitle = (doc.querySelector('title')?.textContent || '')
             .replace(/\s*—\s*НейроДовідник.*$/i, '')
             .trim();
-        const title = h1Text || docTitle || decodeURIComponent(url.split('/').pop() || 'Page');
+        const title = h1Text || docTitle || decodeURIComponent(url.split('/').pop() || 'Сторінка');
 
         const breadcrumbItems = Array.from(doc.querySelectorAll('.breadcrumbs li'));
         const category = breadcrumbItems.length > 1
@@ -346,13 +346,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 crawlController.signal
             );
             if (!response.ok) {
-                throw new Error('Could not load the disease index (HTTP ' + response.status + ').');
+                throw new Error('Не вдалося завантажити індекс захворювань (HTTP ' + response.status + ').');
             }
 
             const payload = await response.json();
             const diseases = Array.isArray(payload) ? payload : payload?.diseases;
             if (!Array.isArray(diseases)) {
-                throw new Error('The REST API returned an invalid list of diseases.');
+                throw new Error('REST API повернув некоректний список захворювань.');
             }
 
             const searchRecords = diseases
@@ -372,10 +372,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }));
 
             asyncTools.service.setIndex(searchRecords);
-            console.info('Search index loaded from the REST API:', searchRecords.length, 'records; HTML pages for other diseases were not loaded.');
+            console.info('Пошуковий індекс завантажено з REST API:', searchRecords.length, 'записів; HTML-сторінки інших захворювань не завантажувалися.');
         } catch (error) {
             if (error?.name !== 'AbortError') {
-                console.error('Could not load search metadata:', error);
+                console.error('Не вдалося завантажити метадані для пошуку:', error);
             }
             const asyncTools = await asyncToolsPromise;
             asyncTools.service.setIndex([]);
@@ -397,11 +397,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderRelatedDiseaseTabs(details.related);
                 document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 document.querySelector('main')?.setAttribute('data-async-details-loaded', 'true');
-                console.info('Asynchronous material load time:', Math.round(performance.now() - startedAt), 'ms');
+                console.info('Час асинхронного завантаження матеріалу:', Math.round(performance.now() - startedAt), 'мс');
             } catch (error) {
                 document.querySelector('main')?.setAttribute('aria-busy', 'false');
                 if (error?.name !== 'AbortError') {
-                    console.error('Could not load the current page material:', error);
+                    console.error('Не вдалося завантажити матеріал поточної сторінки:', error);
                 }
             }
         }
@@ -473,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <div style="font-size: 0.84rem; color: #475569; line-height: 1.4;">${escapeHtml(snippet)}</div>
                     <div style="font-size: 0.8rem; font-weight: 700; color: #1d4ed8;">
-                        ${item.category ? `Section: ${escapeHtml(item.category)} · ` : ''}Відкрити →
+                        ${item.category ? `Розділ: ${escapeHtml(item.category)} · ` : ''}Відкрити →
                     </div>
                 </a>
             `;
@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.innerHTML = `
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.8rem; flex-wrap: wrap;">
                 <div style="font-weight: 700; font-size: 1rem; color: #1e3a8a;">
-                    Вкладка знайденого захворювання (${diseaseMatches.length})
+                    Found disease tab (${diseaseMatches.length})
                 </div>
                 <span style="font-size: 0.8rem; color: #334155;">Натисніть на вкладку для переходу</span>
             </div>
@@ -646,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.cssText = 'margin:2rem auto;padding:1.25rem;max-width:1100px;border-top:1px solid #e2e8f0;';
         const heading = document.createElement('h2');
         heading.id = 'relatedDiseaseTabsTitle';
-        heading.textContent = 'Інші захворювання цього розділу';
+        heading.textContent = 'Other diseases in this section';
         heading.style.cssText = 'color:#1e3a8a;margin:0 0 1rem;';
         const tabs = document.createElement('div');
         tabs.style.cssText = 'display:flex;flex-wrap:wrap;gap:.65rem;';
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const reportAsyncError = error => {
-        if (error?.name !== 'AbortError') console.error('Помилка асинхронної роботи пошуку:', error);
+        if (error?.name !== 'AbortError') console.error('Asynchronous search error:', error);
     };
     const startIndexing = () => {
         void crawlSitePages().catch(error => {
