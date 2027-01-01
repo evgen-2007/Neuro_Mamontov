@@ -9,6 +9,7 @@
     <meta name="description" content="Katalog sześciu grup klinicznych chorób neurologicznych dla MBA-11: przegląd gdzie i jak przejść do stron indywidualnej nozologii."><meta name="robots" content="index,follow"><link rel="canonical" href="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Przewodnik neutralny"><meta property="og:title" content="Choroby neurologiczne Klasiphoacje - Neurlicer"><meta property="og:description" content="Sześć grup klinicznych chorób neurologicznych w ICD-11."><meta property="og:url" content="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:image" content="https://evgen-2007.github.io/Neuro_Mamontov/assets/social-preview.svg"><meta name="twitter:card" content="summary_large_image">
     <title>Klasyfikacja chorób neurologicznych (ICD-11) — NeuroPoradnik</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/rest-api.css">
     <style>
         .catalog-search {
             position: relative;
@@ -326,7 +327,46 @@
 
             </div>
         </section>
-    </main>
+    
+    <section class="rest-catalog-panel" aria-labelledby="catalogHeading">
+      <h2 id="catalogHeading" tabindex="-1">Pełny katalog chorób</h2>
+      <p class="rest-source-note">Wyszukiwanie, filtrowanie i sortowanie chorób według ICD-11. W opublikowanej wersji używany jest lokalny zestaw danych.</p>
+      <form id="catalogFilters" class="rest-catalog-toolbar">
+        <div class="rest-catalog-search-field">
+          <label for="catalogQuery">Szukaj według nazwy, kodu lub opisu</label>
+          <input id="catalogQuery" name="q" type="search" maxlength="120" autocomplete="off">
+        </div>
+        <div class="rest-catalog-select-field">
+          <label for="catalogCategory">Kategoria</label>
+          <select id="catalogCategory" name="category">
+            <option value="">Wszystkie kategorie</option>
+            <option value="Ostre zaburzenia krążenia mózgowego">Ostre zaburzenia krążenia mózgowego</option>
+<option value="Choroby i anomalie naczyniowe">Choroby i anomalie naczyniowe</option>
+<option value="Przewlekłe choroby naczyniowo-mózgowe">Przewlekłe choroby naczyniowo-mózgowe</option>
+<option value="Następstwa incydentów naczyniowo-mózgowych">Następstwa incydentów naczyniowo-mózgowych</option>
+<option value="Choroby demielinizacyjne OUN">Choroby demielinizacyjne OUN</option>
+<option value="Bóle głowy i padaczka">Bóle głowy i padaczka</option>
+<option value="Choroby zakaźne OUN">Choroby zakaźne OUN</option>
+<option value="Choroby neurodegeneracyjne">Choroby neurodegeneracyjne</option>
+<option value="Urazowe uszkodzenia OUN">Urazowe uszkodzenia OUN</option>
+          </select>
+        </div>
+        <div class="rest-catalog-select-field">
+          <label for="catalogSort">Sortowanie</label>
+          <select id="catalogSort" name="sort">
+            <option value="title-asc">Nazwa: A–Z</option>
+<option value="title-desc">Nazwa: Z–A</option>
+<option value="code-asc">Kod: rosnąco</option>
+<option value="code-desc">Kod: malejąco</option>
+          </select>
+        </div>
+        <button type="reset">Resetuj</button>
+      </form>
+      <p id="catalogStatus" class="rest-state" role="status" aria-live="polite" hidden></p>
+      <div id="diseaseList" class="rest-catalog-grid" aria-live="polite" aria-busy="false"></div>
+      <div id="catalogPagination" aria-label="Strony katalogu"></div>
+    </section>
+</main>
 
     <section class="form-container-card" aria-labelledby="reviewFormTitle" style="margin-top: 2rem;">
     <h2 id="reviewFormTitle">Opinie i uwagi dotyczące materiału</h2>
@@ -404,6 +444,7 @@
     <script src="scripts/search.js"></script>
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/forms-inspector.js"></script>
+    <script type="module" src="scripts/catalog-page.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
 </body>
