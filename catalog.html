@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Повний каталог неврологічних захворювань за МКХ-11 із пошуком, фільтрами, сортуванням і сторінками результатів.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Каталог захворювань — НейроДовідник</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до змісту</a>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="Логотип НейроДовідник" class="site-logo">
+        <span class="brand-title">Клінічний довідник: Неврологія (МКХ-11)</span>
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Відкрити меню" aria-haspopup="true">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Основне меню">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="classifications.html" aria-current="page">Класифікації</a></li>
+          <li><a href="news.html">Новини</a></li>
+          <li><a href="about.html">Про проєкт</a></li>
+          <li><a href="literature.html">Література</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <details class="language-switcher">
+          <summary class="language-current" aria-label="Змінити мову сторінки" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
+          <div class="language-options" aria-label="Доступні мови" role="group">
+            <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
+            <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
+            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+          </div>
+        </details>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+          <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="catalog-section">
+    <nav class="breadcrumb-nav" aria-label="Навігація сторінки">
+      <a href="index.html">Головна</a>
+      <span aria-hidden="true">/</span>
+      <a href="classifications.html">Класифікації</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Усі захворювання</span>
+    </nav>
+    <section class="catalog-page-intro">
+      <span class="classification-eyebrow">МКХ-11 · ПОВНИЙ ПЕРЕЛІК</span>
+      <h1 id="catalogHeading" tabindex="-1">Каталог неврологічних захворювань</h1>
+      <p>Шукайте за назвою, описом або кодом, фільтруйте за клінічною групою та змінюйте порядок результатів.</p>
+    </section>
+
+    <form id="catalogFilters" class="catalog-toolbar" role="search">
+      <div class="form-group catalog-toolbar-search">
+        <label for="catalogQuery">Пошук</label>
+        <input id="catalogQuery" name="q" type="search" placeholder="Назва, код або ключове слово" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="catalogCategory">Клінічна група</label>
+        <select id="catalogCategory" name="category">
+          <option value="">Усі групи</option>
+          <option>Гострі порушення мозкового кровообігу</option>
+          <option>Судинні ураження та аномалії</option>
+          <option>Хронічні цереброваскулярні стани</option>
+          <option>Наслідки цереброваскулярних подій</option>
+          <option>Демієлінізуючі захворювання ЦНС</option>
+          <option>Розлади з головним болем та епілепсія</option>
+          <option>Інфекційні захворювання ЦНС</option>
+          <option>Нейродегенеративні захворювання</option>
+          <option>Травматичні ураження ЦНС</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="catalogSort">Сортування</label>
+        <select id="catalogSort" name="sort">
+          <option value="title-asc">Назва: А—Я</option>
+          <option value="title-desc">Назва: Я—А</option>
+          <option value="code-asc">Код: за зростанням</option>
+          <option value="code-desc">Код: за спаданням</option>
+        </select>
+      </div>
+      <button type="reset" class="catalog-reset-btn">Скинути фільтри</button>
+    </form>
+
+    <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    <div id="diseaseList" class="catalog-grid" aria-live="polite" aria-busy="true">
+      <div class="rest-skeleton" aria-hidden="true"></div>
+      <div class="rest-skeleton" aria-hidden="true"></div>
+      <div class="rest-skeleton" aria-hidden="true"></div>
+    </div>
+    <nav id="catalogPagination" class="catalog-pagination" aria-label="Сторінки каталогу"></nav>
+  </main>
+
+  <footer>
+    <p>© 2027 НейроДовідник (МКХ-11)</p>
+    <div class="footer-support">
+      <img class="footer-support-logo" src="https://cs.sumdu.edu.ua/wp-content/uploads/2026/11/cs-sumdu-logo-140.webp" alt="Логотип кафедри комп’ютерних наук СумДУ" width="70" loading="lazy" decoding="async">
+      <span class="footer-support-copy">
+        <span class="footer-support-kicker">За підтримки</span>
+        <strong>Сумського державного університету · Кафедри комп’ютерних наук</strong>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/catalog-page.js"></script>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/language-switcher.js"></script>
+</body>
+</html>
