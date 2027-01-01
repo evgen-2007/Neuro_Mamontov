@@ -1,3 +1,4 @@
+import "./motion.js";
 import {createCatalogService,describeError} from "./disease-runtime.js";
 const service=await createCatalogService();const form=document.querySelector("#editDiseaseForm");const status=document.querySelector("#editStatus");const id=new URLSearchParams(location.search).get("id")??"";const dialog=document.querySelector("#deleteDialog");let original=null;
 function message(value){status.textContent=value;}
