@@ -54,6 +54,8 @@ try {
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
   results.push({ browser: "Chromium", initial, transitionCalls, consoleErrors: errors });
 
+  const firstHref = await page.locator("#diseaseList .card a").first().getAttribute("href");
+  const expectedImageName = "disease-" + new URL(firstHref, base).searchParams.get("id");
   await page.locator("#diseaseList .card a").first().click();
   await page.waitForURL(/details\.html/);
   await page.locator("#diseaseTitle").waitFor();
@@ -62,13 +64,17 @@ try {
     imageName: document.querySelector(".detail-picture img")?.style.viewTransitionName
   }));
   assert(detail.title && !detail.title.includes("Завантаження"), "Сторінка деталей не завантажила назву");
-  assert(detail.imageName === "disease-ischemic-stroke", "Головному зображенню деталей не призначено ім’я за ID");
+  assert(detail.imageName === expectedImageName, "Головне зображення не має імені, що відповідає картці");
   results.push({ browser: "Chromium", detail });
 
   const reducedContext = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1365, height: 900 } });
   const reducedPage = await reducedContext.newPage();
   await reducedPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await reducedPage.locator("#diseaseList .card").first().waitFor();
+  await reducedPage.evaluate(() => { const native = document.startViewTransition?.bind(document); window.__reducedTransitionCalls = 0; if (native) document.startViewTransition = callback => { window.__reducedTransitionCalls += 1; return native(callback); }; });
+  const reducedSort = reducedPage.locator("#catalogSort");
+  if (await reducedSort.count()) { await reducedSort.selectOption("title-desc"); await reducedPage.waitForTimeout(350); }
+  const reducedTransitionCalls = await reducedPage.evaluate(() => window.__reducedTransitionCalls ?? 0);
   const reduced = await reducedPage.evaluate(() => {
     const cards = [...document.querySelectorAll("#diseaseList > .card")];
     const infinite = document.getAnimations().filter(animation => {
@@ -86,7 +92,8 @@ try {
   assert(reduced.preference, "Емуляція reduced motion не активна");
   assert(reduced.cardAnimation === "none", "Картки анімуються при reduced motion");
   assert(reduced.infiniteAnimations === 0, "Знайдено нескінченні анімації при reduced motion");
-  results.push({ browser: "Chromium", reduced });
+  assert(reducedTransitionCalls === 0, "View Transitions не вимкнено при reduced motion");
+  results.push({ browser: "Chromium", reduced, reducedTransitionCalls });
   await reducedContext.close();
 
   await context.close();
