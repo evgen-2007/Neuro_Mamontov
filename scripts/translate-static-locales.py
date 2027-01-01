@@ -279,7 +279,8 @@ def main():
         seed_file = locale_root / "api" / "db.seed.json"
         count = 0
         for file_path in html_files:
-            count += translate_html(file_path, locale)\n            apply_quality_fixes(file_path, locale)
+            count += translate_html(file_path, locale)
+            apply_quality_fixes(file_path, locale)
         json_count = translate_json(seed_file, locale) if seed_file.exists() else 0
         js_count = 0
         scripts_root = locale_root / "scripts"
