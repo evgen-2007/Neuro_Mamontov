@@ -93,34 +93,44 @@ jobs:
             npx lighthouse "http://127.0.0.1:8082/${path}" --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="audit-results/after/${name}-desktop" --quiet
           done
 
-      - name: Repeat mobile catalog measurement five times
+      - name: Repeat mobile catalog measurement five times (before and after)
         run: |
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
           mkdir -p audit-results/experiments
-          for attempt in 1 2 3 4 5; do
-            npx lighthouse "http://127.0.0.1:8082/classifications.html" --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path="audit-results/experiments/catalog-mobile-repeat-${attempt}" --quiet
+          for phase in before after; do
+            if [ "$phase" = "before" ]; then port=8081; else port=8082; fi
+            for attempt in 1 2 3 4 5; do
+              npx lighthouse "http://127.0.0.1:${port}/classifications.html" --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path="audit-results/experiments/${phase}-catalog-mobile-repeat-${attempt}" --quiet
+            done
           done
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import path from 'node:path';
-          const files = fs.readdirSync('audit-results/experiments').filter(x => x.endsWith('.report.json')).sort();
-          const rows = files.map(file => {
-            const report = JSON.parse(fs.readFileSync(path.join('audit-results/experiments', file), 'utf8'));
-            return {
-              run: file,
-              performance: Math.round((report.categories.performance.score ?? 0) * 100),
-              lcpMs: report.audits['largest-contentful-paint'].numericValue,
-              tbtMs: report.audits['total-blocking-time'].numericValue,
-              cls: report.audits['cumulative-layout-shift'].numericValue
+          const phases = ['before','after'];
+          const result = {};
+          for (const phase of phases) {
+            const files = fs.readdirSync('audit-results/experiments').filter(x => x.startsWith(`${phase}-catalog-mobile-repeat-`)).sort();
+            const rows = files.map(file => {
+              const report = JSON.parse(fs.readFileSync(path.join('audit-results/experiments', file), 'utf8'));
+              return {
+                run: file,
+                performance: Math.round((report.categories.performance.score ?? 0) * 100),
+                lcpMs: report.audits['largest-contentful-paint'].numericValue,
+                tbtMs: report.audits['total-blocking-time'].numericValue,
+                cls: report.audits['cumulative-layout-shift'].numericValue
+              };
+            });
+            const median = key => {
+              const values = rows.map(row => row[key]).sort((a,b) => a-b);
+              return values[Math.floor(values.length / 2)] ?? null;
             };
-          });
-          const median = key => {
-            const values = rows.map(row => row[key]).sort((a,b) => a-b);
-            return values[Math.floor(values.length / 2)] ?? null;
-          };
-          const summary = { runs: rows, median: { performance: median('performance'), lcpMs: median('lcpMs'), tbtMs: median('tbtMs'), cls: median('cls') } };
-          fs.writeFileSync('audit-results/experiments/repeat-summary.json', JSON.stringify(summary, null, 2));
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n### П’ять повторних запусків Lighthouse для каталогу (Mobile)\n\n' + JSON.stringify(summary.median, null, 2) + '\n');
+            result[phase] = {
+              runs: rows,
+              median: { performance: median('performance'), lcpMs: median('lcpMs'), tbtMs: median('tbtMs'), cls: median('cls') }
+            };
+          }
+          fs.writeFileSync('audit-results/experiments/repeat-summary.json', JSON.stringify(result, null, 2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n### П’ять повторних запусків Lighthouse для каталогу (Mobile)\n\n' + JSON.stringify({ before: result.before.median, after: result.after.median }, null, 2) + '\n');
           NODE
 
       - name: Run axe accessibility and keyboard smoke checks
