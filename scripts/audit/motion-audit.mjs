@@ -8,7 +8,7 @@ fs.mkdirSync(output, { recursive: true });
 const results = [];
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
 
-const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH, args: ["--no-sandbox"] });
 try {
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
   const page = await context.newPage();
