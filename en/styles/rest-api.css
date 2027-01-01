@@ -5,7 +5,8 @@
 .rest-source-note{color:#64748b;font-size:.9rem}
 .rest-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin-top:1.25rem}
 .rest-disease-card{display:block;padding:1.25rem;border:1px solid #dbe4f0;border-radius:10px;background:#fff;color:#1e293b;text-decoration:none;box-shadow:0 2px 6px rgba(15,23,42,.05);min-height:150px}
-.rest-disease-card:hover,.rest-disease-card:focus-visible{border-color:#2563eb;outline:2px solid transparent;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.rest-disease-card:focus-visible{border-color:#2563eb;outline:3px solid var(--focus-ring,#2563eb);outline-offset:3px;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+@media (hover:hover){.rest-disease-card:hover{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}}
 .rest-disease-card h3{margin:0 0 .65rem;color:#1e3a8a}
 .rest-disease-card p{color:#475569;line-height:1.55}
 .rest-disease-card span{font-size:.9rem;color:#0369a1;font-weight:700}
