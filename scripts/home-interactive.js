@@ -1,0 +1,11 @@
+(()=>{"use strict";
+const root=document.querySelector(".home-interactive");if(!root)return;
+const lang=document.documentElement.lang.slice(0,2);
+const copy={
+uk:{head:["Головний біль та епілепсія","Перегляньте матеріали про мігрень, інші види головного болю та епілептичні розлади.","headache-epilepsy.html"],move:["Рухові та вестибулярні симптоми","Ознайомтеся з групами захворювань і симптомами, пов’язаними з координацією та рухом.","symptoms.html"],feel:["Чутливі симптоми","Перегляньте пояснення оніміння, поколювання, нейропатичного болю та інших чутливих проявів.","symptoms.html"],memory:["Когнітивні та нейродегенеративні стани","Перейдіть до матеріалів про пам’ять, увагу та нейродегенеративні захворювання.","neurodegenerative.html"]},
+en:{head:["Headache and epilepsy","Explore migraine, other headache disorders and epileptic conditions.","headache-epilepsy.html"],move:["Movement and vestibular symptoms","Browse conditions and symptoms related to coordination, balance and movement.","symptoms.html"],feel:["Sensory symptoms","Learn about numbness, tingling, neuropathic pain and other sensory changes.","symptoms.html"],memory:["Cognitive and neurodegenerative conditions","Explore information about memory, attention and neurodegenerative disorders.","neurodegenerative.html"]},
+pl:{head:["Bóle głowy i padaczka","Poznaj migrenę, inne rodzaje bólu głowy i zaburzenia padaczkowe.","headache-epilepsy.html"],move:["Objawy ruchowe i przedsionkowe","Poznaj choroby i objawy związane z koordynacją, równowagą i ruchem.","symptoms.html"],feel:["Objawy czuciowe","Dowiedz się więcej o drętwieniu, mrowieniu, bólu neuropatycznym i innych zmianach czucia.","symptoms.html"],memory:["Zaburzenia poznawcze i neurodegeneracyjne","Poznaj informacje o pamięci, uwadze i chorobach neurodegeneracyjnych.","neurodegenerative.html"]}
+};
+const buttons=[...root.querySelectorAll("[data-home-choice]")],title=root.querySelector("[data-home-result-title]"),desc=root.querySelector("[data-home-result-text]"),link=root.querySelector("[data-home-result-link]");
+buttons.forEach(button=>button.addEventListener("click",()=>{const item=copy[lang]?.[button.dataset.homeChoice];if(!item)return;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));title.textContent=item[0];desc.textContent=item[1];link.href=item[2];}));
+})();
