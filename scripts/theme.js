@@ -706,77 +706,88 @@
         name.textContent = copy.name;
     }
 
-    // New Year decoration: active from 25 December through 19 January (local calendar).
+    // New Year decoration is mounted directly into the header and body.
+    // It is deliberately independent of title wrapping, footer code and page language.
     function initSeasonalNewYear() {
         const now = new Date();
         const month = now.getMonth();
         const day = now.getDate();
         const inSeason = (month === 11 && day >= 25) || (month === 0 && day <= 19);
-        if (!inSeason || document.documentElement.classList.contains('new-year-season')) return;
+        if (!inSeason) return;
 
-        document.documentElement.classList.add('new-year-season');
+        const root = document.documentElement;
+        root.classList.add('new-year-season');
+
+        if (!document.getElementById('neuro-new-year-style')) {
+            const style = document.createElement('style');
+            style.id = 'neuro-new-year-style';
+            style.textContent = `
+                .site-header{position:relative!important}
+                .site-header .header-container{position:relative!important}
+                .site-header .logo-link{position:relative!important}
+                .site-header .brand-title{position:relative;z-index:1}
+                .neuro-holiday-garland{position:absolute;left:0;right:0;top:-24px;height:25px;z-index:20;pointer-events:none;overflow:visible}
+                .neuro-holiday-garland .rope{position:absolute;left:2%;right:2%;top:3px;height:18px;border-bottom:3px solid #16734d;border-radius:0 0 50% 50%;filter:drop-shadow(0 1px 1px #0003)}
+                .neuro-holiday-garland .pine{position:absolute;left:3%;right:3%;top:5px;height:12px;border-top:3px dotted #278653;border-radius:50%}
+                .neuro-holiday-garland .ball{position:absolute;top:13px;width:9px;height:9px;border-radius:50%;border:1px solid #ffffffc9;box-shadow:inset -2px -2px 3px #0004,0 1px 4px #0003}
+                .neuro-holiday-garland .b1{left:8%;background:radial-gradient(circle at 30% 25%,#fff,#ef4444 45%,#991b1b)}
+                .neuro-holiday-garland .b2{left:27%;top:17px;background:radial-gradient(circle at 30% 25%,#fff,#fbbf24 45%,#a16207)}
+                .neuro-holiday-garland .b3{left:48%;background:radial-gradient(circle at 30% 25%,#fff,#60a5fa 45%,#1d4ed8)}
+                .neuro-holiday-garland .b4{left:69%;top:17px;background:radial-gradient(circle at 30% 25%,#fff,#ef4444 45%,#991b1b)}
+                .neuro-holiday-garland .b5{left:89%;background:radial-gradient(circle at 30% 25%,#fff,#fbbf24 45%,#a16207)}
+                .neuro-holiday-garland .lamp{position:absolute;top:7px;width:5px;height:5px;border-radius:50%;background:#fff6b7;box-shadow:0 0 5px 2px #facc15;animation:neuro-holiday-glow 1.4s ease-in-out infinite alternate}
+                .neuro-holiday-garland .l1{left:17%}.neuro-holiday-garland .l2{left:38%;animation-delay:-.5s}.neuro-holiday-garland .l3{left:59%;animation-delay:-1s}.neuro-holiday-garland .l4{left:80%;animation-delay:-.7s}
+                .neuro-holiday-garland .star{position:absolute;left:49%;top:-7px;color:#fbbf24;font-size:18px;text-shadow:0 0 5px #f59e0b,0 0 12px #facc15}
+                .neuro-holiday-garland .snowflake{position:absolute;right:1%;top:-5px;color:#60a5fa;font-size:17px;text-shadow:0 0 7px #60a5fa}
+                @keyframes neuro-holiday-glow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+                .neuro-holiday-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:99999}
+                .neuro-holiday-snow i{position:absolute;top:-15px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:var(--o);animation:neuro-holiday-fall var(--t) linear var(--d) infinite}
+                @keyframes neuro-holiday-fall{to{transform:translate3d(var(--drift),105vh,0)}}
+                @media(max-width:600px){.neuro-holiday-garland{top:-21px;height:22px}.neuro-holiday-garland .ball{width:7px;height:7px;top:12px}.neuro-holiday-garland .b2,.neuro-holiday-garland .b4{top:16px}}
+                @media(prefers-reduced-motion:reduce){.neuro-holiday-snow i,.neuro-holiday-garland .lamp{animation:none!important}.neuro-holiday-snow{display:none}.neuro-holiday-garland .lamp{box-shadow:none}}
+            `;
+            document.head.appendChild(style);
+        }
+
         const title = document.querySelector('.site-header .brand-title');
-        if (title && !title.parentElement.classList.contains('brand-title-wrap')) {
-            const wrap = document.createElement('span');
-            wrap.className = 'brand-title-wrap';
-            title.parentNode.insertBefore(wrap, title);
-            wrap.appendChild(title);
+        const anchor = title ? (title.closest('.logo-link') || title.parentElement) : document.querySelector('.site-header .logo-link');
+        if (anchor && !anchor.querySelector('.neuro-holiday-garland')) {
             const garland = document.createElement('span');
-            garland.className = 'seasonal-garland';
+            garland.className = 'neuro-holiday-garland';
             garland.setAttribute('aria-hidden', 'true');
-            garland.innerHTML = '<span class="garland-wire"></span><span class="garland-pine"></span><i class="ornament red"></i><i class="ornament gold"></i><i class="ornament blue"></i><i class="ornament red"></i><i class="ornament gold"></i><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i><i class="light"></i><b class="garland-star">✦</b><b class="garland-snow">❄</b>';
-            wrap.insertBefore(garland, title);
+            garland.innerHTML = '<span class="rope"></span><span class="pine"></span><i class="ball b1"></i><i class="ball b2"></i><i class="ball b3"></i><i class="ball b4"></i><i class="ball b5"></i><i class="lamp l1"></i><i class="lamp l2"></i><i class="lamp l3"></i><i class="lamp l4"></i><b class="star">✦</b><b class="snowflake">❄</b>';
+            anchor.appendChild(garland);
+            anchor.style.paddingTop = '25px';
         }
 
-        const style = document.createElement('style');
-        style.id = 'neuro-new-year-style';
-        style.textContent = `
-            .brand-title-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;padding-top:27px}
-            .seasonal-garland{position:absolute;left:-5px;right:-8px;top:0;height:27px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(15,23,42,.18))}
-            .seasonal-garland .garland-wire{position:absolute;left:1%;right:1%;top:1px;height:20px;border-bottom:3px solid #16734d;border-radius:0 0 48% 48%;transform:rotate(-1deg)}
-            .seasonal-garland .garland-pine{position:absolute;left:3%;right:3%;top:4px;height:12px;border-top:2px dotted #27945d;border-radius:50%;transform:rotate(1deg)}
-            .seasonal-garland .ornament{position:absolute;top:13px;width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.85);box-shadow:inset -2px -2px 3px rgba(0,0,0,.2),0 2px 5px rgba(15,23,42,.22)}
-            .seasonal-garland .ornament.red{background:radial-gradient(circle at 30% 25%,#fff3,#dc3545 48%,#991b1b)}
-            .seasonal-garland .ornament.gold{background:radial-gradient(circle at 30% 25%,#fff8,#fbbf24 48%,#b45309)}
-            .seasonal-garland .ornament.blue{background:radial-gradient(circle at 30% 25%,#fff8,#60a5fa 48%,#1d4ed8)}
-            .seasonal-garland .ornament:nth-child(3){left:10%;top:13px}.seasonal-garland .ornament:nth-child(4){left:29%;top:18px}.seasonal-garland .ornament:nth-child(5){left:49%;top:13px}.seasonal-garland .ornament:nth-child(6){left:69%;top:18px}.seasonal-garland .ornament:nth-child(7){left:89%;top:13px}
-            .seasonal-garland .light{position:absolute;top:8px;width:5px;height:5px;border-radius:50%;background:#fff4a8;box-shadow:0 0 5px 2px #facc15;animation:garland-twinkle 1.8s ease-in-out infinite alternate}
-            .seasonal-garland .light:nth-child(8){left:19%;animation-delay:-.3s}.seasonal-garland .light:nth-child(9){left:39%;animation-delay:-1s}.seasonal-garland .light:nth-child(10){left:59%;animation-delay:-.6s}.seasonal-garland .light:nth-child(11){left:79%;animation-delay:-1.4s}.seasonal-garland .light:nth-child(12){left:97%;animation-delay:-.8s}
-            .seasonal-garland .garland-star{position:absolute;left:47%;top:-7px;color:#fbbf24;font-size:17px;text-shadow:0 0 5px #f59e0b,0 0 11px #fbbf24;animation:garland-twinkle 2s ease-in-out infinite alternate}
-            .seasonal-garland .garland-snow{position:absolute;right:7%;top:-7px;color:#93c5fd;font-size:14px;text-shadow:0 0 7px #60a5fa}
-            @keyframes garland-twinkle{from{opacity:.55;filter:brightness(.9)}to{opacity:1;filter:brightness(1.35)}}
-            .new-year-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998}
-            .new-year-snow span{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 5px rgba(255,255,255,.65);opacity:var(--opacity);animation:new-year-fall var(--duration) linear var(--delay) infinite}
-            @keyframes new-year-fall{0%{transform:translate3d(0,-3vh,0)}100%{transform:translate3d(var(--drift),105vh,0)}}
-            @media(prefers-reduced-motion:reduce){.new-year-snow span{animation:none;display:none}.seasonal-garland .light,.seasonal-garland .garland-star{animation:none}.seasonal-garland .light{box-shadow:none}}
-            @media(max-width:520px){.brand-title-wrap{padding-top:23px}.seasonal-garland{height:23px}.seasonal-garland .garland-wire{height:17px}.seasonal-garland .ornament{width:7px;height:7px;top:11px}.seasonal-garland .ornament:nth-child(5),.seasonal-garland .ornament:nth-child(7){top:15px}}
-        `;
-        document.head.appendChild(style);
-
-        const snow = document.createElement('div');
-        snow.className = 'new-year-snow';
-        snow.setAttribute('aria-hidden', 'true');
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduced) {
-            for (let i = 0; i < 48; i++) {
-                const flake = document.createElement('span');
-                const x = (i * 37) % 100;
-                flake.style.setProperty('--x', x + '%');
-                flake.style.setProperty('--size', (2 + (i % 4)) + 'px');
-                flake.style.setProperty('--opacity', (0.35 + (i % 6) * 0.1).toFixed(2));
-                flake.style.setProperty('--duration', (9 + (i % 11)) + 's');
-                flake.style.setProperty('--delay', (-((i * 7) % 19)) + 's');
-                flake.style.setProperty('--drift', (((i % 7) - 3) * 22) + 'px');
-                snow.appendChild(flake);
+        if (!document.querySelector('.neuro-holiday-snow')) {
+            const snow = document.createElement('div');
+            snow.className = 'neuro-holiday-snow';
+            snow.setAttribute('aria-hidden', 'true');
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduced) {
+                for (let i = 0; i < 64; i++) {
+                    const flake = document.createElement('i');
+                    flake.style.setProperty('--x', ((i * 37) % 100) + '%');
+                    flake.style.setProperty('--s', (2 + (i % 5)) + 'px');
+                    flake.style.setProperty('--o', (0.35 + (i % 6) * 0.1).toFixed(2));
+                    flake.style.setProperty('--t', (8 + (i % 13)) + 's');
+                    flake.style.setProperty('--d', (-((i * 7) % 21)) + 's');
+                    flake.style.setProperty('--drift', (((i % 9) - 4) * 20) + 'px');
+                    snow.appendChild(flake);
+                }
             }
+            document.body.appendChild(snow);
         }
-        document.body.appendChild(snow);
     }
 
     function initSharedSiteEnhancements() {
         // Keep seasonal effects independent from footer processing: a footer issue
         // on any legacy page must never prevent snow and header decorations.
-        try { initSeasonalNewYear(); } catch (error) { console.warn('New Year decoration could not be initialized:', error); }
+        const mountHolidayEffects = () => { try { initSeasonalNewYear(); } catch (error) { console.warn('New Year decoration could not be initialized:', error); } };
+        mountHolidayEffects();
+        window.addEventListener('load', mountHolidayEffects, { once: true });
+        setTimeout(mountHolidayEffects, 250);
         try { initSharedFooter(); } catch (error) { console.warn('Shared footer enhancement could not be initialized:', error); }
     }
 
