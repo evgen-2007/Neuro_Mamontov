@@ -37,6 +37,8 @@ const checks = [
   ["skeleton shimmer animates compositor transform only", /@keyframes\s+skeleton-shimmer[\s\S]*?transform: translateX/.test(css) && !/skeleton-shimmer[\s\S]{0,700}background-position/.test(css)],
   ["dialog has open/close discrete transitions", /dialog\[open\]/.test(css) && /transition-behavior:\s*allow-discrete/.test(css) && /transition-property:[^;]*display[^;]*overlay/.test(css) && /@starting-style[\s\S]*dialog\[open\]/.test(css)],
   ["repeated status updates cancel and replay animation", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations\.get\(element\)\?\.cancel/.test(motion) && /prefersReducedMotion\(\)/.test(motion)],
+  ["edit/delete page loads shared motion runtime", /import ["\']\.\/motion\.js["\']/.test(edit)],
+  ["nested status content animates its message container", /findMessage/.test(motion) && /element\.closest\(selector\)/.test(motion)],
 ];
 
 for (const [label, passed] of checks) {
