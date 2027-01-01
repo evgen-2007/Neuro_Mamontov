@@ -739,7 +739,7 @@
             .seasonal-garland .ornament.red{background:radial-gradient(circle at 30% 25%,#fff3,#dc3545 48%,#991b1b)}
             .seasonal-garland .ornament.gold{background:radial-gradient(circle at 30% 25%,#fff8,#fbbf24 48%,#b45309)}
             .seasonal-garland .ornament.blue{background:radial-gradient(circle at 30% 25%,#fff8,#60a5fa 48%,#1d4ed8)}
-            .seasonal-garland .ornament:nth-child(4){left:10%;top:14px}.seasonal-garland .ornament:nth-child(5){left:29%;top:18px}.seasonal-garland .ornament:nth-child(6){left:49%;top:13px}.seasonal-garland .ornament:nth-child(7){left:69%;top:18px}.seasonal-garland .ornament:nth-child(7){left:89%;top:13px}
+            .seasonal-garland .ornament:nth-child(3){left:10%;top:13px}.seasonal-garland .ornament:nth-child(4){left:29%;top:18px}.seasonal-garland .ornament:nth-child(5){left:49%;top:13px}.seasonal-garland .ornament:nth-child(6){left:69%;top:18px}.seasonal-garland .ornament:nth-child(7){left:89%;top:13px}
             .seasonal-garland .light{position:absolute;top:8px;width:5px;height:5px;border-radius:50%;background:#fff4a8;box-shadow:0 0 5px 2px #facc15;animation:garland-twinkle 1.8s ease-in-out infinite alternate}
             .seasonal-garland .light:nth-child(8){left:19%;animation-delay:-.3s}.seasonal-garland .light:nth-child(9){left:39%;animation-delay:-1s}.seasonal-garland .light:nth-child(10){left:59%;animation-delay:-.6s}.seasonal-garland .light:nth-child(11){left:79%;animation-delay:-1.4s}.seasonal-garland .light:nth-child(12){left:97%;animation-delay:-.8s}
             .seasonal-garland .garland-star{position:absolute;left:47%;top:-7px;color:#fbbf24;font-size:17px;text-shadow:0 0 5px #f59e0b,0 0 11px #fbbf24;animation:garland-twinkle 2s ease-in-out infinite alternate}
