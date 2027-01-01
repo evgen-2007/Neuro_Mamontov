@@ -782,12 +782,8 @@
     }
 
     function initSharedSiteEnhancements() {
-        // Keep seasonal effects independent from footer processing: a footer issue
-        // on any legacy page must never prevent snow and header decorations.
-        const mountHolidayEffects = () => { try { initSeasonalNewYear(); } catch (error) { console.warn('New Year decoration could not be initialized:', error); } };
-        mountHolidayEffects();
-        window.addEventListener('load', mountHolidayEffects, { once: true });
-        setTimeout(mountHolidayEffects, 250);
+        // New Year effects are handled by the dedicated, versioned
+        // scripts/new-year-effects.js module on every HTML page.
         try { initSharedFooter(); } catch (error) { console.warn('Shared footer enhancement could not be initialized:', error); }
     }
 
