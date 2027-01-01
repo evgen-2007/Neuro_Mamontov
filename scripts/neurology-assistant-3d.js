@@ -410,6 +410,14 @@
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const effectivelyVisible = object => {
+      let current = object;
+      while (current && current !== modelRoot) {
+        if (!current.visible) return false;
+        current = current.parent;
+      }
+      return Boolean(modelRoot && modelRoot.visible && object.visible);
+    };
     let pointerDown = null;
     renderer.domElement.addEventListener('pointerdown', event => {
       pointerDown = { x: event.clientX, y: event.clientY };
@@ -424,8 +432,8 @@
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
       raycaster.setFromCamera(pointer, camera);
-      const visibleMeshes = modelMeshes.filter(mesh => mesh.visible && mesh.parent && mesh.name !== 'skin');
-      const skinMeshes = modelMeshes.filter(mesh => mesh.visible && mesh.name === 'skin');
+      const visibleMeshes = modelMeshes.filter(mesh => effectivelyVisible(mesh) && mesh.name !== 'skin');
+      const skinMeshes = modelMeshes.filter(mesh => effectivelyVisible(mesh) && mesh.name === 'skin');
       const hit = raycaster.intersectObjects([...visibleMeshes, ...skinMeshes], false)[0];
       if (!hit) return;
       const region = hit.object.name === 'skin' ? regionForPoint(hit.point) : (hit.object.userData.naRegion >= 0 ? hit.object.userData.naRegion : regionForPoint(hit.point));
