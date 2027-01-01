@@ -139,6 +139,22 @@ try {
   assert(reduced.infiniteAnimations === 0, "Знайдено нескінченні анімації при reduced motion");
   assert(reducedTransitionCalls === 0, "View Transitions не вимкнено при reduced motion");
   results.push({ browser: "Chromium", reduced, reducedTransitionCalls });
+
+  for (const prefix of ["en/", "pl/"]) {
+    const localizedReduced = await reducedContext.newPage();
+    await localizedReduced.goto(base + "/" + prefix + "classifications.html", { waitUntil: "networkidle" });
+    await localizedReduced.locator("#diseaseList .card").first().waitFor();
+    const state = await localizedReduced.evaluate(() => ({
+      preference: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      animation: getComputedStyle(document.querySelector("#diseaseList > .card")).animationName,
+      delay: getComputedStyle(document.querySelector("#diseaseList > .card")).animationDelay,
+      infinite: document.getAnimations().filter(a => a.effect?.getTiming?.().iterations === Infinity && a.playState !== "finished").length
+    }));
+    assert(state.preference && state.animation === "none" && state.infinite === 0, prefix + " reduced-motion handling failed");
+    results.push({ browser: "Chromium", locale: prefix.slice(0,2), reducedMotion: state });
+    await localizedReduced.close();
+  }
+
   await reducedContext.close();
 
   await context.close();
