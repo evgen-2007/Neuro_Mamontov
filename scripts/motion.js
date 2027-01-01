@@ -10,19 +10,35 @@ export function canUseViewTransitions() {
     && typeof document.startViewTransition === "function";
 }
 
+let transitionQueue = Promise.resolve();
+
 export function updateWithTransition(update) {
   if (typeof update !== "function") throw new TypeError("update must be a function");
   if (!canUseViewTransitions()) {
     update();
     return null;
   }
-  try {
-    return document.startViewTransition(update);
-  } catch (error) {
-    // A failed transition must never prevent the catalog from updating.
-    update();
-    return null;
-  }
+
+  // Serialize transitions: starting another one while the previous snapshot is
+  // animating makes Chromium skip the first transition and can reject finished.
+  const run = () => {
+    if (!canUseViewTransitions()) {
+      update();
+      return null;
+    }
+    try {
+      const transition = document.startViewTransition(update);
+      return transition.finished.catch(() => null);
+    } catch {
+      // A failed transition must never prevent the catalog from updating.
+      update();
+      return null;
+    }
+  };
+
+  const result = transitionQueue.then(run, run);
+  transitionQueue = result.catch(() => null);
+  return result;
 }
 
 export function setTransitionName(element, id) {
