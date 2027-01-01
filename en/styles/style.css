@@ -2940,3 +2940,70 @@ body[data-theme="light"] {
 @media (prefers-reduced-motion: reduce) {
   .catalog-page-cta .literature-cta-btn,.catalog-disease-tab { transition: none; }
 }
+
+/* Interactive neurological symptoms guide. */
+.symptoms-page { padding-bottom: 2.5rem; }
+.symptoms-page .breadcrumb-nav { margin: .9rem 0 1.1rem; }
+.symptoms-hero {
+ display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:2rem;
+ padding:clamp(1.4rem,3vw,2.5rem);margin:0 0 1.35rem;overflow:hidden;position:relative;
+ border:1px solid var(--border-subtle);border-radius:var(--radius-lg,18px);
+ background:linear-gradient(125deg,var(--bg-surface),var(--bg-elevated,var(--bg-surface)));
+ box-shadow:var(--shadow-sm);
+}
+.symptoms-hero h1{margin:.45rem 0 .7rem;color:var(--text-primary);font-size:clamp(2rem,4vw,3rem);line-height:1.12}
+.symptoms-hero-copy>p{max-width:65ch;color:var(--text-secondary);font-size:1.05rem;line-height:1.7}
+.symptoms-hero-stats{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.25rem}
+.symptoms-hero-stats span{display:flex;align-items:center;gap:.35rem;padding:.45rem .7rem;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-page);color:var(--text-secondary);font-size:.82rem}
+.symptoms-hero-stats strong{color:var(--accent-primary);font-size:1rem}
+.symptoms-hero-art{position:relative;display:grid;place-items:center;min-height:230px;isolation:isolate}
+.symptoms-brain{display:grid;place-items:center;width:142px;height:142px;border-radius:44% 56% 52% 48%;font-size:5.2rem;background:radial-gradient(circle at 35% 28%,var(--bg-elevated),var(--accent-soft));border:1px solid color-mix(in srgb,var(--accent-primary) 25%,var(--border-subtle));box-shadow:0 18px 50px color-mix(in srgb,var(--accent-primary) 18%,transparent);animation:symptom-float 5s ease-in-out infinite}
+.symptoms-orbit{position:absolute;border:1px solid color-mix(in srgb,var(--accent-primary) 35%,transparent);border-radius:50%;width:205px;height:205px}
+.orbit-two{width:255px;height:255px;border-style:dashed;opacity:.55;transform:rotate(24deg)}
+.symptom-node{position:absolute;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border-subtle);border-radius:50%;background:var(--bg-surface);color:var(--accent-primary);font-size:1.2rem;box-shadow:var(--shadow-sm)}
+.node-one{top:15%;left:17%}.node-two{right:9%;top:29%}.node-three{bottom:12%;left:29%}
+@keyframes symptom-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.symptoms-emergency{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;margin:1.2rem 0 2.1rem;padding:1.1rem 1.25rem;border:1px solid color-mix(in srgb,#dc6b45 38%,var(--border-subtle));border-inline-start:5px solid #d97745;border-radius:var(--radius-md);background:color-mix(in srgb,#d97745 7%,var(--bg-surface))}
+.symptoms-emergency-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#d97745;color:white;font-size:1.35rem;font-weight:800}
+.symptoms-emergency h2{margin:0 0 .35rem;font-size:1.12rem;color:var(--text-primary)}
+.symptoms-emergency p{margin:0;color:var(--text-secondary);line-height:1.65}
+.symptoms-section-heading{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:1rem}
+.symptoms-section-heading h2{margin:.25rem 0 0;font-size:clamp(1.45rem,2.8vw,2rem)}
+.symptoms-section-heading>p{max-width:42ch;margin:0;color:var(--text-muted);font-size:.92rem}
+.symptoms-toolbar{display:grid;grid-template-columns:minmax(220px,1.7fr) minmax(170px,1fr) minmax(160px,1fr) auto;gap:.75rem;align-items:end;padding:1rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.symptoms-search,.symptoms-select{display:grid;gap:.35rem;min-width:0}
+.symptoms-search{position:relative;display:flex;align-items:center}
+.symptoms-search>span{position:absolute;left:.85rem;color:var(--accent-primary);font-size:1.4rem}
+.symptoms-search input,.symptoms-select select{width:100%;min-height:2.85rem;padding:.65rem .8rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-page);color:var(--text-primary)}
+.symptoms-search input{padding-left:2.55rem}
+.symptoms-select>span{font-size:.8rem;font-weight:650;color:var(--text-secondary)}
+.symptoms-reset{min-height:2.85rem;padding:.6rem 1rem;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg-muted);color:var(--text-primary);font-weight:650;cursor:pointer}
+.symptoms-reset:hover{border-color:var(--accent-primary);background:var(--accent-soft)}
+.symptoms-results-line{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.9rem .15rem;color:var(--text-muted);font-size:.82rem}
+.symptoms-results-line p{margin:0;color:var(--text-secondary);font-weight:700}
+.symptoms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.symptom-card{min-width:0;padding:1.05rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-surface);box-shadow:var(--shadow-sm);transition:transform var(--motion-duration-fast) var(--motion-ease-standard),border-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard)}
+.symptom-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent-primary) 45%,var(--border-subtle));box-shadow:var(--shadow-md)}
+.symptom-card-top{display:flex;align-items:center;gap:.55rem;margin-bottom:.75rem}
+.symptom-card-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-primary);font-size:1.1rem;font-weight:800}
+.symptom-category{display:inline-flex;align-items:center;padding:.28rem .55rem;border:1px solid var(--border-subtle);border-radius:999px;color:var(--text-muted);font-size:.72rem;font-weight:650}
+.symptom-card h3{margin:.1rem 0 .5rem;font-size:1.08rem;line-height:1.35;color:var(--text-primary)}
+.symptom-card-summary{margin:0;color:var(--text-secondary);font-size:.9rem;line-height:1.6}
+.symptom-details{margin-top:.8rem;padding-top:.65rem;border-top:1px solid var(--border-subtle)}
+.symptom-details summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;cursor:pointer;color:var(--accent-primary);font-size:.85rem;font-weight:700;list-style:none}
+.symptom-details summary::-webkit-details-marker{display:none}
+.symptom-details summary::after{content:"＋";font-size:1.1rem}
+.symptom-details[open] summary::after{content:"−"}
+.symptom-details>strong{display:block;margin-top:.75rem;font-size:.82rem;color:var(--text-primary)}
+.symptom-details>p{margin:.25rem 0;color:var(--text-secondary);font-size:.86rem;line-height:1.55}
+.symptom-education-note{display:block;margin-top:.65rem;color:var(--text-muted);font-size:.72rem}
+.symptoms-how{display:grid;grid-template-columns:auto 1fr;gap:1rem;margin:2rem 0 0;padding:1.2rem 1.3rem;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:var(--bg-elevated,var(--bg-surface))}
+.symptoms-how-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--accent-soft);color:var(--accent-primary);font-size:1.45rem}
+.symptoms-how h2{margin:0 0 .45rem;font-size:1.2rem}
+.symptoms-how p{color:var(--text-secondary);line-height:1.65}
+.symptoms-how .symptoms-disclaimer{padding:.7rem .85rem;border-inline-start:3px solid var(--accent-primary);background:var(--bg-surface);font-size:.86rem}
+.symptoms-how .literature-cta-btn{display:inline-flex;margin-top:.45rem;padding:.7rem 1.1rem;border-radius:10px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 18px -7px rgba(29,78,216,.45)}
+.symptoms-how .literature-cta-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+@media(max-width:900px){.symptoms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.symptoms-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.symptoms-search{grid-column:1/-1}.symptoms-reset{width:100%}}
+@media(max-width:620px){.symptoms-hero{grid-template-columns:1fr;gap:.5rem}.symptoms-hero-art{min-height:175px}.symptoms-brain{width:110px;height:110px;font-size:4rem}.symptoms-orbit{width:160px;height:160px}.orbit-two{width:200px;height:200px}.symptoms-section-heading{display:block}.symptoms-section-heading>p{margin-top:.45rem}.symptoms-toolbar{grid-template-columns:1fr}.symptoms-search{grid-column:auto}.symptoms-grid{grid-template-columns:1fr}.symptoms-results-line{align-items:flex-start;flex-direction:column;gap:.25rem}.symptoms-how{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.symptoms-brain{animation:none}.symptom-card,.symptoms-how .literature-cta-btn{transition:none}}
