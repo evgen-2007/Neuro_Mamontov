@@ -9,7 +9,6 @@
     <meta name="description" content="The directory of six clinical groups of neurologic diseases for MBA-11: an overview of where and how to go to pages of individual nozology."><meta name="robots" content="index,follow"><link rel="canonical" href="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Neutral Guide"><meta property="og:title" content="Classfigures neurologic diseases - Neurlicer"><meta property="og:description" content="Six clinical groups of neurologic diseases at ICD-11."><meta property="og:url" content="https://evgen-2007.github.io/Neuro_Mamontov/classifications.html"><meta property="og:image" content="https://evgen-2007.github.io/Neuro_Mamontov/assets/social-preview.svg"><meta name="twitter:card" content="summary_large_image">
     <title>Neurological disease classifications (ICD-11) — NeuroGuide</title>
     <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="styles/rest-api.css">
     <style>
         .catalog-search {
             position: relative;
@@ -117,6 +116,91 @@
         }
 
         
+    
+        .classification-search-panel {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            max-width: 1120px;
+            margin: 0 auto 1.5rem;
+            padding: clamp(1.15rem, 2.5vw, 1.65rem);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            background: linear-gradient(120deg, var(--bg-surface), var(--bg-elevated, var(--bg-surface)));
+            box-shadow: var(--shadow-sm);
+        }
+        .classification-search-panel::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 175px;
+            height: 175px;
+            right: -62px;
+            top: -92px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, .09);
+            pointer-events: none;
+        }
+        .classification-eyebrow {
+            display: block;
+            margin-bottom: .35rem;
+            color: var(--accent-primary);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .09em;
+        }
+        .classification-search-panel h1 {
+            margin: 0 0 .9rem;
+            color: var(--text-primary);
+            font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+            line-height: 1.25;
+        }
+        .classification-search-field { position: relative; max-width: 850px; }
+        .classification-search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            width: 19px;
+            height: 19px;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+        .classification-search-field input {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 52px;
+            padding: .8rem 1rem .8rem 2.9rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font: inherit;
+            transition: border-color var(--motion-duration-fast) var(--motion-ease-standard), box-shadow var(--motion-duration-fast) var(--motion-ease-standard), transform var(--motion-duration-fast) var(--motion-ease-standard);
+        }
+        .classification-search-field input::placeholder { color: var(--text-muted); opacity: .85; }
+        .classification-search-field input:focus-visible {
+            outline: 0;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-primary) 18%, transparent);
+            transform: translateY(-1px);
+        }
+        .classification-search-hint {
+            margin: .55rem 0 0;
+            color: var(--text-secondary);
+            font-size: .8rem;
+            line-height: 1.45;
+        }
+        .classification-search-panel .sr-only {
+            position: absolute !important; width: 1px !important; height: 1px !important;
+            padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+            clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .classification-search-field input { transition: none; }
+        }
+
     </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Classfigures neurologic diseases.", "description": "The directory of six clinical groups of neurologic diseases for MBA-11.", "inLanguage": "uk", "url": "https://evgen-2007.github.io/Neuro_Mamontov/classifications.html", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cerebrovascular diseases", "url": "https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular.html"}, {"@type": "ListItem", "position": 2, "name": "Demiologies disease.", "url": "https://evgen-2007.github.io/Neuro_Mamontov/demyelinating.html"}, {"@type": "ListItem", "position": 3, "name": "Headache and epilepsy", "url": "https://evgen-2007.github.io/Neuro_Mamontov/headache-epilepsy.html"}, {"@type": "ListItem", "position": 4, "name": "Infrastructure disease.", "url": "https://evgen-2007.github.io/Neuro_Mamontov/infectious.html"}, {"@type": "ListItem", "position": 5, "name": "Neurodegenerative diseases", "url": "https://evgen-2007.github.io/Neuro_Mamontov/neurodegenerative.html"}, {"@type": "ListItem", "position": 6, "name": "Trasmatic Kill", "url": "https://evgen-2007.github.io/Neuro_Mamontov/traumatic.html"}, {"@type": "ListItem", "position": 7, "name": "Ischemic strake (brain infarction)", "url": "https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular/ischemic-stroke.html"}, {"@type": "ListItem", "position": 8, "name": "Tranzuclear attack", "url": "https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular/tia.html"}, {"@type": "ListItem", "position": 9, "name": "Intermital hemorrhage", "url": "https://evgen-2007.github.io/Neuro_Mamontov/cerebrovascular/intracerebral-hemorrhage.html"}]}}</script>
@@ -156,31 +240,22 @@
 
     <!-- Основний вміст -->
     <main id="main-content" tabindex="-1">
-        <section class="page-header-banner" aria-labelledby="classPageTitle">
-            <h1 id="classPageTitle">Neurological disease classifications (ICD-11)</h1>
-            <p>
-                Six main disease groups from Chapter 08 of the 11th Revision of the International Classification of Diseases: examples of clinical conditions, code ranges, epidemiological context and quick access to details.
-            </p>
-        </section>
-
-        <section id="catalog">
+<section id="catalog">
             <h2>Disease groups</h2>
 
-            <div class="catalog-search" id="catalogSearch">
-                <label for="searchInput">Asynchronous search in the neurology reference</label>
-                <p>Search by name, symptom or ICD-11 code. Results appear as you type.</p>
-                <div class="catalog-search-field">
-                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <section class="classification-search-panel" aria-labelledby="classPageTitle">
+                <span class="classification-eyebrow">ICD-11 CLASSIFICATIONS</span>
+                <h1 id="classPageTitle">Choose a neurology category</h1>
+                <div class="classification-search-field">
+                    <svg class="classification-search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <path d="m20 20-4.35-4.35"></path>
                     </svg>
-                    <label for="searchInput">Search for a disease or ICD-11 code</label><input type="search" id="searchInput" placeholder="Find disease or code..." aria-label="Asynchronous search for diseases and code for IKX- 11" autocomplete="off">
+                    <label class="sr-only" for="searchInput">Search by disease name or ICD-11 code</label>
+                    <input type="search" id="searchInput" placeholder="Search by disease name or code…" aria-label="Search by disease name or ICD-11 code" autocomplete="off">
                 </div>
-                <div class="catalog-search-hint">
-                    <span>Search the entire neurology reference</span>
-                    <span>Tip: enter a code, for example <kbd>8A80</kbd></span>
-                </div>
-            </div>
+                <p class="classification-search-hint">Enter a name, symptom or code — for example, 8A80.</p>
+            </section>
 
             <div class="catalog-grid" id="catalogGrid">
 
@@ -328,112 +403,7 @@
             </div>
         </section>
     
-    <section class="rest-catalog-panel" aria-labelledby="catalogHeading">
-      <h2 id="catalogHeading" tabindex="-1">Complete disease catalogue</h2>
-      <p class="rest-source-note">Search, filter and sort ICD-11 conditions. Published pages use the local data set.</p>
-      <form id="catalogFilters" class="rest-catalog-toolbar">
-        <div class="rest-catalog-search-field">
-          <label for="catalogQuery">Search by name, code or description</label>
-          <input id="catalogQuery" name="q" type="search" maxlength="120" autocomplete="off">
-        </div>
-        <div class="rest-catalog-select-field">
-          <label for="catalogCategory">Category</label>
-          <select id="catalogCategory" name="category">
-            <option value="">All categories</option>
-            <option value="Acute cerebrovascular disorders">Acute cerebrovascular disorders</option>
-<option value="Vascular disorders and anomalies">Vascular disorders and anomalies</option>
-<option value="Chronic cerebrovascular conditions">Chronic cerebrovascular conditions</option>
-<option value="Sequelae of cerebrovascular events">Sequelae of cerebrovascular events</option>
-<option value="CNS demyelinating diseases">CNS demyelinating diseases</option>
-<option value="Headache disorders and epilepsy">Headache disorders and epilepsy</option>
-<option value="CNS infectious diseases">CNS infectious diseases</option>
-<option value="Neurodegenerative diseases">Neurodegenerative diseases</option>
-<option value="Traumatic CNS injuries">Traumatic CNS injuries</option>
-          </select>
-        </div>
-        <div class="rest-catalog-select-field">
-          <label for="catalogSort">Sort</label>
-          <select id="catalogSort" name="sort">
-            <option value="title-asc">Name: A–Z</option>
-<option value="title-desc">Name: Z–A</option>
-<option value="code-asc">Code: ascending</option>
-<option value="code-desc">Code: descending</option>
-          </select>
-        </div>
-        <button type="reset">Reset</button>
-      </form>
-      <p id="catalogStatus" class="rest-state" role="status" aria-live="polite" hidden></p>
-      <div id="diseaseList" class="rest-catalog-grid" aria-live="polite" aria-busy="false"></div>
-      <div id="catalogPagination" role="navigation" aria-label="Catalogue pages"></div>
-    </section>
 </main>
-
-    <section class="form-container-card" aria-labelledby="reviewFormTitle" style="margin-top: 2rem;">
-    <h2 id="reviewFormTitle">Feedback and comments on this material</h2>
-    <p class="detail-paragraph">
-        Share a comment or suggestion to improve the clinical description. The form is submitted using the <strong>GET</strong>.
-    </p>
-
-    <form id="itemReviewForm" class="feedback-form" action="concussion-mild-tbi.html" method="get" novalidate>
-        <input type="hidden" name="item_id" value="concussion-mild-tbi">
-
-        <div class="form-group">
-            <label for="reviewerName">Your name</label>
-            <input
-                type="text"
-                id="reviewerName"
-                name="reviewer_name"
-                required
-                minlength="2"
-                maxlength="80"
-                autocomplete="name"
-                aria-describedby="reviewerNameHint"
-                placeholder="For example: Olena Covalent"
-            >
-            <small id="reviewerNameHint" class="field-hint">2 to 80 characters.</small>
-        </div>
-
-        <div class="form-group">
-            <label for="reviewerEmail">Email address</label>
-            <input
-                type="email"
-                id="reviewerEmail"
-                name="reviewer_email"
-                required
-                autocomplete="email"
-                aria-describedby="reviewerEmailHint"
-                placeholder="name@example.com"
-            >
-            <small id="reviewerEmailHint" class="field-hint">Enter a valid email address.</small>
-        </div>
-
-        <fieldset class="form-fieldset">
-            <legend>Rate the usefulness of this material (1–5)</legend>
-            <label class="radio-option"><input type="radio" name="rating" value="1" required> 1</label>
-            <label class="radio-option"><input type="radio" name="rating" value="2"> 2</label>
-            <label class="radio-option"><input type="radio" name="rating" value="3"> 3</label>
-            <label class="radio-option"><input type="radio" name="rating" value="4"> 4</label>
-            <label class="radio-option"><input type="radio" name="rating" value="5"> 5</label>
-        </fieldset>
-
-        <div class="form-group">
-            <label for="reviewComment">Comment or suggestion</label>
-            <textarea
-                id="reviewComment"
-                name="comment"
-                required
-                minlength="10"
-                maxlength="1000"
-                aria-describedby="reviewCommentHint"
-                placeholder="Write your feedback (less than 10 characters)..."
-            ></textarea>
-            <small id="reviewCommentHint" class="field-hint">10 to 1,000 characters.</small>
-        </div>
-
-        <button type="submit" class="submit-btn">Submit feedback (GET)</button>
-        <div id="reviewFormStatus" class="form-response" role="status" aria-live="polite"></div>
-    </form>
-</section>
 
     <!-- Футер сайту -->
     <footer>
@@ -451,8 +421,6 @@
     <!-- Підключення централізованого скрипта пошуку -->
     <script src="scripts/search.js"></script>
     <script src="scripts/offline-images.js"></script>
-    <script src="scripts/forms-inspector.js"></script>
-    <script type="module" src="scripts/catalog-page.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
 </body>
