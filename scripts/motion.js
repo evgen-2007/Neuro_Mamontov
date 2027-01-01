@@ -110,6 +110,7 @@ function syncAriaStates() {
     };
     update();
     target.addEventListener("toggle", update);
+    button.addEventListener("click", () => requestAnimationFrame(update));
   });
 
   document.querySelectorAll("details").forEach(details => {
