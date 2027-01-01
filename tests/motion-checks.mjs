@@ -39,6 +39,7 @@ const checks = [
   ["repeated status updates cancel and replay animation", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations\.get\(element\)\?\.cancel/.test(motion) && /prefersReducedMotion\(\)/.test(motion)],
   ["edit/delete page loads shared motion runtime", /import ["\']\.\/motion\.js["\']/.test(edit)],
   ["nested status content animates its message container", /findMessage/.test(motion) && /element\.closest\(selector\)/.test(motion)],
+  ["skeleton shimmer is disabled for reduced-motion users", /--motion-skeleton-duration:\s*0ms/.test(css) && /\.rest-skeleton::after\s*\{[^}]*animation:\s*none !important/.test(css)],
 ];
 
 for (const [label, passed] of checks) {
