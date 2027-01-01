@@ -1,7 +1,7 @@
-/* Dedicated, language-independent New Year decorations. */
+/* Realistic layered fir bough garland with wrapped lights and glossy ornaments. */
 .site-header.neuro-holiday-header {
   position: relative !important;
-  padding-top: 28px !important;
+  padding-top: 82px !important;
   overflow: visible !important;
 }
 .site-header .neuro-holiday-garland {
@@ -9,71 +9,107 @@
   z-index: 40;
   top: 0;
   left: 50%;
-  width: min(720px, 92vw);
-  height: 27px;
+  width: min(1120px, 98vw);
+  height: 84px;
   transform: translateX(-50%);
   overflow: visible;
   pointer-events: none;
 }
-.neuro-holiday-garland .nh-branch {
-  position: absolute;
-  left: 2%;
-  right: 2%;
-  top: 8px;
-  height: 15px;
-  border-top: 4px dotted #23834d;
-  border-bottom: 3px solid #176b42;
-  border-radius: 0 0 50% 50%;
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 25%));
+.neuro-holiday-garland .nh-pine-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 28%));
 }
-.neuro-holiday-garland .nh-ball {
-  position: absolute;
-  top: 15px;
-  width: 11px;
-  height: 11px;
-  border: 1px solid rgb(255 255 255 / 85%);
-  border-radius: 50%;
-  box-shadow: inset -2px -2px 3px rgb(0 0 0 / 30%), 0 1px 5px rgb(0 0 0 / 35%);
+.nh-main-branch {
+  fill: none;
+  stroke: #654326;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
-.nh-ball-1 { left: 9%; background: radial-gradient(circle at 30% 25%, #fff, #f87171 38%, #991b1b 85%); }
-.nh-ball-2 { left: 29%; top: 18px !important; background: radial-gradient(circle at 30% 25%, #fff, #fbbf24 38%, #a16207 85%); }
-.nh-ball-3 { left: 49%; background: radial-gradient(circle at 30% 25%, #fff, #60a5fa 38%, #1d4ed8 85%); }
-.nh-ball-4 { left: 69%; top: 18px !important; background: radial-gradient(circle at 30% 25%, #fff, #f87171 38%, #991b1b 85%); }
-.nh-ball-5 { left: 89%; background: radial-gradient(circle at 30% 25%, #fff, #fbbf24 38%, #a16207 85%); }
-.neuro-holiday-garland .nh-light {
-  position: absolute;
-  top: 9px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #fff8bd;
-  box-shadow: 0 0 5px 3px #facc15, 0 0 12px #f59e0b;
-  animation: neuro-holiday-twinkle 1.25s ease-in-out infinite alternate;
+.nh-pine-back .nh-twig {
+  fill: none;
+  stroke: #76502b;
+  stroke-width: 2.8;
+  stroke-linecap: round;
 }
-.nh-light-1 { left: 19%; }
-.nh-light-2 { left: 39%; animation-delay: -.45s !important; }
-.nh-light-3 { left: 59%; animation-delay: -.85s !important; }
-.nh-light-4 { left: 79%; animation-delay: -.25s !important; }
-.neuro-holiday-garland .nh-star {
-  position: absolute;
-  top: -6px;
-  left: 48%;
-  color: #fbbf24;
-  font-size: 23px;
-  line-height: 1;
-  text-shadow: 0 0 5px #f59e0b, 0 0 13px #facc15;
+.nh-pine-back .nh-needles {
+  fill: none;
+  stroke: #176b3a;
+  stroke-width: 2.8;
+  stroke-linecap: round;
 }
-.neuro-holiday-garland .nh-spark {
-  position: absolute;
-  top: -5px;
-  right: 1%;
-  color: #60a5fa;
-  font-size: 19px;
-  text-shadow: 0 0 8px #60a5fa;
+.nh-pine-back .nh-needles path:nth-child(3n) { stroke: #2d914e; }
+.nh-pine-back .nh-needles path:nth-child(3n + 1) { stroke: #0d512d; }
+.nh-pine-back .nh-needles path:nth-child(4n) { stroke-width: 3.4; }
+.nh-wire {
+  fill: none;
+  stroke: #d5a64b;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgb(255 211 104 / 70%));
 }
-@keyframes neuro-holiday-twinkle {
-  from { opacity: .45; filter: brightness(.8); }
-  to { opacity: 1; filter: brightness(1.55); }
+.nh-bulb-wire {
+  fill: none;
+  stroke: #d8bd7a;
+  stroke-width: 1.5;
+}
+.nh-bulb-glow {
+  fill: #ffc83d;
+  opacity: .7;
+  filter: drop-shadow(0 0 5px #ffca45);
+  animation: nh-bulb-glow 1.8s ease-in-out infinite alternate;
+  animation-delay: var(--bulb-delay, 0s);
+}
+.nh-bulb-core {
+  fill: #fffbe0;
+  filter: drop-shadow(0 0 4px #fff0a0);
+}
+@keyframes nh-bulb-glow {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+.nh-hanger {
+  fill: none;
+  stroke: #e8d8aa;
+  stroke-width: 1.8;
+}
+.nh-cap {
+  fill: #e4c46c;
+  stroke: #9c7225;
+  stroke-width: 1;
+}
+.nh-ornament-red .nh-ball { fill: url(#nh-red); }
+.nh-ornament-gold .nh-ball { fill: url(#nh-gold); }
+.nh-ornament-blue .nh-ball { fill: url(#nh-blue); }
+.nh-ball {
+  stroke: rgb(255 255 255 / 75%);
+  stroke-width: 1.1;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 35%));
+}
+.nh-ball-shine {
+  fill: #fff;
+  opacity: .82;
+  filter: blur(.5px);
+}
+.nh-ball-glint {
+  fill: none;
+  stroke: rgb(255 255 255 / 52%);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.nh-snowflakes {
+  fill: #dff5ff;
+  font-size: 22px;
+  font-family: Georgia, serif;
+  filter: drop-shadow(0 0 4px #7dcfff);
+}
+.nh-star {
+  fill: #ffe38a;
+  stroke: #c18a20;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 6px #ffd34d);
 }
 .neuro-holiday-snow {
   position: fixed !important;
@@ -100,15 +136,14 @@
   to { transform: translate3d(var(--drift), 110vh, 0); }
 }
 @media (max-width: 600px) {
-  .site-header.neuro-holiday-header { padding-top: 25px !important; }
-  .site-header .neuro-holiday-garland { width: 94vw; height: 24px; }
-  .neuro-holiday-garland .nh-ball { width: 8px; height: 8px; }
-  .neuro-holiday-garland .nh-star { font-size: 19px; }
+  .site-header.neuro-holiday-header { padding-top: 66px !important; }
+  .site-header .neuro-holiday-garland {
+    width: 100vw;
+    height: 69px;
+  }
+  .nh-snowflakes { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .neuro-holiday-flake {
-    animation: none !important;
-    top: var(--y);
-  }
-  .neuro-holiday-garland .nh-light { animation: none !important; }
+  .neuro-holiday-flake { animation: none !important; top: var(--y); }
+  .nh-bulb-glow { animation: none !important; }
 }
