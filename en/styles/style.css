@@ -2664,3 +2664,40 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
   content: none !important;
   display: none !important;
 }
+
+
+/* FINAL: the English site name must have no hover/active visual effect. */
+.site-header .header-container > .logo-link,
+.site-header .header-container > .logo-link:hover,
+.site-header .header-container > .logo-link:focus,
+.site-header .header-container > .logo-link:focus-visible,
+.site-header .header-container > .logo-link:active {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--header-text, #f8fafc) !important;
+  -webkit-text-fill-color: var(--header-text, #f8fafc) !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+.site-header .header-container > .logo-link .brand-title,
+.site-header .header-container > .logo-link:hover .brand-title,
+.site-header .header-container > .logo-link:focus .brand-title,
+.site-header .header-container > .logo-link:active .brand-title {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--header-text, #f8fafc) !important;
+  -webkit-text-fill-color: var(--header-text, #f8fafc) !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
