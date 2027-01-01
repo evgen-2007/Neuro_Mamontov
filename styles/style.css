@@ -2485,3 +2485,43 @@ html, html body {
 @media (prefers-reduced-motion: reduce) {
   .form-container-card .form-group :is(input, textarea) { transition: none; }
 }
+
+
+/* FINAL CONTACT PAGE FIX: keep the intro banner visibly blue and icons inline. */
+.contacts-page-banner {
+  display: block !important;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem) !important;
+  margin: 0 0 1.25rem !important;
+  border: 1px solid rgba(147, 197, 253, .38) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(125deg, #172554 0%, #1e40af 58%, #2563eb 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 30px rgba(30, 64, 175, .2) !important;
+}
+.contacts-page-banner h1 { color: #fff !important; }
+.contacts-page-banner p { color: #eaf2ff !important; }
+.contacts-page-banner .contacts-banner-eyebrow { color: #bfdbfe !important; }
+.contact-link-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: .25rem .45rem !important;
+}
+.contact-link-row > strong {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+.contact-icon-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .35rem !important;
+}
+.contact-link-icon,
+.contact-link-icon.gmail-icon {
+  display: inline-block !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
