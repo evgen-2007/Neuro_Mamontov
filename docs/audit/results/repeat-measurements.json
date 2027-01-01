@@ -1,0 +1,16 @@
+{
+  "before": {
+    "runs": 5,
+    "performanceMedian": 98,
+    "lcpMedianMs": 1802.3509,
+    "tbtMedianMs": 0,
+    "clsMedian": 0
+  },
+  "after": {
+    "runs": 5,
+    "performanceMedian": 98,
+    "lcpMedianMs": 1953.2107,
+    "tbtMedianMs": 0,
+    "clsMedian": 0
+  }
+}
