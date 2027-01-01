@@ -5,6 +5,16 @@
 
     const THEME_CSS = `
 
+        /* Refined theme switch: a clean sun disc and a soft crescent, not text glyphs. */
+        .theme-toggle-btn{display:grid!important;place-items:center;position:relative;overflow:hidden;min-width:42px;min-height:42px;border-radius:13px!important;border:1px solid var(--border-subtle,#cbd5e1)!important;background:var(--bg-surface,#fff)!important;color:var(--text-primary,#172554)!important;box-shadow:0 2px 8px rgba(15,23,42,.08);transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+        .theme-toggle-btn:hover{transform:translateY(-2px) rotate(-4deg);box-shadow:0 7px 16px rgba(37,99,235,.16);border-color:var(--accent-primary,#2563eb)!important}
+        .theme-toggle-btn:active{transform:scale(.94)}.theme-toggle-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-primary,#2563eb) 48%,transparent);outline-offset:3px}
+        .theme-toggle-icon{display:grid;place-items:center;width:23px;height:23px;line-height:1}.theme-icon-svg{display:block;width:23px;height:23px;overflow:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .25s ease}.theme-toggle-btn:hover .theme-icon-sun{transform:rotate(22deg) scale(1.08);filter:drop-shadow(0 0 4px rgba(245,158,11,.4))}.theme-toggle-btn:hover .theme-icon-moon{transform:rotate(-13deg) scale(1.08);filter:drop-shadow(0 0 4px rgba(129,140,248,.42))}
+        html[data-theme="dark"] .theme-toggle-btn{background:#172338!important;color:#c7d2fe!important;border-color:#475569!important}
+        html[data-theme="light"] .theme-toggle-btn{background:#fff!important;color:#d97706!important}
+        @media(prefers-reduced-motion:reduce){.theme-toggle-btn,.theme-icon-svg{transition:none!important}.theme-toggle-btn:hover{transform:none}}
+
+
         /* Contact intro intentionally mirrors the homepage hero, without its badge. */
         html[data-theme] .contacts-page-banner {
             display: block !important;
@@ -528,7 +538,9 @@
             const btn = buttons[i];
             btn.setAttribute('aria-pressed', String(isDark));
             btn.dataset.activeTheme = theme;
-            btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (isDark ? '☾' : '☀') + '</span>';
+            btn.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + (isDark
+                ? '<svg class="theme-icon-svg theme-icon-moon" viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z" fill="currentColor"/><path d="M16.8 3.1v3.1M15.25 4.65h3.1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity=".72"/></svg>'
+                : '<svg class="theme-icon-svg theme-icon-sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.15" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.1v2.15M12 19.75v2.15M4.99 4.99l1.52 1.52M17.49 17.49l1.52 1.52M2.1 12h2.15M19.75 12h2.15M4.99 19.01l1.52-1.52M17.49 6.51l1.52-1.52"/></g></svg>') + '</span>';
             btn.title = isDark ? 'Темна тема увімкнена — натисніть для світлої' : 'Світла тема увімкнена — натисніть для темної';
             btn.setAttribute(
                 'aria-label',
