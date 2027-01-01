@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '20270102-new-year-5';
+  const VERSION = '20270102-new-year-6';
   const root = document.documentElement;
   const month = new Date().getMonth();
   if (month !== 11 && month !== 0) return;
