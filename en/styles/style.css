@@ -2270,7 +2270,6 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
   :where([aria-disabled="true"]) {
     cursor: not-allowed;
     opacity: .58;
-    filter: saturate(.55);
   }
 
   :where([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-expanded="true"]) {
@@ -2349,7 +2348,8 @@ html[lang="pl"][data-theme="dark"] .catalog-grid > a.card span {
 
 @media (hover: hover) {
   :where(a, button, .chip, .filter-chip, [data-chip], [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
-    filter: brightness(1.04);
+    color: var(--accent-primary-hover);
+    background-color: var(--bg-elevated);
   }
   .card:hover {
     transform: translateY(-3px);
