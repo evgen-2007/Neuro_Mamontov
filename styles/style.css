@@ -1667,10 +1667,6 @@ button.menu-toggle:has(+ #site-navigation:popover-open) .menu-toggle-lines > spa
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--motion-ease-standard);
 }
-.site-header .header-container .theme-toggle-btn:hover {
-  transform: translateY(-2px) rotate(-8deg);
-  background: rgb(148 163 184 / 22%) !important;
-}
 .site-header .theme-toggle-icon {
   display: block;
   font-family: "Segoe UI Symbol", "Apple Symbols", sans-serif;
@@ -2045,6 +2041,11 @@ html, html body {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
     box-shadow: 0 0 0 2px var(--focus-ring-offset);
+  }
+
+  :where(a, button, .chip, .filter-chip, [data-chip], [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    opacity: .82;
+    box-shadow: inset 0 0 0 1px currentColor;
   }
 
   :where(button, input, select, textarea, [role="button"]):disabled,
