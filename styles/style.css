@@ -2525,3 +2525,102 @@ html, html body {
   width: 16px !important;
   height: 16px !important;
 }
+
+
+/* --------------------------------------------------------------------------
+   Motion completion: compositor-only skeletons and consistent interaction states
+   -------------------------------------------------------------------------- */
+@layer tokens {
+  :root {
+    --motion-skeleton-duration: 1200ms;
+    --motion-dialog-duration: var(--motion-duration-normal);
+  }
+}
+
+@layer components {
+  /* Skeleton shimmer moves a pseudo-element with transform only.
+     No width/height/margin/background-position animation or layout reflow. */
+  .rest-skeleton {
+    position: relative;
+    min-block-size: 9rem;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-muted);
+    isolation: isolate;
+  }
+  .rest-skeleton::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -55%;
+    inline-size: 55%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg-surface) 78%, transparent), transparent);
+    transform: translateX(0);
+    animation: skeleton-shimmer var(--motion-skeleton-duration) var(--motion-ease-standard) infinite;
+    will-change: transform;
+  }
+  @keyframes skeleton-shimmer {
+    from { transform: translateX(0); }
+    to { transform: translateX(282%); }
+  }
+  .rest-skeleton:nth-child(2) { animation-delay: 80ms; }
+  .rest-skeleton:nth-child(3) { animation-delay: 160ms; }
+
+  /* A card remains stable in layout; entrance uses opacity and translate only. */
+  #diseaseList[aria-busy="true"] { pointer-events: none; }
+  #diseaseList > .card.motion-ready { will-change: opacity, translate; }
+
+  dialog {
+    max-inline-size: min(92vw, 34rem);
+    max-block-size: min(86dvh, 42rem);
+    overflow: auto;
+    margin: auto;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+  }
+  dialog :is(button, .submit-btn) { margin-block-start: .75rem; }
+}
+
+@layer base {
+  :where(a, button, input, select, textarea, .chip, .filter-chip, [data-chip], [role="button"]) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(input, select, textarea):user-invalid,
+  :where(input, select, textarea)[aria-invalid="true"],
+  [aria-invalid="true"] {
+    border-color: var(--danger-border) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger-border) 22%, transparent);
+  }
+  :where(a, button, .chip, .filter-chip, [data-chip], [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    transform: translateY(1px) scale(.985);
+  }
+  :where([aria-current="page"], [aria-selected="true"], [aria-pressed="true"]) {
+    color: var(--accent-primary-hover);
+    background-color: var(--accent-soft);
+    border-color: var(--accent-primary);
+  }
+  :where(button, input, select, textarea):disabled,
+  :where([aria-disabled="true"]) {
+    pointer-events: none;
+    filter: saturate(.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .rest-skeleton::after { animation: none !important; transform: none !important; }
+  #diseaseList > .card.motion-ready { will-change: auto; }
+}
