@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [css, motion, catalog, details, edit, html, page, restPages, sw] = await Promise.all([
+const [css, motion, catalog, details, edit, html, page, restPages, sw, sitemap] = await Promise.all([
   readFile(new URL("../styles/style.css", import.meta.url), "utf8"),
   readFile(new URL("../scripts/motion.js", import.meta.url), "utf8"),
   readFile(new URL("../scripts/catalog-page.js", import.meta.url), "utf8"),
@@ -10,7 +10,8 @@ const [css, motion, catalog, details, edit, html, page, restPages, sw] = await P
   readFile(new URL("../edit-item.html", import.meta.url), "utf8"),
   readFile(new URL("../catalog.html", import.meta.url), "utf8"),
   readFile(new URL("../scripts/rest-pages.js", import.meta.url), "utf8"),
-  readFile(new URL("../service-worker.js", import.meta.url), "utf8")
+  readFile(new URL("../service-worker.js", import.meta.url), "utf8"),
+  readFile(new URL("../sitemap.xml", import.meta.url), "utf8")
 ]);
 
 const checks = [
