@@ -119,7 +119,7 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await page.locator("#diseaseList .card a").first().click();
-  await page.waitForURL(url => url.includes("details.html"));
+  await page.waitForURL(url => url.toString().includes("details.html"));
   await page.locator("#diseaseTitle").waitFor();
   await page.screenshot({ path: path.join(output, "experiment-7-firefox-catalog-to-details.png"), fullPage: true });
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
