@@ -42,6 +42,16 @@ jobs:
           git worktree add /tmp/neuro-baseline 2d3541b60f67d4af87678cae1e911788ea923bf4
           mkdir -p audit-results/before audit-results/after
 
+      - name: Start local REST API
+        run: |
+          node scripts/reset-api-db.js
+          (node scripts/api-server.js > /tmp/neuro-api.log 2>&1 &)
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/diseases >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/diseases >/dev/null
+
       - name: Start baseline and current static servers
         run: |
           (cd /tmp/neuro-baseline && python3 -m http.server 8081 --bind 127.0.0.1 > /tmp/baseline-server.log 2>&1 &)
