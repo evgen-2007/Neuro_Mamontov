@@ -28,7 +28,7 @@ jobs:
           import os
           import re
 
-          version = "20270102-new-year-7"
+          version = "20270102-new-year-8"
           theme_version = "20270102-holiday-effects-5"
           updated_pages = []
           missing_body = []
