@@ -12,13 +12,13 @@ const browser = await chromium.launch({ headless: true, executablePath: process.
 try {
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
   const page = await context.newPage();
+  const errors = [];
   const cdp = await context.newCDPSession(page);
   await cdp.send("Animation.enable");
   await cdp.send("Runtime.enable");
   cdp.on("Runtime.exceptionThrown", event => errors.push({ cdpException: event.exceptionDetails?.text, url: event.exceptionDetails?.url, lineNumber: event.exceptionDetails?.lineNumber, columnNumber: event.exceptionDetails?.columnNumber, stackTrace: event.exceptionDetails?.stackTrace }));
   const animationsObserved = [];
   cdp.on("Animation.animationStarted", event => animationsObserved.push({ name: event.animation.name, type: event.animation.type, duration: event.animation.source?.duration, iterations: event.animation.source?.iterations }));
-  const errors = [];
   page.on("pageerror", error => errors.push({ url: page.url(), message: error.message, stack: error.stack }));
   page.on("console", message => { if (message.type() === "error") errors.push({ url: page.url(), console: message.text(), location: message.location() }); });
   await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
