@@ -1,0 +1,80 @@
+import fs from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
+
+const base = process.argv[2] ?? "http://127.0.0.1:8082";
+const outDir = process.argv[3] ?? "audit-results/after";
+fs.mkdirSync(outDir, { recursive: true });
+
+const targets = [
+  { name: "catalog", url: "/classifications.html" },
+  { name: "details", url: "/details.html?id=ischemic-stroke" },
+  { name: "admin", url: "/admin.html" }
+];
+
+const browser = await chromium.launch({ headless: true });
+const results = [];
+try {
+  for (const target of targets) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(new URL(target.url, base).href, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.waitForTimeout(1200);
+
+    const axe = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
+      .analyze();
+
+    await page.keyboard.press("Tab");
+    const firstFocus = await page.evaluate(() => ({
+      tag: document.activeElement?.tagName ?? null,
+      text: (document.activeElement?.textContent ?? "").trim().slice(0, 120),
+      className: document.activeElement?.className?.toString?.() ?? ""
+    }));
+    const skipLinkFocused = firstFocus.className.includes("skip-link");
+    if (skipLinkFocused) {
+      await page.keyboard.press("Enter");
+    }
+    const skipTargetFocused = await page.evaluate(() =>
+      document.activeElement?.id === "main-content" || document.activeElement?.closest?.("#main-content") !== null
+    );
+
+    const formLabels = await page.locator("form").first().evaluate(form =>
+      [...form.querySelectorAll("input,select,textarea")].map(control => ({
+        id: control.id || null,
+        name: control.getAttribute("name"),
+        hasAccessibleName: Boolean(
+          control.labels?.length ||
+          control.getAttribute("aria-label") ||
+          control.getAttribute("aria-labelledby")
+        )
+      }))
+    ).catch(() => []);
+
+    results.push({
+      page: target.name,
+      url: new URL(target.url, base).href,
+      axe: {
+        violations: axe.violations.map(v => ({
+          id: v.id, impact: v.impact, help: v.help,
+          nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary }))
+        })),
+        passes: axe.passes.length,
+        incomplete: axe.incomplete.length
+      },
+      keyboard: { firstFocus, skipLinkFocused, skipTargetFocused },
+      formLabels,
+      pageErrors: errors
+    });
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
+fs.writeFileSync(path.join(outDir, "axe-keyboard-results.json"), JSON.stringify(results, null, 2));
+console.log(JSON.stringify(results, null, 2));
+if (results.some(r => r.axe.violations.some(v => v.impact === "critical" || v.impact === "serious"))) {
+  process.exitCode = 1;
+}
