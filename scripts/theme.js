@@ -285,7 +285,7 @@
 
         html[data-theme="light"] :is(main, .form-container-card) :is(
             h1, h2, h3, h4, p, li, dt, dd, label, legend, summary, strong, span, data, time
-        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.news-page-banner):not(.news-page-banner *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
+        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.news-page-banner):not(.news-page-banner *):not(.na-hero):not(.na-hero *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
             color: #0f172a !important;
         }
 
@@ -293,7 +293,7 @@
             color: #1d4ed8 !important;
         }
 
-        html[data-theme="light"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input) {
+        html[data-theme="light"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input):not(.na-options input) {
             background-color: #ffffff !important;
             color: #0f172a !important;
             border-color: #94a3b8 !important;
@@ -430,7 +430,7 @@
 
         html[data-theme="dark"] :is(main, .form-container-card) :is(
             h1, h2, h3, h4, p, li, dt, dd, label, legend, summary, strong, span, data, time
-        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.news-page-banner):not(.news-page-banner *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
+        ):not(.hero-banner):not(.hero-banner *):not(.page-header-banner):not(.page-header-banner *):not(.news-page-banner):not(.news-page-banner *):not(.na-hero):not(.na-hero *):not(.hero-btn-primary):not(.hero-btn-secondary):not(.literature-cta-btn):not(.literature-cta-btn *):not(#downloadSelectedBtn):not(#downloadSelectedBtn *):not(.lit-action-btn):not(.lit-action-btn *) {
             color: #ffffff !important;
         }
 
@@ -438,7 +438,7 @@
             color: #93c5fd !important;
         }
 
-        html[data-theme="dark"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input) {
+        html[data-theme="dark"] :is(main, .form-container-card) :is(input, select, textarea):not(.site-header input):not(.na-options input) {
             background: #1e293b !important;
             background-color: #1e293b !important;
             color: #ffffff !important;
