@@ -29,13 +29,13 @@
     </div>
   </header>
 <main id="main-content" class="catalog-section" tabindex="-1"><h1>Адміністрування каталогу захворювань</h1><p>Додавання нозологій до неврологічного довідника МКХ-11.</p><section class="form-container-card"><h2>Нова позиція</h2><form id="diseaseForm" class="feedback-form"><div class="form-group"><label for="diseaseTitle">Назва захворювання</label><input id="diseaseTitle" name="title" required minlength="3" maxlength="160"></div><div class="form-group"><label for="diseaseCode">Код МКХ-11</label><input id="diseaseCode" name="code" required maxlength="40"></div><div class="form-group"><label for="diseaseCategory">Класифікаційна група</label><select id="diseaseCategory" name="category" required><option value="">Оберіть групу</option></select></div><div class="form-group"><label for="diseaseText">Клінічний опис</label><textarea id="diseaseText" name="text" required minlength="10" maxlength="2000"></textarea></div><button class="submit-btn" type="submit">Додати позицію</button><p id="formStatus" role="status" aria-live="polite" tabindex="-1"></p></form></section><section><h2>Наявні позиції</h2><div class="table-responsive"><table class="catalog-table"><thead><tr><th>ID</th><th>Назва</th><th>Розділ</th><th>Код</th><th>Дії</th></tr></thead><tbody id="diseaseRows"></tbody></table></div></section></main>
-<footer><p>© 2026 НейроДовідник</p><div class="footer-support">
+<footer><p>© 2026 НейроДовідник</p><a class="footer-support" href="https://cs.sumdu.edu.ua/" target="_blank" rel="noopener noreferrer" aria-label="Сумський державний університет та кафедра комп’ютерних наук">
   <span class="footer-support-mark" aria-hidden="true">CS</span>
   <span class="footer-support-copy">
     <span class="footer-support-kicker">За підтримки</span>
-    <strong>Кафедри комп’ютерних наук Сумського державного університету</strong>
+    <strong>Сумського державного університету · Кафедри комп’ютерних наук</strong>
     <span class="footer-support-note">Офіційний сайт кафедри · cs.sumdu.edu.ua</span>
   </span>
-</div>
+</a>
     </footer><script type="module" src="scripts/motion.js"></script><script type="module" src="scripts/catalog-admin.js"></script><script src="scripts/theme.js"></script><script src="scripts/language-switcher.js"></script>
 </body></html>
