@@ -1,0 +1,44 @@
+{
+  "run": 53126388369,
+  "lighthouseVersion": "13.9.1",
+  "pages": [
+    {
+      "page": "catalog",
+      "axeViolations": 0,
+      "firstFocus": "skip-link",
+      "skipTargetFocused": true,
+      "tabSteps": 24,
+      "allVisibleFormControlsNamed": true,
+      "jsonLdType": "CollectionPage",
+      "jsonLdValidJson": true,
+      "pageErrors": 0
+    },
+    {
+      "page": "details",
+      "axeViolations": 0,
+      "firstFocus": "skip-link",
+      "skipTargetFocused": true,
+      "tabSteps": 24,
+      "allVisibleFormControlsNamed": true,
+      "jsonLdType": "MedicalCondition",
+      "jsonLdValidJson": true,
+      "pageErrors": 0
+    },
+    {
+      "page": "admin",
+      "axeViolations": 0,
+      "firstFocus": "skip-link",
+      "skipTargetFocused": true,
+      "tabSteps": 24,
+      "allVisibleFormControlsNamed": true,
+      "jsonLdType": null,
+      "jsonLdValidJson": null,
+      "pageErrors": 0
+    }
+  ],
+  "manualChecksPending": [
+    "Windows Narrator",
+    "Visual review of Chrome DevTools Accessibility Tree",
+    "External Schema.org Validator"
+  ]
+}
