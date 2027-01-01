@@ -177,6 +177,11 @@ try {
     await localizedReduced.close();
   }
 
+  await reducedPage.goto(base + "/index.html", { waitUntil: "networkidle" });
+  const reducedHero = await reducedPage.evaluate(() => [...document.querySelectorAll(".hero-banner .hero-badge, .hero-banner > h1, .hero-banner > .hero-lead, .hero-banner .hero-actions > a, .hero-banner .hero-highlight-item")].every(element => getComputedStyle(element).animationName === "none"));
+  assert(reducedHero, "Homepage hero entrance animation is not disabled for reduced motion");
+  results.push({ browser: "Chromium", homepageHeroReducedMotion: reducedHero });
+
   await reducedContext.close();
 
   await context.close();
