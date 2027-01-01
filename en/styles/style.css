@@ -677,7 +677,7 @@
     }
 
     .form-group :is(input, select, textarea):focus {
-        outline: none;
+        /* Keyboard focus keeps the shared :focus-visible indicator. */
         border-color: var(--focus-ring);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 25%, transparent);
     }
