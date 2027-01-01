@@ -271,6 +271,23 @@ html[data-theme="dark"] .about-content .mortality-notes{border-color:#31527e;bac
 @media(max-width:600px){.about-content{padding-inline:.85rem}.about-content>h1{padding:1.5rem 1.25rem;border-radius:15px}.about-content>section{border-radius:15px}.about-content .mortality-svg-wrap svg{min-width:480px}}
 @media(prefers-reduced-motion:reduce){.about-content>.page-toc a{transition:none}.about-content>.page-toc a:hover{transform:none}}
 
+
+/* Final about hero override: plain blue gradient, no decorative ornaments */
+.about-content>h1{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#1e3a8a!important;
+  background-image:linear-gradient(128deg,#172554 0%,#1e3a8a 55%,#2563eb 100%)!important;
+}
+.about-content>h1::before,
+.about-content>h1::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+
 </style>
 </head>
 <body id="top">
@@ -300,7 +317,6 @@ html[data-theme="dark"] .about-content .mortality-notes{border-color:#31527e;bac
                     <li><a href="#overview">Opis ogólny i cel</a></li>
                     <li><a href="#features">Najważniejsze funkcje poradnika</a></li>
                     <li><a href="#stages">Etapy realizacji projektu</a></li>
-                    <li><a href="#stats">Statystyki według klas chorób</a></li>
                     <li><a href="#media">Film o neurologii i jej dziedzinach</a></li>
                     <li><a href="#faq">Często zadawane pytania (FAQ)</a></li>
                 </ul>
@@ -333,17 +349,6 @@ html[data-theme="dark"] .about-content .mortality-notes{border-color:#31527e;bac
                     <li>Walidacja znaczników za pomocą W3C Nu HTML Checker i audyt dostępności interfejsu.</li>
                 </ol>
             </section>
-
-            <section id="stats">
-  <h2>Umieralność z przyczyn neurologicznych: świat</h2>
-  <div class="mortality-dashboard" data-mortality-dashboard>
-    <div class="mortality-controls"><label for="mortality-group">Grupa tematyczna</label><select id="mortality-group" data-group><option value="cerebrovascular">Choroby naczyniowo-mózgowe</option><option value="neurodegenerative">Neurodegeneracyjne</option><option value="demyelinating">Demielinizacyjne</option><option value="epilepsy">Padaczka</option><option value="infections">Zakażenia OUN</option><option value="tbi">Urazowe uszkodzenia mózgu</option></select></div>
-    <p class="mortality-status" data-status role="status" aria-live="polite">Pobieranie danych WHO…</p>
-    <article class="mortality-chart-card"><h3 data-count-title>Liczba zgonów</h3><div data-count-chart></div></article>
-    <article class="mortality-chart-card"><h3 data-rate-title>Zgony na 100 000 mieszkańców (współczynnik surowy)</h3><div data-rate-chart></div></article>
-    <div class="mortality-notes" data-notes hidden><p data-note-text></p><p data-caution-text></p><p data-source-text></p><p><a href="https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/ghe-leading-causes-of-death" target="_blank" rel="noopener noreferrer">Otwórz zbiór danych WHO (GHE)</a> · <a href="https://xmart-api-public.who.int/DEX_CMS/GHE_FULL" target="_blank" rel="noopener noreferrer">WHO xMart API</a></p></div>
-  </div>
-</section>
 
             <section id="media">
                 <h2>Film o neurologii i jej dziedzinach</h2>
@@ -400,6 +405,5 @@ html[data-theme="dark"] .about-content .mortality-notes{border-color:#31527e;bac
     <script src="scripts/offline-images.js"></script>
     <script src="scripts/theme.js"></script>
 <script src="scripts/language-switcher.js"></script>
-    <script src="scripts/mortality-chart.js" defer></script>
 </body>
 </html>
