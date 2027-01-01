@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pełny katalog chorób neurologicznych według ICD-11 z wyszukiwaniem, filtrami, sortowaniem i stronicowaniem wyników.">
+  <meta name="theme-color" content="#0f172a">
+  <title>Katalog chorób — NeuroPoradnik</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-link">
+        <img src="logo.png" alt="Logo NeuroPoradnik" class="site-logo">
+        <span class="brand-title">Poradnik kliniczny: Neurologia (ICD-11)</span>
+      </a>
+      <button class="menu-toggle" type="button" popovertarget="site-navigation" aria-controls="site-navigation" aria-label="Otwórz menu" aria-haspopup="true">
+        <span class="menu-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-navigation" popover="auto" aria-label="Menu główne">
+        <ul>
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="classifications.html" aria-current="page">Klasyfikacje</a></li>
+          <li><a href="news.html">Aktualności</a></li>
+          <li><a href="about.html">O projekcie</a></li>
+          <li><a href="literature.html">Literatura</a></li>
+          <li><a href="contacts.html">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <details class="language-switcher">
+          <summary class="language-current" aria-label="Zmień język strony" title="Змінити мову сторінки"><span data-current-flag>🇺🇦</span></summary>
+          <div class="language-options" aria-label="Доступні мови" role="group">
+            <button type="button" data-translate-lang="en" aria-label="English"><span aria-hidden="true">🇬🇧</span><span>English</span></button>
+            <button type="button" data-translate-lang="pl" aria-label="Polski"><span aria-hidden="true">🇵🇱</span><span>Polski</span></button>
+            <button type="button" data-translate-lang="uk" aria-label="Українська"><span aria-hidden="true">🇺🇦</span><span>Українська</span></button>
+          </div>
+        </details>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="Zmień motyw">
+          <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+      <div id="google_translate_element" class="translation-widget-host" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="main-content" class="catalog-section">
+    <nav class="breadcrumb-nav" aria-label="Okruszki nawigacyjne">
+      <a href="index.html">Головна</a>
+      <span aria-hidden="true">/</span>
+      <a href="classifications.html">Класифікації</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Wszystkie choroby</span>
+    </nav>
+    <section class="catalog-page-intro">
+      <span class="classification-eyebrow">ICD-11 · PEŁNY KATALOG</span>
+      <h1 id="catalogHeading" tabindex="-1">Katalog chorób neurologicznych</h1>
+      <p>Wyszukuj według nazwy, opisu lub kodu, filtruj według kategorii klinicznej i zmieniaj kolejność wyników.</p>
+    </section>
+
+    <form id="catalogFilters" class="catalog-toolbar" role="search">
+      <div class="form-group catalog-toolbar-search">
+        <label for="catalogQuery">Wyszukiwanie</label>
+        <input id="catalogQuery" name="q" type="search" placeholder="Nazwa, kod lub słowo kluczowe" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="catalogCategory">Kategoria kliniczna</label>
+        <select id="catalogCategory" name="category">
+          <option value="">Wszystkie kategorie kliniczne</option>
+          <optgroup label="Choroby naczyniowo-mózgowe">
+            <option>Ostre zaburzenia krążenia mózgowego</option>
+            <option>Choroby i anomalie naczyniowe</option>
+            <option>Przewlekłe choroby naczyniowo-mózgowe</option>
+            <option>Następstwa incydentów naczyniowo-mózgowych</option>
+          </optgroup>
+          <optgroup label="Choroby demielinizacyjne">
+            <option>Choroby demielinizacyjne OUN</option>
+          </optgroup>
+          <optgroup label="Bóle głowy i padaczka">
+            <option>Bóle głowy i padaczka</option>
+          </optgroup>
+          <optgroup label="Choroby zakaźne">
+            <option>Choroby zakaźne OUN</option>
+          </optgroup>
+          <optgroup label="Choroby neurodegeneracyjne">
+            <option>Нейродегенеративні захворювання</option>
+          </optgroup>
+          <optgroup label="Urazy">
+            <option>Urazowe uszkodzenia OUN</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="catalogSort">Sortowanie</label>
+        <select id="catalogSort" name="sort">
+          <option value="title-asc">Nazwa: A–Z</option>
+          <option value="title-desc">Nazwa: Z–A</option>
+          <option value="code-asc">Kod: rosnąco</option>
+          <option value="code-desc">Kod: malejąco</option>
+        </select>
+      </div>
+      <button type="reset" class="catalog-reset-btn">Wyczyść filtry</button>
+    </form>
+
+    <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+    <div id="diseaseList" class="catalog-grid" aria-live="polite" aria-busy="true">
+      <div class="rest-skeleton" aria-hidden="true"></div>
+      <div class="rest-skeleton" aria-hidden="true"></div>
+      <div class="rest-skeleton" aria-hidden="true"></div>
+    </div>
+    <nav id="catalogPagination" class="catalog-pagination" aria-label="Strony katalogu"></nav>
+  </main>
+
+  <footer>
+    <p>© 2027 НейроДовідник (МКХ-11)</p>
+    <div class="footer-support">
+      <img class="footer-support-logo" src="https://cs.sumdu.edu.ua/wp-content/uploads/2026/11/cs-sumdu-logo-140.webp" alt="Логотип кафедри комп’ютерних наук СумДУ" width="70" loading="lazy" decoding="async">
+      <span class="footer-support-copy">
+        <span class="footer-support-kicker">Przy wsparciu</span>
+        <strong>Sumskiego Uniwersytetu Państwowego · Katedry Nauk Komputerowych</strong>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/catalog-page.js"></script>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/language-switcher.js"></script>
+</body>
+</html>
