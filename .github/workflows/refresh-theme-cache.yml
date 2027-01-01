@@ -29,6 +29,7 @@ jobs:
           import re
 
           version = "20270102-new-year-6"
+          theme_version = "20270102-holiday-effects-5"
           updated_pages = []
           missing_body = []
           for path in Path(".").rglob("*.html"):
@@ -43,6 +44,8 @@ jobs:
               # Remove previous generated references before inserting exactly one of each.
               cleaned = re.sub(r'\s*<link\b(?=[^>]*data-neuro-holiday-css-file)[^>]*>', '', source, flags=re.I)
               cleaned = re.sub(r'\s*<script\b(?=[^>]*data-neuro-holiday-js)[^>]*>\s*</script>', '', cleaned, flags=re.I)
+              theme_pattern = re.compile(r"""((?:\.\./)?scripts/theme\.js)(?:\?v=[^"'\s>]*)?""")
+              cleaned = theme_pattern.sub(lambda m: f"{m.group(1)}?v={theme_version}", cleaned)
 
               if re.search(r"</head\s*>", cleaned, flags=re.I):
                   cleaned = re.sub(r"</head\s*>", lambda _: "    " + css_tag + "\n</head>", cleaned, count=1, flags=re.I)
