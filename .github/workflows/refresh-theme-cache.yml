@@ -1,4 +1,4 @@
-name: Refresh shared theme script on every page
+name: Apply New Year effects and refresh page assets
 
 on:
   push:
@@ -9,40 +9,62 @@ permissions:
   contents: write
 
 jobs:
-  refresh-theme-cache:
+  apply-new-year-effects:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Version shared theme script references in every HTML page
+      - name: Add versioned New Year CSS and JavaScript to every HTML page
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import os
           import re
 
-          version = "20270102-holiday-effects-4"
-          pattern = re.compile(r"""((?:\.\./)?scripts/theme\.js)(?:\?v=[^"'\s>]*)?""")
-          changed = []
+          version = "20270102-new-year-5"
+          updated_pages = []
+          missing_body = []
           for path in Path(".").rglob("*.html"):
               if ".git" in path.parts:
                   continue
-              text = path.read_text(encoding="utf-8")
-              updated = pattern.sub(lambda m: f"{m.group(1)}?v={version}", text)
-              if updated != text:
-                  path.write_text(updated, encoding="utf-8")
-                  changed.append(str(path))
-          print(f"Updated {len(changed)} HTML pages")
+              source = path.read_text(encoding="utf-8")
+              css_path = os.path.relpath("styles/new-year-effects.css", path.parent).replace(os.sep, "/")
+              js_path = os.path.relpath("scripts/new-year-effects.js", path.parent).replace(os.sep, "/")
+              css_tag = f'<link rel="stylesheet" href="{css_path}?v={version}" data-neuro-holiday-css-file>'
+              js_tag = f'<script src="{js_path}?v={version}" defer data-neuro-holiday-js></script>'
+
+              # Remove previous generated references before inserting exactly one of each.
+              cleaned = re.sub(r'\s*<link\b(?=[^>]*data-neuro-holiday-css-file)[^>]*>', '', source, flags=re.I)
+              cleaned = re.sub(r'\s*<script\b(?=[^>]*data-neuro-holiday-js)[^>]*>\s*</script>', '', cleaned, flags=re.I)
+
+              if re.search(r"</head\s*>", cleaned, flags=re.I):
+                  cleaned = re.sub(r"</head\s*>", lambda _: "    " + css_tag + "\n</head>", cleaned, count=1, flags=re.I)
+              else:
+                  print(f"WARNING: no </head> in {path}")
+              if re.search(r"</body\s*>", cleaned, flags=re.I):
+                  cleaned = re.sub(r"</body\s*>", lambda _: "    " + js_tag + "\n</body>", cleaned, count=1, flags=re.I)
+              else:
+                  missing_body.append(str(path))
+                  cleaned += "\n" + js_tag + "\n"
+              if cleaned != source:
+                  path.write_text(cleaned, encoding="utf-8")
+                  updated_pages.append(str(path))
+
+          print(f"Updated HTML pages: {len(updated_pages)}")
+          print(f"Pages without closing body tag: {len(missing_body)}")
+          for page in missing_body:
+              print("BODY_TAG_MISSING:", page)
           PY
-      - name: Commit and push cache refresh
+      - name: Commit and push all page updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add '*.html'
           if git diff --cached --quiet; then
-            echo "All HTML pages already reference the current theme version."
+            echo "All HTML pages already include the current New Year assets."
           else
-            git commit -m "Refresh shared theme script cache on all pages"
+            git commit -m "Add New Year decorations to every page and language"
             git push origin main
           fi
