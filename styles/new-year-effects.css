@@ -158,3 +158,11 @@
   .neuro-holiday-flake { animation: none !important; top: var(--y); }
   .nh-bulb-glow { animation: none !important; }
 }
+
+.nh-needle-highlight {
+  fill: none;
+  stroke: rgb(170 213 145 / 35%);
+  stroke-width: .8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
