@@ -35,7 +35,12 @@ jobs:
       - name: Install browser audit tools
         run: |
           npm install --no-save lighthouse playwright @axe-core/playwright
-          npx playwright install --with-deps chromium
+
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
 
       - name: Prepare baseline revision
         run: |
@@ -67,7 +72,7 @@ jobs:
       - name: Run baseline Lighthouse (Mobile and Desktop)
         run: |
           set -e
-          export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
+          export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
           pages=("catalog:classifications.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
           for entry in "${pages[@]}"; do
             name="${entry%%:*}"
