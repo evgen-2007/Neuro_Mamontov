@@ -10,129 +10,129 @@
     const staticNews = [
         {
             id: "alzheimers-blood-test",
-            date: "28 грудня 2026",
-            category: "Хвороба Альцгеймера",
-            title: "Аналіз крові на амілоїдну патологію: нові дані щодо діагностичної точності",
-            summary: "Дослідження оцінює тест PrecivityAD2 для виявлення амілоїдної патології у людей із когнітивними симптомами. У поєднанні з клінічною оцінкою такий тест може допомогти точніше визначати, кому потрібні подальші обстеження.",
+            date: "28 December 2026",
+            category: "Alzheimer's disease",
+            title: "Blood analysis of the amiotic pathology: new diagnostic precision data",
+            summary: "Research estimates the PrecityAD2 test to identify the ammonia pathology in people with cognitive symptoms. In conjunction with a clinical estimate, this test can help to help us determine which one needs further reviews.",
             body: [
-                "PrecivityAD2 — аналіз крові, який оцінює біомаркери, пов’язані з амілоїдною патологією. У дослідженні перевіряли, наскільки добре тест допомагає визначити наявність амілоїдних змін у людей, які вже мають когнітивні скарги.",
-                "Клінічне значення таких тестів полягає у можливості доповнити неврологічне обстеження та допомогти обрати наступний діагностичний крок. Результат аналізу не слід трактувати ізольовано: його оцінюють разом із симптомами, анамнезом та іншими дослідженнями.",
-                "Важливе обмеження: йдеться про допоміжний інструмент для симптомних пацієнтів, а не про універсальний скринінг людей без скарг."
+                "PrecityAD2 is a blood analysis that measures bikers related to ammonia pathology. And the survey checks how well a test helps determine whether there are ammonia changes to people who already have cognitive complaints.",
+                "The concrete value of these tests is to augment neurological evaluation and help you choose the next diagnostic step. The results of the analysis should not be addressed isolated; they estimate with symptoms, animosis and other studies.",
+                "Important limitation: it's about an helper tool for symptoms of patients, not about a universal violinist of people without complaints."
             ],
-            source: "JAMA Neurology — оригінальне клінічне дослідження",
+            source: "JAMA Neurlio - original clinical study",
             sourceUrl: "https://doi.org/10.1001/jamaneurol.2026.4884"
         },
         {
             id: "downbeat-nystagmus",
-            date: "28 грудня 2026",
-            category: "Нейроофтальмологія",
-            title: "Уточнено визначення та феноменологічну класифікацію даун-біт ністагму",
-            summary: "Консенсусна публікація пропонує точніше описувати підтипи downbeat nystagmus. Уніфікована термінологія важлива для клінічного обстеження, порівняння результатів і подальших досліджень.",
+            date: "28 December 2026",
+            category: "Neurorofililogy",
+            title: "The definition and phenological classification of the dot-bit nistable is determined",
+            summary: "The relative publication offers a precise description of the subtypes of downbeat nystagus. Unified terminology is important for clinical examination, comparison of results and further research.",
             body: [
-                "Даун-біт ністагм — це форма ністагму, за якої переважає повільний рух очей догори з коригувальним швидким рухом донизу. Такий феномен може супроводжувати ураження структур мозочка та його зв’язків, а також мати інші причини.",
-                "Уточнення феноменологічного опису допомагає фахівцям послідовніше документувати напрямок, характер і умови появи ністагму. Це полегшує комунікацію між неврологами та нейроофтальмологами й робить клінічні дослідження більш зіставними.",
-                "Класифікація не замінює пошуку причини: клінічне значення знахідки визначають з урахуванням супутніх симптомів, огляду та додаткових обстежень."
+                "The nestum-bit is a form of nestum, which is dominated by a slow movement of eyes upside down with a fast motion down. This phenomenon can be accompanied by brain structures and its bonds and other causes.",
+                "The phenomenon of phenomenological description helps experts to document directions, character and instagram conditions. It makes communication easier between neurologists and neurophologist and doing clinical research more closely.",
+                "Classification does not replace the search for a reason: a clinical meaning for finding findings is based on related symptoms, overview and additional observations."
             ],
-            source: "JAMA Neurology — консенсусна публікація",
+            source: "JAMA Neurlio - Consonant Publishing",
             sourceUrl: "https://doi.org/10.1001/jamaneurol.2026.4932"
         },
         {
             id: "glp1-myopathy",
-            date: "28 грудня 2026",
-            category: "Нервово-м’язові захворювання",
-            title: "Описано випадки міопатії після застосування агоністів рецептора GLP‑1",
-            summary: "Дослідницький лист описує клінічні випадки міопатії після експозиції до препаратів GLP‑1. Це привід уважніше вивчати можливі м’язові симптоми, але не доказ того, що препарати спричиняють міопатію.",
+            date: "28 December 2026",
+            category: "Neural muscle disease.",
+            title: "This is the case of the Mydraurism after applying the GLP receptor 1",
+            summary: "The exploratory note describes clinical cases of Mydraurism after exposure to GLP-1 drugs. This is an excuse to look closely at possible muscle symptoms, but there's no proof that drugs cause the Mythermia.",
             body: [
-                "У публікації розглянуто клінічні прояви міопатії, які спостерігали після застосування агоністів рецептора GLP‑1. Такі повідомлення важливі для фармаконагляду, оскільки допомагають формувати гіпотези та визначати питання для подальших досліджень.",
-                "Якщо під час лікування з’являються незрозуміла м’язова слабкість, біль або інші нові симптоми, їх потрібно оцінювати клінічно та розглядати різні можливі причини.",
-                "Опис випадків не встановлює причинно-наслідкового зв’язку. Для оцінки ризику потрібні контрольовані дослідження з відповідним дизайном."
+                "The publication was presented with clinical expressions of the Mydraurism, which was seen after the use of the GLP-1 receptor. These messages are important for the pharmacies, because it helps us form hypotheses and identify questions for further research.",
+                "If there's an incomprehensible muscle weakness, pain or other symptoms, they need to be judged in clinical and to consider different reasons.",
+                "The description of the case does not set the causal connection. To assess the risk, you need controlled research with the design."
             ],
-            source: "JAMA Neurology — дослідницький лист",
+            source: "JAMA Neurlio - research letter",
             sourceUrl: "https://doi.org/10.1001/jamaneurol.2026.4996"
         },
         {
             id: "aqp4-nmosd",
-            date: "21 грудня 2026",
-            category: "Нейроімунологія",
-            title: "Зникнення AQP4-IgG та ризик рецидиву при розладі спектра оптичного нейромієліту",
-            summary: "Когортне дослідження оцінює, чи пов’язана серореверсія антитіл до аквапорину‑4 зі зміною ризику рецидиву NMOSD. Результати мають значення для інтерпретації лабораторного моніторингу.",
+            date: "December 21st, 2026",
+            category: "Neurimology",
+            title: "AQP4IgG contacting and recycle risk of a spectrum of optical neuroscience",
+            summary: "The Private Research estimates whether antibody serrorist is connected to the aquaporin-4 with a change in risk of relapse NMSD. Results matter to interpret lab monitoring.",
             body: [
-                "Розлад спектра оптичного нейромієліту (NMOSD) — запальне захворювання центральної нервової системи, яке часто асоціюється з антитілами до аквапорину‑4 (AQP4-IgG). Ці антитіла є важливим біомаркером у діагностиці та веденні частини пацієнтів.",
-                "Серореверсією називають ситуацію, коли раніше позитивний тест на антитіла згодом стає негативним. Дослідження вивчає, як така зміна пов’язана з подальшим перебігом хвороби та ризиком рецидиву.",
-                "Навіть якщо антитіла більше не визначаються, рішення щодо лікування та оцінки ризику не можна ухвалювати лише за одним лабораторним показником. Потрібно враховувати клінічну історію та рекомендації профільного фахівця."
+                "A spectrum disorder of optical neurotransmitter (NOMSD) -- a high disease of the central nervous system, which is often associated with antibodies to the aquaporin-4. These antibodies are an important biologist in the diagnostic and the carried part of the patients.",
+                "And then we call this a situation where before the positive test for the antibodies gets negative. Research studies how change is related to further flow of disease and risk of relapse.",
+                "Even if the antibodies are no longer determined, the decisions for treatment and risk assessment cannot be performed only by one laboratory. You need to consider a medical history and a profile specialist's recommendations."
             ],
-            source: "JAMA Neurology — когортне дослідження",
+            source: "JAMA Neurlio - Coal Research",
             sourceUrl: "https://doi.org/10.1001/jamaneurol.2026.4835"
         },
         {
             id: "migraine-sphenopalatine",
-            date: "9 грудня 2026",
-            category: "Головний біль і мігрень",
-            title: "Досліджують ін’єкції онаботулотоксину A з прицілом на крилопіднебінний вузол при хронічній мігрені",
-            summary: "Рандомізоване клінічне дослідження оцінює ефективність і безпеку двобічних ін’єкцій онаботулотоксину A, спрямованих на крилопіднебінний вузол, у людей із хронічною мігренню.",
+            date: "December 9, 2026",
+            category: "Main pain and migraine",
+            title: "Explains the inbotytoxin injection A with an bombsight on a lens node in a chronic migraze",
+            summary: "The randomized clinical trial estimates efficiency and security of the two-bit injection of the nebuloxoxiation A, directed at the lens node, people with chronic migraines.",
             body: [
-                "Крилопіднебінний вузол бере участь у парасимпатичній іннервації структур голови. Його роль у механізмах головного болю стала підставою для вивчення локальних втручань як потенційного додаткового підходу при хронічній мігрені.",
-                "У рандомізованому дослідженні оцінюють двобічні ін’єкції онаботулотоксину A та їхній вплив на кількість днів із помірним або сильним головним болем, а також профіль безпеки.",
-                "Це досліджуваний метод. Його не слід сприймати як доведену заміну стандартним підходам до профілактики мігрені."
+                "The spinal node is part of the Parasympathetic Induction of Head Structure. His role in headaches was to study local interventions as a potential additional approach to chronic migraines.",
+                "In the early-term research, two-bit injections of the neocuturoxine A and their impact on the number of days with a moderate or powerful headaches and security profile.",
+                "This is an experimental method. It should not be perceived as a substitute standard approach to migraine prevention."
             ],
-            source: "JAMA Neurology — рандомізоване клінічне дослідження",
+            source: "JAMA Neurlio - the early dominant clinical study",
             sourceUrl: "https://doi.org/10.1001/jamaneurol.2026.4622"
         },
         {
             id: "pacap-bocunebart",
-            date: "Грудень 2026",
-            category: "Головний біль і мігрень",
-            title: "Анти-PACAP антитіло бокунебарт переходить до III фази досліджень при хронічній мігрені",
-            summary: "Програма ESTABLISH вивчає бокунебарт (Lu AG09222) — моноклональне антитіло проти PACAP, іншої мішені, ніж CGRP, у профілактиці мігрені.",
+            date: "2026 December",
+            category: "Main pain and migraine",
+            title: "The anti-ACAP antibody of the bonobart goes to the III phase of research in chronic migraines",
+            summary: "ESTABISH is studying boquinart (Lu AG09222) - a monoclonic antibody against ACAP, other target than CGP, in migratic prevention.",
             body: [
-                "PACAP — нейропептид, який бере участь у сигнальних механізмах, пов’язаних із головним болем. Блокування цього шляху розглядають як окремий напрям досліджень, відмінний від терапій, спрямованих на CGRP.",
-                "Бокунебарт (Lu AG09222) досліджують у клінічній програмі ESTABLISH, зокрема у людей із хронічною мігренню, для яких попередні профілактичні підходи були недостатньо ефективними.",
-                "Перехід до III фази означає подальшу перевірку ефективності та безпеки у масштабніших дослідженнях. Це ще не підтвердження реєстрації чи стандарту лікування."
+                "PACAP is a neuropeptide which is part of the signal mechanism associated with the main pain. The locking of this path is seen as a single direction of research other than terapia pointing to the CGRP.",
+                "Bokunibat (Lu AG09222) studies at the ESTABLISH clinic, including people with chronic migraines, for which previous profile approaches were not effective enough.",
+                "Going to the ill phase means further testing efficiency and security in larger research. This is not yet a confirmation of registration or treatment."
             ],
-            source: "Lundbeck — повідомлення про старт програми ESTABLISH, 3 грудня 2026 року",
+            source: "Lundbeck - an entry on the ESTABLISH, December 3, 2026",
             sourceUrl: "https://news.cision.com/h--lundbeck-a-s/r/lundbeck-advances-pacap-targeting-bocunebart-into-phase-3-with-establish-trials-in-chronic-migraine,c4431718"
         },
         {
             id: "oceanic-stroke",
-            date: "15 квітня 2026",
-            category: "Цереброваскулярні захворювання",
-            title: "Асундексіан знизив ризик повторного ішемічного інсульту в дослідженні OCEANIC-STROKE",
-            summary: "У фазі III OCEANIC-STROKE асундексіан у поєднанні з антитромбоцитарною терапією зменшив ризик повторного ішемічного інсульту порівняно з плацебо; частота великих кровотеч істотно не відрізнялася.",
+            date: "April 15th, 2026",
+            category: "Cerubular disease",
+            title: "Aundhanian has lowered the risk of a recurrent stroke in OCEANIC-STROKE study",
+            summary: "In the Charles ill of OCEANIC-STROKE of the assudian, combined with anti-trombicymic therapy reduced the risk of a reismic stroke compared to placebo; the frequency of the large blood flow was significantly different.",
             body: [
-                "Фактор XIa є компонентом каскаду згортання крові. Його інгібування досліджують як спосіб зменшити тромботичний ризик, потенційно впливаючи на ризик кровотеч інакше, ніж традиційні антикоагулянтні стратегії.",
-                "OCEANIC-STROKE — клінічна програма, присвячена оцінці асундексіану у вторинній профілактиці ішемічного інсульту. Результати таких випробувань необхідно інтерпретувати за повними даними протоколу, кінцевими точками та опублікованими результатами.",
-                "Цей матеріал є коротким оглядом теми, а не рекомендацією щодо призначення препарату."
+                "XII's index is a component of blood folding cascade. His threads study a way to reduce the trombic risk, potentially affecting the risk of bleeding differently than traditional anti-cystic strategies.",
+                "OCEANIC-STROKE is a clinical program devoted to the estimates of the PED in the secondary C.O. The results of these trials need to be interpreted by the complete protocol data, final points, and published results.",
+                "This material is a short review of the subject, not a drug assignment."
             ],
-            source: "The New England Journal of Medicine — оригінальна публікація OCEANIC-STROKE",
+            source: "The New Enland Journal of Medicine - Original OCEANIC-STRING",
             sourceUrl: "https://doi.org/10.1056/NEJMoa2513880"
         },
         {
             id: "multiple-sclerosis-btk",
-            date: "21 жовтня 2026",
-            category: "Розсіяний склероз",
-            title: "Фенебрутиніб: нові результати III фази досліджень при рецидивуючому та первинно-прогресуючому РС",
-            summary: "Roche повідомила про результати програм FENhance та FENtrepid: дослідження оцінювали вплив фенебрутинібу на рецидиви, хронічне запалення та прогресування інвалідизації при різних формах розсіяного склерозу.",
+            date: "October 21st, 2026",
+            category: "Drunken Cases",
+            title: "Phoenix: new results of the III phase of research in relational and primary-progressive RAS",
+            summary: "Roche reported FENance and FENtrepid results: studies estimated the effects of phenylinium on relapse, chronic inflammation and disability progression in various forms of dispersion.",
             body: [
-                "Фенебрутиніб — пероральний інгібітор тирозинкінази Брутона (BTK), який досліджують як при рецидивуючому, так і при первинно-прогресуючому розсіяному склерозі. BTK бере участь у сигнальних процесах B-клітин та клітин мієлоїдного ряду.",
-                "У жовтні 2026 року Roche представила нові дані III фази щодо хронічно активних уражень і контролю активності захворювання. Такі результати розширюють доказову базу, але не означають автоматичної реєстрації препарату.",
-                "Остаточне місце терапії визначатиметься повними публікаціями, оцінкою регуляторних органів і клінічними рекомендаціями."
+                "Fentabilimb is a high-powered tietyfib inhibiter, and Brunelleschi (BTK), who studies both in a relapse, and in a primordial, progressive solstice. BTK is part of the BBC signal process and the myeloid row cells.",
+                "In October of 2026, Roche introduced new data to the III phase of chronic active injuries and the control of the activity. These results expand the proof base, but do not mean automatic access to the drug.",
+                "The final position of therapy will be determined by full publication, regulatory organs, and clinical recommendations."
             ],
-            source: "Roche — офіційне повідомлення про результати MSToronto2026, 21 жовтня 2026 року",
+            source: "Roche is an official message about MSToronto2026, October 21, 2026",
             sourceUrl: "https://www.roche.com/investors/updates/inv-update-2026-10-21"
         },
         {
             id: "parkinsons-infuson",
-            date: "17 грудня 2026",
-            category: "Хвороба Паркінсона",
-            title: "П’ятирічні дані InfusON: ефект безперервної підшкірної інфузії апоморфіну зберігався",
-            summary: "Фінальні дані відкритого продовження InfusON свідчать, що зменшення часу «OFF» і покращення часу «ON» зберігалися під час тривалого спостереження; нових сигналів безпеки не виявлено.",
+            date: "December 17th, 2026",
+            category: "Parkinson's disease",
+            title: "Five-year-old InfusON: The effect of continuous subplume of asurphine preserved",
+            summary: "The ongoing data of the InfusON shows that the time reduction in \"OFF\" and the improvement of \"ON\" has been preserved during a long observation; no new security signals have been detected.",
             body: [
-                "При хворобі Паркінсона у частини пацієнтів з часом виникають моторні флуктуації — чергування періодів кращої рухливості та періодів повернення симптомів. Один із напрямів лікування — більш безперервна доставка дофамінергічної терапії.",
-                "У фінальному аналізі відкритого продовження дослідження InfusON оцінювали тривале застосування безперервної підшкірної інфузії апоморфіну в людей із хворобою Паркінсона та моторними флуктуаціями.",
-                "За повідомленням про результати, зменшення часу «OFF» і збільшення часу «ON» зберігалися до п’яти років спостереження. Через відкритий дизайн і обмежену кількість учасників, які завершили найдовший період, ці дані слід інтерпретувати обережно.",
-                "Результати довгострокового спостереження доповнюють, але не замінюють дані рандомізованих контрольованих досліджень."
+                "Parkinson's disease in parts of patients over time have motor fluocorations -- the alternation of periods of better destruction and the return periods of symptoms. One of the areas of therapy is a more continuous delivery of dopamine therapy.",
+                "In the final analysis of the open research of InfusON, the ongoing application of the continuous subs of the asurphin in people with Parkinson's disease and motor fluoxidations.",
+                "According to the result, the \"OFF\" and the \"ON\" time went down to five years of observation. Because of open design and limited number of participants who have completed the longest period, this information should be interpreted carefully.",
+                "The results of the long-term surveillance fill in, but do not replace the data of early-term controlled research."
             ],
-            source: "Movement Disorders — тези фінальних даних багато-річного продовження InfusON",
+            source: "Migration Disorders - data final tests of a year-old continuing InfusON",
             sourceUrl: "https://doi.org/10.1002/mds.70479"
         }
     ];
@@ -173,10 +173,10 @@
 
         const details = document.createElement("details");
         const summaryLabel = document.createElement("summary");
-        summaryLabel.textContent = locale === "pl" ? "Czytaj wiadomość" : locale === "en" ? "Read article" : "Читати новину";
+        summaryLabel.textContent = locale === "pl" ? "Czytaj wiadomość" : locale === "en" ? "Read article" : "Read News";
         const body = document.createElement("div");
         body.className = "news-card-body";
-        (item.body || [item.abstractText || "Для цієї публікації доступна бібліографічна картка та анотація у першоджерелі."]).forEach(paragraph => {
+        (item.body || [item.abstractText || "The bibliographic card and annotation are available for this publication in the first source."]).forEach(paragraph => {
             const p = document.createElement("p");
             p.textContent = paragraph;
             body.appendChild(p);
@@ -185,12 +185,12 @@
 
         const source = document.createElement("div");
         source.className = "news-source";
-        source.append(document.createTextNode("Джерело: "));
+        source.append(document.createTextNode("Source:"));
         const sourceLink = document.createElement("a");
         sourceLink.href = item.sourceUrl;
         sourceLink.target = "_blank";
         sourceLink.rel = "noopener noreferrer";
-        sourceLink.textContent = item.source || "Відкрити першоджерело";
+        sourceLink.textContent = item.source || "Open original source";
         source.appendChild(sourceLink);
 
         card.append(meta, title, summary, details, source);
@@ -202,7 +202,7 @@
         if (!items.length) {
             const empty = document.createElement("p");
             empty.className = "news-empty";
-            empty.textContent = "За вашим запитом новин не знайдено.";
+            empty.textContent = "No news has been found on your request.";
             list.appendChild(empty);
             return;
         }
@@ -225,7 +225,7 @@
                 .join(" ").toLowerCase().includes(term)
         );
         render(filtered);
-        if (status) status.textContent = `Показано новин: ${filtered.length} із ${allNews.length}`;
+        if (status) status.textContent = `News Shows:${filtered.length}of${allNews.length}`;
     }
 
     async function loadLiveNews() {
@@ -260,14 +260,14 @@
                         : `https://europepmc.org/article/MED/${encodeURIComponent(item.pmid)}`;
                     return {
                         id: `live-${String(key).replace(/[^a-zA-Z0-9_-]/g, "-")}`,
-                        date: item.firstPublicationDate || "Дата не вказана",
-                        category: "Нова наукова публікація",
+                        date: item.firstPublicationDate || "Date not specified",
+                        category: "New Scientific Publishing",
                         title: item.title,
                         summary: safeText(item.abstractText).slice(0, 500)
-                            || "Нова публікація з неврологічної тематики. Відкрийте розгорнуту анотацію нижче або перейдіть до першоджерела.",
+                            || "A new publication from neurologic theme. Open the expanded annotation below or go to the original source.",
                         abstractText: safeText(item.abstractText),
-                        body: [safeText(item.abstractText) || "Анотація відсутня у відкритому записі Europe PMC."],
-                        source: item.journalTitle ? `${item.journalTitle} • Europe PMC` : "Europe PMC — бібліографічний запис",
+                        body: [safeText(item.abstractText) || "The annotation is missing in the open entry of Europe PMC."],
+                        source: item.journalTitle ? `${item.journalTitle} • Europe PMC` : "Europe PMC - Bibliographic Record",
                         sourceUrl,
                         journal: item.journalTitle || ""
                     };
@@ -277,15 +277,15 @@
             const newItems = live.filter(item => !knownIds.has(item.id) && !knownSources.has((item.sourceUrl || "").toLowerCase()));
             allNews = [...newItems, ...allNews];
             applySearch();
-            if (status) status.textContent = `Показано новин: ${allNews.length} • автоматичне оновлення з Europe PMC`;
+            if (status) status.textContent = `News Shows:${allNews.length}• Automatic Update from Europe PMC`;
         } catch (error) {
-            if (status) status.textContent = `Показано ${allNews.length} новин • автоматичне джерело тимчасово недоступне`;
+            if (status) status.textContent = `Shown${allNews.length}News • automatic source is currently unavailable`;
         }
     }
 
     search?.addEventListener("input", applySearch);
     render(allNews);
-    if (status) status.textContent = `Показано новин: ${allNews.length} • перевіряємо нові публікації…`;
+    if (status) status.textContent = `News Shows:${allNews.length}• testing new publication...`;
     loadLiveNews();
     window.setInterval(loadLiveNews, 6 * 60 * 60 * 1000);
 })();

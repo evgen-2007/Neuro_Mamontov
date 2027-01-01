@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         activeDiseasePanel = document.createElement('section');
         activeDiseasePanel.id = 'matchedDiseasesPanel';
-        activeDiseasePanel.setAttribute('aria-label', 'Вкладка знайденого захворювання');
+        activeDiseasePanel.setAttribute('aria-label', 'The requested condition tab');
         activeDiseasePanel.style.cssText = `
             display: none;
             margin-bottom: 1.5rem;
@@ -646,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.cssText = 'margin:2rem auto;padding:1.25rem;max-width:1100px;border-top:1px solid #e2e8f0;';
         const heading = document.createElement('h2');
         heading.id = 'relatedDiseaseTabsTitle';
-        heading.textContent = 'Інші захворювання цього розділу';
+        heading.textContent = 'Other diseases of this section';
         heading.style.cssText = 'color:#1e3a8a;margin:0 0 1rem;';
         const tabs = document.createElement('div');
         tabs.style.cssText = 'display:flex;flex-wrap:wrap;gap:.65rem;';
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const reportAsyncError = error => {
-        if (error?.name !== 'AbortError') console.error('Помилка асинхронної роботи пошуку:', error);
+        if (error?.name !== 'AbortError') console.error('Search asynchronous error:', error);
     };
     const startIndexing = () => {
         void crawlSitePages().catch(error => {

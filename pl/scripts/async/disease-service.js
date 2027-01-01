@@ -19,9 +19,9 @@ export function createDiseaseService(options = {}) {
 
   async function beforeRequest(signal) {
     if (settings.delayMs > 0) await delay(settings.delayMs, signal);
-    if (signal?.aborted) throw signal.reason ?? new DOMException("Операцію скасовано", "AbortError");
+    if (signal?.aborted) throw signal.reason ?? new DOMException("Operacja odwołana", "AbortError");
     if (settings.random() < settings.failureRate) {
-      throw new ServiceError("Тимчасова помилка завантаження. Спробуйте ще раз.");
+      throw new ServiceError("Tymczasowy błąd buta. Spróbuj jeszcze raz.");
     }
   }
 
@@ -32,9 +32,9 @@ export function createDiseaseService(options = {}) {
       response = await fetch(url, { signal, headers: { Accept: "text/html" } });
     } catch (error) {
       if (signal?.aborted) throw signal.reason ?? error;
-      throw new ServiceError("Не вдалося отримати сторінку довідника.");
+      throw new ServiceError("Nie można pobrać strony podręcznika.");
     }
-    if (!response.ok) throw new ServiceError("Сторінка недоступна (HTTP " + response.status + ").");
+    if (!response.ok) throw new ServiceError("Niedostępne (HTTP" + response.status + ").");
     return { url: response.url || url, html: await response.text() };
   }
 

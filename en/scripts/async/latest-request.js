@@ -16,13 +16,13 @@ export async function withTimeout(operation, timeoutMs, parentSignal) {
   const controller = new AbortController();
   let timer;
   const onParentAbort = () => controller.abort(
-    parentSignal?.reason ?? new DOMException("Операцію скасовано", "AbortError")
+    parentSignal?.reason ?? new DOMException("Operation canceled", "AbortError")
   );
   if (parentSignal?.aborted) onParentAbort();
   else parentSignal?.addEventListener("abort", onParentAbort, { once: true });
   const timeout = new Promise((_, reject) => {
     timer = setTimeout(() => {
-      const error = new DOMException("Час очікування минув", "TimeoutError");
+      const error = new DOMException("Timeout Passed", "TimeoutError");
       controller.abort(error);
       reject(error);
     }, timeoutMs);

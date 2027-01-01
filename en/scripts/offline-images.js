@@ -27,27 +27,27 @@
         overlay.className = 'offline-fullscreen-overlay';
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
-        overlay.setAttribute('aria-label', "Немає з'єднання з інтернетом");
+        overlay.setAttribute('aria-label', "No Internet connection");
 
         const img = document.createElement('img');
         img.src = offlineImageUrl;
-        img.alt = "Немає з'єднання з інтернетом";
+        img.alt = "No Internet connection";
         img.className = 'offline-fullscreen-img';
 
         const message = document.createElement('p');
         message.className = 'offline-message';
-        message.textContent = "З’єднання з інтернетом відсутнє. Перевірте мережу та спробуйте ще раз.";
+        message.textContent = "No Internet connection. Check the network and try again.";
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'offline-retry-btn';
-        retryBtn.textContent = 'Перевірити з’єднання';
+        retryBtn.textContent = 'Test Connection';
         retryBtn.addEventListener('click', async function () {
             retryBtn.disabled = true;
-            retryBtn.textContent = 'Перевіряємо…';
+            retryBtn.textContent = 'Let\'s check...';
             const connected = await checkInternet();
             retryBtn.disabled = false;
-            retryBtn.textContent = connected ? 'З’єднання відновлено — оновити' : 'Немає з’єднання — повторити';
+            retryBtn.textContent = connected ? 'Connection restored - Update' : 'No connection - repeat';
             if (connected) window.location.reload();
         });
 
@@ -118,7 +118,7 @@
                     const worker = registration.active || registration.waiting;
                     if (worker) worker.postMessage({ type: 'CACHE_CURRENT_PAGE', url: window.location.href });
                 })
-                .catch(error => console.warn('Не вдалося зареєструвати офлайн-кеш:', error));
+                .catch(error => console.warn('Could not register offshore cache:', error));
         }
     }
 

@@ -1,7 +1,7 @@
 export function delay(ms, signal) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
-      reject(signal.reason ?? new DOMException("Операцію скасовано", "AbortError"));
+      reject(signal.reason ?? new DOMException("Operacja odwołana", "AbortError"));
       return;
     }
     let settled = false;
@@ -17,7 +17,7 @@ export function delay(ms, signal) {
       settled = true;
       clearTimeout(timer);
       cleanup();
-      reject(signal?.reason ?? new DOMException("Операцію скасовано", "AbortError"));
+      reject(signal?.reason ?? new DOMException("Operacja odwołana", "AbortError"));
     };
     const timer = setTimeout(finish, Math.max(0, ms));
     signal?.addEventListener("abort", onAbort, { once: true });

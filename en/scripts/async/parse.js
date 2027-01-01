@@ -16,6 +16,6 @@ export function parseList(value, guard) {
   return Array.isArray(value) ? value.filter(guard) : [];
 }
 export function parseOne(value, guard) {
-  if (!guard(value)) throw new TypeError("Дані сторінки мають неочікувану структуру");
+  if (!guard(value)) throw new TypeError("Page data has unexpected structure");
   return value;
 }

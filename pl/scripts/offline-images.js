@@ -27,27 +27,27 @@
         overlay.className = 'offline-fullscreen-overlay';
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
-        overlay.setAttribute('aria-label', "Немає з'єднання з інтернетом");
+        overlay.setAttribute('aria-label', "Brak połączenia z Internetem");
 
         const img = document.createElement('img');
         img.src = offlineImageUrl;
-        img.alt = "Немає з'єднання з інтернетом";
+        img.alt = "Brak połączenia z Internetem";
         img.className = 'offline-fullscreen-img';
 
         const message = document.createElement('p');
         message.className = 'offline-message';
-        message.textContent = "З’єднання з інтернетом відсутнє. Перевірте мережу та спробуйте ще раз.";
+        message.textContent = "Brak połączenia internetowego. Sprawdź sieć i spróbuj jeszcze raz.";
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'offline-retry-btn';
-        retryBtn.textContent = 'Перевірити з’єднання';
+        retryBtn.textContent = 'Połączenie testowe';
         retryBtn.addEventListener('click', async function () {
             retryBtn.disabled = true;
-            retryBtn.textContent = 'Перевіряємо…';
+            retryBtn.textContent = 'Sprawdźmy...';
             const connected = await checkInternet();
             retryBtn.disabled = false;
-            retryBtn.textContent = connected ? 'З’єднання відновлено — оновити' : 'Немає з’єднання — повторити';
+            retryBtn.textContent = connected ? 'Przywrócone połączenie - Aktualizacja' : 'Brak połączenia - powtórz';
             if (connected) window.location.reload();
         });
 
@@ -118,7 +118,7 @@
                     const worker = registration.active || registration.waiting;
                     if (worker) worker.postMessage({ type: 'CACHE_CURRENT_PAGE', url: window.location.href });
                 })
-                .catch(error => console.warn('Не вдалося зареєструвати офлайн-кеш:', error));
+                .catch(error => console.warn('Nie można zarejestrować pamięci podręcznej:', error));
         }
     }
 

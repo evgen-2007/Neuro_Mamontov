@@ -28,7 +28,7 @@
             dot.type = "button";
             dot.className = "news-dot";
             dot.setAttribute("role", "tab");
-            dot.setAttribute("aria-label", `Новина ${index + 1}`);
+            dot.setAttribute("aria-label", `Wino${index + 1}`);
             dot.setAttribute("aria-selected", index === activeIndex ? "true" : "false");
             dot.dataset.newsDot = String(index);
             dot.addEventListener("click", () => {
@@ -131,7 +131,7 @@
 
         const source = document.createElement("span");
         source.className = "news-meta";
-        source.textContent = `Джерело: ${journal} • Europe PMC`;
+        source.textContent = `Źródło:${journal} • Europe PMC`;
 
         slide.append(meta, heading, summary, link, source);
         return slide;
@@ -217,8 +217,8 @@
                 const added = addLiveArticles(relevant);
                 if (status) {
                     status.textContent = added
-                        ? `Додано ${added} нових публікацій • джерело: Europe PMC`
-                        : `Нових публікацій немає • перевірено ${new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}`;
+                        ? `Dodano${added}nowa publikacja • źródło: Europejski PC`
+                        : `Nowa publikacja nie została przetestowana przez •${new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}`;
                 }
             } else if (status) {
                 status.textContent = "Wyświetlono zapisane wiadomości • nie znaleziono nowych publikacji z tego okresu";
