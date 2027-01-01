@@ -44,7 +44,6 @@ function renderItem(item){
   codeElement.textContent="ICD-11 code: "+String(item.code??"");
   updatePageMetadata(item);
   renderDiseaseStructuredData(item);
-  titleElement.focus();
 }
 function showStatus(message){status.textContent=message;status.hidden=false;status.focus();}
 const notice=params.get("notice");
