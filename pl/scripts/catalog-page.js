@@ -1,6 +1,6 @@
 import {createCatalogService,describeError} from "./disease-runtime.js";
 import {updateWithTransition,setTransitionName} from "./motion.js";
-const categories=["Ostre zaburzenia krążenia mózgowego","Choroby i anomalie naczyniowe","Przewlekłe choroby naczyniowo-mózgowe","Następstwa incydentów naczyniowo-mózgowych","Choroby demielinizacyjne OUN","Bóle głowy i padaczka","Choroby zakaźne OUN","Choroby neurodegeneracyjne","Urazowe uszkodzenia OUN"];
+const categories=["Ostre zaburzenia naczyniowo-mózgowe","Choroby i anomalie naczyniowe","Przewlekłe choroby naczyniowo-mózgowe","Następstwa incydentów naczyniowo-mózgowych","Choroby demielinizacyjne OUN","Bóle głowy i padaczka","Choroby zakaźne OUN","Choroby neurodegeneracyjne","Urazowe uszkodzenia OUN"];
 const sorts=["title-asc","title-desc","code-asc","code-desc"];
 function readQuery(){const p=new URLSearchParams(location.search);const page=Number(p.get("page"));const category=p.get("category")??"";const sort=p.get("sort")??"title-asc";return {q:(p.get("q")??"").trim().slice(0,120),category:categories.includes(category)?category:"",sort:sorts.includes(sort)?sort:"title-asc",page:Number.isSafeInteger(page)&&page>0?page:1};}
 function writeQuery(q){const p=new URLSearchParams();if(q.q)p.set("q",q.q);if(q.category)p.set("category",q.category);if(q.sort!=="title-asc")p.set("sort",q.sort);if(q.page>1)p.set("page",String(q.page));return p.toString();}
