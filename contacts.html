@@ -8,6 +8,40 @@
     <meta name="description" content="Контакти та зворотний зв'язок — Клінічний довідник МКХ-11">
     <title>Контакти — НейроДовідник (МКХ-11)</title>
     <link rel="stylesheet" href="styles/style.css">
+    <style id="contacts-hero-banner-fix">
+        /* Exact homepage hero appearance; intentionally no eyebrow badge. */
+        .contacts-section > .contacts-page-banner {
+            display: block !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #1d4ed8 100%) !important;
+            color: #ffffff !important;
+            border-radius: 14px !important;
+            padding: 2.25rem 2.25rem !important;
+            margin: 0 0 1.75rem !important;
+            box-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.22) !important;
+            border: 1px solid rgba(147, 197, 253, 0.25) !important;
+        }
+        .contacts-section > .contacts-page-banner h1 {
+            color: #ffffff !important;
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem) !important;
+            line-height: 1.2 !important;
+            font-weight: 700 !important;
+            margin: 0 0 .8rem !important;
+        }
+        .contacts-section > .contacts-page-banner p {
+            color: #e2e8f0 !important;
+            font-size: 1.02rem !important;
+            line-height: 1.65 !important;
+            max-width: 780px !important;
+            margin: 0 !important;
+        }
+        @media (max-width: 768px) {
+            .contacts-section > .contacts-page-banner {
+                padding: 1.45rem 1.2rem !important;
+            }
+        }
+    </style>
 </head>
 <body id="top">
 
@@ -44,7 +78,7 @@
     <!-- Основний вміст -->
     <main>
         <section class="contacts-section">
-            <section class="contacts-page-banner" aria-labelledby="contactsPageTitle">
+            <section class="hero-banner contacts-page-banner" aria-labelledby="contactsPageTitle">
             <h1 id="contactsPageTitle">Контакти та підтримка</h1>
             <p>Якщо у вас є пропозиції щодо покращення довідника, виявлені неточності в класифікаціях МКХ-11 чи інші питання, ви можете зв'язатися з розробником або залишити повідомлення через форму нижче.</p>
         </section>
