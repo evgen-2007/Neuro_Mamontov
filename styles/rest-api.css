@@ -17,7 +17,7 @@
 body.rest-catalog-active .catalog-section>h2,body.rest-catalog-active .catalog-section .catalog-grid{display:none}
 [data-rest-details] h1{color:#1e3a8a}
 [data-rest-details] li{margin:.6rem 0;line-height:1.55}
-[hidden]{display:none!important}
+[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.rest-skeleton{animation:none;background:#e2e8f0}}
 @media(max-width:600px){.rest-catalog-panel,.rest-details-panel{padding:1rem}.rest-skeleton{height:150px}}
 
