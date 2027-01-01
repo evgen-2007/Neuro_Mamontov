@@ -16,3 +16,33 @@
 .na-3d-help{position:absolute;z-index:2;top:.8rem;left:.8rem;max-width:52%;padding:.45rem .65rem;border:1px solid var(--border-subtle);border-radius:9px;background:color-mix(in srgb,var(--bg-surface) 88%,transparent);color:var(--text-secondary);font-size:.72rem;pointer-events:none}
 @media(max-width:600px){.na-person-3d{height:390px!important;width:100%!important}.na-3d-toolbar{top:.5rem;right:.5rem;gap:.2rem}.na-3d-toolbar button{min-width:32px;min-height:34px;padding:.25rem .4rem}.na-3d-toolbar button[data-spin]{max-width:94px;white-space:normal;font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.na-3d-toolbar button{transition:none}}
+
+/* Controls for the licensed full anatomical GLB viewer */
+.na-stage{min-height:520px}
+.na-person-3d{height:480px!important;width:min(100%,470px)!important;max-width:100%;display:block!important;perspective:none!important;transform:none!important;touch-action:pan-y}
+.na-person-3d.back{transform:none!important}
+.na-3d-sexbar{position:absolute;z-index:6;top:.7rem;left:.7rem;display:flex;align-items:center;gap:.3rem;padding:.32rem;border:1px solid var(--border-subtle);border-radius:11px;background:color-mix(in srgb,var(--bg-surface) 92%,transparent);box-shadow:var(--shadow-sm);backdrop-filter:blur(10px)}
+.na-3d-control-label{padding:0 .35rem;color:var(--text-secondary);font-size:.72rem;font-weight:700}
+.na-3d-sexbar button,.na-3d-layerbar button{min-height:32px;padding:.35rem .6rem;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);font:inherit;font-size:.72rem;cursor:pointer}
+.na-3d-sexbar button[aria-pressed=true],.na-3d-sexbar button.is-active,.na-3d-layerbar button[aria-pressed=true]{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.na-3d-layerbar{position:absolute;z-index:6;left:.7rem;right:.7rem;bottom:3.35rem;display:flex;justify-content:center;flex-wrap:wrap;gap:.32rem;padding:.35rem;border:1px solid var(--border-subtle);border-radius:11px;background:color-mix(in srgb,var(--bg-surface) 92%,transparent);box-shadow:var(--shadow-sm);backdrop-filter:blur(10px)}
+.na-3d-layerbar button{min-height:29px;padding:.25rem .5rem;font-size:.68rem}
+.na-3d-attribution{margin:.7rem .15rem 0;color:var(--text-secondary);font-size:.68rem;line-height:1.55}
+.na-3d-attribution a{color:var(--accent-primary);text-decoration:underline;text-underline-offset:2px}
+.na-3d-toolbar{z-index:7}
+.na-3d-help{top:3.7rem;max-width:65%}
+@media(max-width:600px){
+ .na-stage{min-height:465px}
+ .na-person-3d{height:430px!important;width:100%!important}
+ .na-3d-sexbar{top:.5rem;left:.5rem;gap:.15rem}
+ .na-3d-sexbar button{min-height:30px;padding:.25rem .42rem;font-size:.66rem}
+ .na-3d-control-label{font-size:.65rem}
+ .na-3d-toolbar{top:.5rem;right:.5rem;gap:.15rem}
+ .na-3d-toolbar button{min-width:30px;min-height:31px;padding:.2rem .35rem}
+ .na-3d-toolbar button[data-spin]{max-width:78px;font-size:.62rem}
+ .na-3d-help{top:3.35rem;left:.5rem;max-width:calc(100% - 1rem);font-size:.64rem}
+ .na-3d-layerbar{left:.45rem;right:.45rem;bottom:3.2rem;gap:.2rem;padding:.25rem}
+ .na-3d-layerbar button{min-height:27px;padding:.2rem .38rem;font-size:.61rem}
+ .na-caption{bottom:.55rem;left:.55rem;right:.55rem;font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){.na-3d-sexbar button,.na-3d-layerbar button{transition:none}}
