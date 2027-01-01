@@ -113,6 +113,38 @@ def translate_inline_scripts(html, target):
 
     return script_pattern.sub(translate_script, html)
 
+
+def translate_js_file(path, target):
+    source = path.read_text(encoding="utf-8")
+    template_pattern = re.compile(chr(96) + r"([^" + chr(96) + r"]*)" + chr(96), re.S)
+
+    def replace_template(match):
+        value = match.group(1)
+        if not CYRILLIC.search(value) or "<" in value or ">" in value:
+            return match.group(0)
+        pieces = re.split(r"(\$" + r"\{[^}]+\})", value)
+        translated = "".join(
+            piece if piece.startswith("$" + "{") else translate_text(piece, target)
+            for piece in pieces
+        )
+        return chr(96) + translated + chr(96)
+
+    source = template_pattern.sub(replace_template, source)
+    string_pattern = re.compile(r"""(?P<quote>["'])(?P<value>(?:\\.|[^\\])*?)(?P=quote)""", re.S)
+
+    def replace_string(match):
+        quote = match.group("quote")
+        value = match.group("value")
+        if not CYRILLIC.search(value) or "<" in value or ">" in value:
+            return match.group(0)
+        translated = translate_text(value, target)
+        translated = translated.replace("\\", "\\\\").replace(quote, "\\" + quote)
+        return quote + translated + quote
+
+    translated = string_pattern.sub(replace_string, source)
+    path.write_text(translated, encoding="utf-8")
+    return len(CYRILLIC.findall(source)) - len(CYRILLIC.findall(translated))
+
 def translate_html(path, target):
     html = path.read_text(encoding="utf-8")
     html = translate_inline_scripts(html, target)
@@ -218,6 +250,13 @@ def main():
         for file_path in html_files:
             count += translate_html(file_path, locale)
         json_count = translate_json(seed_file, locale) if seed_file.exists() else 0
+        js_count = 0
+        scripts_root = locale_root / "scripts"
+        skipped_scripts = {"language-switcher.js", "api-server.js", "reset-api-db.js", "api-smoke-test.js", "validate-catalog.js", "forms-inspector.js"}
+        if scripts_root.exists():
+            for js_file in sorted(scripts_root.rglob("*.js")):
+                if js_file.name not in skipped_scripts:
+                    js_count += translate_js_file(js_file, locale)
         remaining = 0
         for file_path in html_files:
             remaining += len(CYRILLIC.findall(file_path.read_text(encoding="utf-8")))
@@ -225,7 +264,8 @@ def main():
             locale + ": processed " + str(len(html_files)) +
             " HTML pages; translated " + str(count) +
             " unique HTML values and " + str(json_count) +
-            " database values; remaining Cyrillic characters in HTML: " + str(remaining)
+            " database values; translated " + str(js_count) +
+            " remaining Cyrillic characters in client scripts; remaining Cyrillic characters in HTML: " + str(remaining)
         )
 
 if __name__ == "__main__":
