@@ -14,9 +14,19 @@ try {
   const page = await context.newPage();
   const errors = [];
   const expectedCrossOriginAssetWarnings = [];
+  const animationEvents = [];
   const cdp = await context.newCDPSession(page);
   await cdp.send("Animation.enable");
   await cdp.send("Runtime.enable");
+  cdp.on("Animation.animationStarted", event => {
+    const animation = event.animation ?? {};
+    animationEvents.push({
+      id: animation.id,
+      type: animation.type,
+      name: animation.source?.keyframesRule?.name ?? null,
+      duration: animation.source?.duration ?? null
+    });
+  });
   cdp.on("Runtime.exceptionThrown", event => errors.push({ exception: event.exceptionDetails?.text, url: event.exceptionDetails?.url }));
   page.on("pageerror", error => errors.push({ url: page.url(), message: error.message }));
   page.on("console", message => {
@@ -66,7 +76,17 @@ try {
   await page.waitForTimeout(350);
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
   if (initial.nativeViewTransitions) assert(transitionCalls >= 2, "Сортування та пагінація не використали View Transitions");
-  results.push({ browser: "Chromium", catalog: initial, transitionCalls });
+  results.push({
+    browser: "Chromium",
+    catalog: initial,
+    transitionCalls,
+    animationsPanelEvidence: {
+      capturedByChromeDevToolsProtocol: true,
+      animationEvents,
+      observedCardEntrance: animationEvents.some(item => item.name === "catalog-card-enter"),
+      observedSkeletonShimmer: animationEvents.some(item => item.name === "skeleton-shimmer")
+    }
+  });
 
   await page.locator("#catalogCategory").selectOption({ index: 1 });
   await page.waitForTimeout(400);
