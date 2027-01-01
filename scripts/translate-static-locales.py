@@ -240,6 +240,38 @@ def translate_json(path, target):
     path.write_text(json.dumps(apply(data), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return len(values)
 
+def apply_quality_fixes(path, target):
+    """Correct recurring terminology and proper-name errors in generated locales."""
+    source = path.read_text(encoding="utf-8")
+    replacements = {
+        "MXA-11": "ICD-11",
+        "MXK-11": "ICD-11",
+        "MXK- 11": "ICD-11",
+        "MXA- 11": "ICD-11",
+        "MK-11": "ICD-11",
+        "MK- 11": "ICD-11",
+        "NeurecerHandbook": "NeuroGuide" if target == "en" else "NeuroPoradnik",
+        "NeurerHandbook": "NeuroGuide" if target == "en" else "NeuroPoradnik",
+    }
+    if target == "en":
+        replacements.update({
+            "Classic neurologic disease (ICD-11)": "Neurological disease classifications (ICD-11)",
+            "Ichemic stroke (heart heart infarction)": "Ischaemic stroke (cerebral infarction)",
+            "heart heart infarction": "cerebral infarction",
+        })
+    else:
+        replacements.update({
+            "Choroby neurologiczne Klasyfauje (ICD-11)": "Klasyfikacje chorób neurologicznych (ICD-11)",
+            "Choroby neurologiczne Klasyfauje (MXK- 11)": "Klasyfikacje chorób neurologicznych (ICD-11)",
+            "Lauri O projkcie i statystyki": "O projekcie i statystyki",
+            "Klasyfacaja": "Klasyfikacje",
+            "zawał serca": "zawał mózgu",
+        })
+    for old, new in replacements.items():
+        source = source.replace(old, new)
+    path.write_text(source, encoding="utf-8")
+
+
 def main():
     install_models()
     for locale in ("en", "pl"):
@@ -248,7 +280,7 @@ def main():
         seed_file = locale_root / "api" / "db.seed.json"
         count = 0
         for file_path in html_files:
-            count += translate_html(file_path, locale)
+            count += translate_html(file_path, locale)\n            apply_quality_fixes(file_path, locale)
         json_count = translate_json(seed_file, locale) if seed_file.exists() else 0
         js_count = 0
         scripts_root = locale_root / "scripts"
