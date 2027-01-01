@@ -2161,3 +2161,61 @@ html[lang="pl"] .catalog-grid {
         width: 100%;
     }
 }
+
+
+/* Locale parity fixes: classification cards and open-access literature banner */
+html[lang="en"] .catalog-grid > a.card,
+html[lang="pl"] .catalog-grid > a.card,
+html[lang="en"] a.disease-card,
+html[lang="pl"] a.disease-card,
+html[lang="en"] .disease-card a,
+html[lang="pl"] .disease-card a,
+html[lang="en"] .related-items a.card,
+html[lang="pl"] .related-items a.card {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+}
+
+html[lang="en"] .catalog-grid > a.card,
+html[lang="pl"] .catalog-grid > a.card,
+html[lang="en"] .disease-card,
+html[lang="pl"] .disease-card,
+html[lang="en"] .related-items .card,
+html[lang="pl"] .related-items .card {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle);
+}
+
+html[lang="en"] .catalog-grid > a.card :is(h1,h2,h3,h4,p,li,strong,span),
+html[lang="pl"] .catalog-grid > a.card :is(h1,h2,h3,h4,p,li,strong,span),
+html[lang="en"] .disease-card :is(h1,h2,h3,h4,p,li,strong,span),
+html[lang="pl"] .disease-card :is(h1,h2,h3,h4,p,li,strong,span),
+html[lang="en"] .related-items .card :is(h1,h2,h3,h4,p,li,strong,span),
+html[lang="pl"] .related-items .card :is(h1,h2,h3,h4,p,li,strong,span) {
+    color: inherit;
+}
+
+:root[data-theme="dark"] html[lang="en"] .catalog-grid > a.card,
+:root[data-theme="dark"] html[lang="pl"] .catalog-grid > a.card,
+:root[data-theme="dark"] html[lang="en"] .disease-card,
+:root[data-theme="dark"] html[lang="pl"] .disease-card,
+:root[data-theme="dark"] html[lang="en"] .related-items .card,
+:root[data-theme="dark"] html[lang="pl"] .related-items .card {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle);
+}
+
+html[lang="en"] .page-header-banner[style*="#064e3b"],
+html[lang="pl"] .page-header-banner[style*="#064e3b"],
+html[lang="en"] .page-header-banner[style*="#064e3b"] *,
+html[lang="pl"] .page-header-banner[style*="#064e3b"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html[lang="en"] .page-header-banner[style*="#064e3b"] a,
+html[lang="pl"] .page-header-banner[style*="#064e3b"] a {
+    text-decoration-color: rgba(255,255,255,.85) !important;
+}
