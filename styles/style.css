@@ -2257,3 +2257,10 @@ html, html body {
     .no-results:not([hidden]) { opacity: 0; transform: translateY(8px); }
   }
 }
+\n
+/* Search-field feedback animates only paint/compositor-safe properties. */
+#searchInput {
+  transition-property: background-color, box-shadow, color;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--motion-ease-standard);
+}
