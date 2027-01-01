@@ -61,6 +61,7 @@ try {
     await page.waitForTimeout(500);
   }
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
+  if (initial.nativeViewTransitions) assert(transitionCalls > 0, "Сортування не використало updateWithTransition");
   results.push({ browser: "Chromium", initial, transitionCalls, animationsObserved, consoleErrors: errors });
 
   const firstHref = await page.locator("#diseaseList .card a").first().getAttribute("href");
