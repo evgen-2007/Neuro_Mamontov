@@ -312,8 +312,8 @@
     if (loading) return;
     loading = true;
     setStatus(words.loading);
-    countChart.innerHTML = '';
-    rateChart.innerHTML = '';
+    countChart.innerHTML = '<p class="mortality-chart-placeholder" role="status">…</p>';
+    rateChart.innerHTML = '<p class="mortality-chart-placeholder" role="status">…</p>';
     try {
       dataset = await fetchWorldDataset();
       render();
@@ -322,6 +322,13 @@
     } catch (error) {
       console.error('[NeuroGuide WHO world mortality]', error);
       dataset = null;
+      [countChart, rateChart].forEach(container => {
+        container.innerHTML = '';
+        const message = document.createElement('p');
+        message.className = 'mortality-no-data mortality-load-error';
+        message.textContent = words.error;
+        container.appendChild(message);
+      });
       setStatus(words.error, true);
     } finally {
       loading = false;
