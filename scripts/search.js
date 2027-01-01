@@ -463,10 +463,8 @@ document.addEventListener('DOMContentLoaded', () => {
                        background: ${isPrimary ? '#ffffff' : 'rgba(255,255,255,0.88)'};
                        border: ${isPrimary ? '2px solid #1d4ed8' : '1px solid #bfdbfe'};
                        box-shadow: ${isPrimary ? '0 8px 18px -4px rgba(29, 78, 216, 0.28)' : 'none'};
-                       transition: transform 0.15s ease, border-color 0.15s ease;
-                   "
-                   onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#1d4ed8';"
-                   onmouseout="this.style.transform='none'; this.style.borderColor='${isPrimary ? '#1d4ed8' : '#bfdbfe'}';">
+                       
+                   ">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                         <span style="font-weight: 700; font-size: 0.98rem; color: #1e3a8a;">
                             ${isPrimary ? '★ ' : '▶ '}${escapeHtml(item.title)}
@@ -610,7 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const snippet = buildSnippet(item.rawText, words);
                 const isDisease = idx < diseaseMatches.length;
                 return `
-                    <a href="${escapeHtml(item.url)}" style="display: block; padding: 10px 14px; text-decoration: none; color: inherit; border-bottom: 1px solid #f1f5f9; background: ${isDisease ? '#eff6ff' : 'transparent'}; border-left: ${isDisease ? '4px solid #1d4ed8' : '4px solid transparent'}; transition: background 0.15s;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='${isDisease ? '#eff6ff' : 'transparent'}'">
+                    <a href="${escapeHtml(item.url)}" style="display: block; padding: 10px 14px; text-decoration: none; color: inherit; border-bottom: 1px solid #f1f5f9; background: ${isDisease ? '#eff6ff' : 'transparent'}; border-left: ${isDisease ? '4px solid #1d4ed8' : '4px solid transparent'}; ">
                         <div style="font-weight: 700; color: #1e3a8a; margin-bottom: 3px;">${isDisease ? '▶ ' : ''}${escapeHtml(item.title)}</div>
                         <div style="font-size: 12.5px; color: #475569; margin-bottom: 4px; line-height: 1.4;">${escapeHtml(snippet)}</div>
                         <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #64748b;">
