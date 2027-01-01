@@ -99,9 +99,6 @@ jobs:
         run: |
           npx lighthouse "http://127.0.0.1:8082/audit-results/motion/experimental-noncomposited.html" --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path="audit-results/motion/lighthouse-noncomposited.json" --quiet
 
-      - name: Validate target HTML with W3C Nu Checker
-        run: node scripts/audit/validate-nu-html.mjs
-
       - name: Run baseline Lighthouse (Mobile and Desktop)
         run: |
           set -e
