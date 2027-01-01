@@ -774,8 +774,10 @@
     }
 
     function initSharedSiteEnhancements() {
-        initSharedFooter();
-        initSeasonalNewYear();
+        // Keep seasonal effects independent from footer processing: a footer issue
+        // on any legacy page must never prevent snow and header decorations.
+        try { initSeasonalNewYear(); } catch (error) { console.warn('New Year decoration could not be initialized:', error); }
+        try { initSharedFooter(); } catch (error) { console.warn('Shared footer enhancement could not be initialized:', error); }
     }
 
     if (document.readyState === 'loading') {
