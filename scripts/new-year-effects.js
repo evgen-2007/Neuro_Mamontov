@@ -48,6 +48,7 @@
         const flake = document.createElement('span');
         flake.className = 'neuro-holiday-flake';
         flake.style.setProperty('--x', ((i * 47) % 100) + '%');
+        flake.style.setProperty('--y', ((i * 31) % 96) + 'vh');
         flake.style.setProperty('--size', (2 + (i % 5)) + 'px');
         flake.style.setProperty('--opacity', (0.38 + (i % 6) * 0.1).toFixed(2));
         flake.style.setProperty('--duration', (9 + (i % 12)) + 's');
