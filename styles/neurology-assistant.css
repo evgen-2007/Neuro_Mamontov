@@ -46,3 +46,71 @@
  .na-caption{bottom:.55rem;left:.55rem;right:.55rem;font-size:.72rem}
 }
 @media(prefers-reduced-motion:reduce){.na-3d-sexbar button,.na-3d-layerbar button{transition:none}}
+
+/* Refined anatomical workspace: keep the model centered and controls out of the canvas */
+.na-hero,.na-hero *{color:#fff!important}
+.na-hero .classification-eyebrow{color:#fff!important}
+.na-hero .na-stats span{color:#fff!important}
+.na-hero .na-stats strong{color:#fff!important}
+.na-stage{min-height:510px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:0;padding:.35rem .5rem .5rem;border:1px solid color-mix(in srgb,var(--accent-primary) 18%,var(--border-subtle));background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent-primary) 9%,transparent),transparent 68%),var(--bg-elevated,var(--bg-surface))}
+.na-stage:before,.na-stage:after{display:none!important;content:none!important}
+.na-person-3d{width:100%!important;max-width:100%!important;height:475px!important;min-width:0;display:block!important;perspective:none!important;transform:none!important;touch-action:pan-y}
+.na-person-3d.back{transform:none!important}
+.na-3d-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.na-3d-canvas:active{cursor:grabbing}
+.na-caption{position:relative;inset:auto;z-index:2;width:100%;max-width:560px;margin:.1rem auto 0;padding:.45rem .7rem;border:0;border-radius:0;background:transparent;text-align:center;color:var(--text-secondary);font-size:.78rem}
+.na-3d-controls{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:.75rem 0 .2rem;padding:.25rem 0;background:transparent;border:0;box-shadow:none}
+.na-3d-toolbar,.na-3d-sexbar,.na-3d-layerbar{position:static;inset:auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem;width:fit-content;max-width:100%;margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.na-3d-toolbar button,.na-3d-sexbar button,.na-3d-layerbar button{min-width:40px;min-height:36px;padding:.4rem .8rem;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-elevated,var(--bg-surface));color:var(--text-primary);font:inherit;font-size:.78rem;font-weight:650;box-shadow:none;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.na-3d-toolbar button:hover,.na-3d-sexbar button:hover,.na-3d-layerbar button:hover{transform:translateY(-1px);border-color:var(--accent-primary);background:var(--accent-soft)}
+.na-3d-toolbar button[aria-pressed=true],.na-3d-sexbar button[aria-pressed=true],.na-3d-sexbar button.is-active,.na-3d-layerbar button[aria-pressed=true]{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.na-3d-toolbar button[data-zoom],.na-3d-toolbar button[data-reset]{min-width:38px;width:38px;padding:.35rem}
+.na-3d-toolbar button[data-spin]{font-size:.76rem}
+.na-3d-control-label{padding:0 .35rem;color:var(--text-secondary);font-size:.78rem;font-weight:700}
+.na-3d-help{position:static;inset:auto;max-width:100%;padding:.1rem .4rem;border:0;border-radius:0;background:transparent;color:var(--text-secondary);font-size:.72rem;text-align:center;pointer-events:none}
+.na-3d-status{position:absolute;inset:0;display:grid;place-items:center;padding:1.5rem;text-align:center;color:var(--text-secondary);font-size:.9rem}
+.na-3d-status.is-error{color:var(--danger-text,#991b1b)}
+.na-3d-attribution{margin:.65rem .15rem 0;color:var(--text-secondary);font-size:.68rem;line-height:1.55;text-align:center}
+.na-3d-attribution a{color:var(--accent-primary);text-decoration:underline;text-underline-offset:2px}
+.na-field{margin:1rem 0;padding:1rem;border:1px solid var(--border-subtle);border-radius:15px;background:color-mix(in srgb,var(--bg-elevated,var(--bg-surface)) 72%,transparent)}
+.na-field legend{padding:0 .35rem;font-size:.95rem;font-weight:750;letter-spacing:-.01em}
+.na-options{gap:.55rem}
+.na-options label{min-height:48px;padding:.65rem .75rem;border-radius:12px;background:var(--bg-surface);border-color:var(--border-subtle);line-height:1.4;transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.na-options label:hover{border-color:var(--accent-primary);transform:translateY(-1px)}
+.na-options label:focus-within{outline:3px solid color-mix(in srgb,var(--accent-primary) 28%,transparent);outline-offset:2px}
+.na-options label:has(input:checked){border-color:var(--accent-primary);background:var(--accent-soft);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-primary) 18%,transparent)}
+.na-options input{flex:0 0 auto;width:18px;height:18px}
+.na-actions{gap:.7rem}
+.na-submit,.na-clear{min-height:46px;border-radius:12px;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.na-submit{box-shadow:0 6px 16px #1d4ed822}
+.na-submit:hover,.na-clear:hover{transform:translateY(-1px);box-shadow:0 7px 18px #1d4ed822}
+.na-submit:focus-visible,.na-clear:focus-visible,.na-regions button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-primary) 35%,transparent);outline-offset:3px}
+.na-result{position:relative;overflow:hidden;padding:clamp(1.2rem,3vw,1.8rem);border:1px solid color-mix(in srgb,var(--accent-primary) 34%,var(--border-subtle));border-radius:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent-primary) 9%,var(--bg-surface)),var(--bg-surface) 58%);box-shadow:var(--shadow-md,0 12px 28px #0f172a12)}
+.na-result:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent-primary)}
+.na-result .classification-eyebrow{color:var(--accent-primary)}
+.na-result h2{margin:.3rem 0 .45rem;font-size:clamp(1.3rem,2.8vw,1.65rem)}
+.na-result h3{margin:1rem 0 .5rem;font-size:1.08rem;line-height:1.45;color:var(--text-primary)}
+.na-result p{line-height:1.7}
+.na-result-advice{margin:1rem 0 0;padding:.9rem 1rem;border:1px solid color-mix(in srgb,var(--accent-primary) 24%,var(--border-subtle));border-radius:13px;background:var(--bg-elevated,var(--bg-surface));color:var(--text-primary)!important;font-weight:600}
+.na-result small{display:block;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--border-subtle);color:var(--text-secondary);line-height:1.6}
+.na-note{box-shadow:var(--shadow-sm)}
+.na-regions button{transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.na-regions button:hover{transform:translateY(-1px);border-color:var(--accent-primary)}
+@media(max-width:600px){
+ .na-stage{min-height:430px;padding:.2rem}
+ .na-person-3d{height:390px!important;width:100%!important}
+ .na-3d-controls{gap:.5rem}
+ .na-3d-toolbar,.na-3d-sexbar,.na-3d-layerbar{gap:.3rem}
+ .na-3d-toolbar button,.na-3d-sexbar button,.na-3d-layerbar button{min-height:34px;padding:.35rem .65rem;font-size:.7rem}
+ .na-3d-toolbar button[data-zoom],.na-3d-toolbar button[data-reset]{min-width:34px;width:34px}
+ .na-3d-help{font-size:.66rem}
+ .na-field{padding:.8rem}
+ .na-options{grid-template-columns:1fr}
+ .na-options label{min-height:45px}
+ .na-actions>*{width:100%}
+ .na-result{padding:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .na-options label,.na-submit,.na-clear,.na-regions button,.na-3d-toolbar button,.na-3d-sexbar button,.na-3d-layerbar button{transition:none}
+ .na-options label:hover,.na-submit:hover,.na-clear:hover,.na-regions button:hover{transform:none}
+}
