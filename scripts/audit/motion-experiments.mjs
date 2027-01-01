@@ -83,7 +83,7 @@ try {
   results.push({ experiment: 3, curves, slowdown: "10%", interpretation: "ease-out starts quickly and settles; ease-in-out eases at both ends; linear has constant speed." });
 
   // Experiment 4: remove allow-discrete and verify that display switches immediately.
-  await dialogPage.addStyleTag({ content: "#motionExperimentDialog { transition-behavior: normal !important; }" });
+  await dialogPage.addStyleTag({ content: "#motionExperimentDialog { transition-behavior: normal; }" });
   await dialogPage.evaluate(() => document.querySelector("#motionExperimentDialog").showModal());
   await dialogPage.waitForTimeout(250);
   await dialogPage.evaluate(() => document.querySelector("#motionExperimentDialog").close());
