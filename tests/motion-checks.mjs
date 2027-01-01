@@ -28,7 +28,7 @@ const checks = [
   ["no skeleton background-position animation", !/rest-skeleton-loading|background-position-x:\s*-220%/.test(restPages)],
   ["dialog transition and delete confirmation", /dialog\[open\]/.test(css) && /transition-behavior:\s*allow-discrete/.test(css) && /deleteDialog/.test(html)],
   ["popover transition", /:popover-open/.test(css)],
-  ["transient message observer on edit page", /observeTransientMessages/.test(motion) && /observeTransientMessages/.test(edit)],
+  ["transient message observer can replay updated messages", /activeAnimations = new WeakMap/.test(motion) && /activeAnimations.get\\(element\\)\\?\\.cancel/.test(motion) && /observeTransientMessages/.test(motion) && !/observeTransientMessages/.test(edit)],
   ["full catalogue wires filter, sort and pagination", /id="catalogFilters"/.test(page) && /name="sort"/.test(page) && /id="catalogPagination"/.test(page) && /scripts\/catalog-page\.js/.test(page)],
   ["View Transitions support and reduced-motion guard", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /updateWithTransition/.test(catalog)],
   ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")],
