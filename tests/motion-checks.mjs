@@ -23,7 +23,7 @@ const checks = [
   ["popover transition", /:popover-open/.test(css)],
   ["transient message observer on edit page", /observeTransientMessages/.test(motion) && /observeTransientMessages/.test(edit)],
   ["View Transitions support and reduced-motion guard", /startViewTransition/.test(motion) && /prefersReducedMotion/.test(motion) && /updateWithTransition/.test(catalog)],
-  ["shared catalog/detail image transition name", /setTransitionName\(image, item\.id\)/.test(catalog) && /setTransitionName\(heroImage, item\.id\)/.test(details)]
+  ["shared catalog/detail image transition name", catalog.includes("setTransitionName(image,item.id)") && details.includes("setTransitionName(heroImage,item.id)")]
 ];
 
 for (const [label, passed] of checks) {
