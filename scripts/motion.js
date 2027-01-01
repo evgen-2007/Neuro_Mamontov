@@ -94,6 +94,7 @@ function prepareCardAnimations() {
       card.style.setProperty("--stagger-index", String(bounded));
       card.style.setProperty("--stagger-delay", String(bounded * amount) + unit);
       card.classList.add("motion-ready");
+      card.style.setProperty("view-transition-name", "match-element");
     });
 }
 
