@@ -2674,3 +2674,17 @@ body[data-theme="light"] {
     will-change: auto;
   }
 }
+
+/* Full catalogue call-to-action on classification pages. */
+.catalog-cta-wrap{display:flex;justify-content:center;margin:1.1rem 0 1.8rem}
+.catalog-cta{display:flex;align-items:center;gap:.9rem;width:min(100%,620px);min-height:76px;box-sizing:border-box;padding:.9rem 1.15rem;border:1px solid color-mix(in srgb,var(--accent-primary) 38%,var(--border-subtle));border-radius:15px;background:linear-gradient(115deg,var(--bg-surface),var(--bg-elevated,var(--bg-surface)));color:var(--text-primary)!important;text-decoration:none!important;box-shadow:var(--shadow-sm);transition:transform var(--motion-duration-fast) var(--motion-ease-standard),border-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard),background-color var(--motion-duration-fast) var(--motion-ease-standard)}
+.catalog-cta:hover{color:var(--text-primary)!important;border-color:var(--accent-primary);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.catalog-cta:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-primary) 48%,transparent);outline-offset:3px}
+.catalog-cta-icon{display:grid;flex:0 0 44px;width:44px;height:44px;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent-primary);font-size:1.75rem;line-height:1}
+.catalog-cta-copy{display:grid;flex:1;min-width:0;gap:.2rem}
+.catalog-cta-copy strong{color:var(--text-primary);font-size:1rem;line-height:1.35}
+.catalog-cta-copy small{color:var(--text-muted);font-size:.82rem;line-height:1.4}
+.catalog-cta-arrow{flex:0 0 auto;color:var(--accent-primary);font-size:1.45rem;transition:translate var(--motion-duration-fast) var(--motion-ease-standard)}
+.catalog-cta:hover .catalog-cta-arrow{translate:3px 0}
+@media(max-width:480px){.catalog-cta{gap:.65rem;padding:.8rem}.catalog-cta-icon{flex-basis:39px;width:39px;height:39px}.catalog-cta-copy strong{font-size:.92rem}.catalog-cta-copy small{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.catalog-cta,.catalog-cta-arrow{transition:none}}
