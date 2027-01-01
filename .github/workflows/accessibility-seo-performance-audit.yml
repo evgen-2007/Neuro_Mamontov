@@ -103,7 +103,7 @@ jobs:
         run: |
           set -e
           export CHROME_PATH="${{ steps.chrome.outputs.chrome-path }}"
-          pages=("catalog:classifications.html" "full-catalog:catalog.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
+          pages=("catalog:classifications.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
           for entry in "${pages[@]}"; do
             name="${entry%%:*}"
             path="${entry#*:}"
@@ -115,7 +115,7 @@ jobs:
         run: |
           set -e
           export CHROME_PATH="$(node -e 'process.stdout.write(require("playwright").chromium.executablePath())')"
-          pages=("catalog:classifications.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
+          pages=("catalog:classifications.html" "full-catalog:catalog.html" "details:details.html?id=ischemic-stroke" "admin:admin.html")
           for entry in "${pages[@]}"; do
             name="${entry%%:*}"
             path="${entry#*:}"
