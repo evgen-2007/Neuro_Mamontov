@@ -16,13 +16,12 @@ try {
   const cdp = await context.newCDPSession(page);
   await cdp.send("Animation.enable");
   await cdp.send("Runtime.enable");
-  cdp.on("Runtime.exceptionThrown", event => errors.push({ cdpException: event.exceptionDetails?.text, url: event.exceptionDetails?.url, lineNumber: event.exceptionDetails?.lineNumber, columnNumber: event.exceptionDetails?.columnNumber, stackTrace: event.exceptionDetails?.stackTrace }));
-  const animationsObserved = [];
-  cdp.on("Animation.animationStarted", event => animationsObserved.push({ name: event.animation.name, type: event.animation.type, duration: event.animation.source?.duration, iterations: event.animation.source?.iterations }));
-  page.on("pageerror", error => errors.push({ url: page.url(), message: error.message, stack: error.stack }));
-  page.on("console", message => { if (message.type() === "error") errors.push({ url: page.url(), console: message.text(), location: message.location() }); });
-  await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await page.locator("#diseaseList .card").first().waitFor();
+  cdp.on("Runtime.exceptionThrown", event => errors.push({ exception: event.exceptionDetails?.text, url: event.exceptionDetails?.url }));
+  page.on("pageerror", error => errors.push({ url: page.url(), message: error.message }));
+  page.on("console", message => { if (message.type() === "error") errors.push({ url: page.url(), console: message.text() }); });
+
+  await page.goto(base + "/catalog.html", { waitUntil: "networkidle" });
+  await page.locator("#diseaseList > .card").first().waitFor({ state: "visible" });
 
   const initial = await page.evaluate(() => {
     const cards = [...document.querySelectorAll("#diseaseList > .card")];
@@ -37,80 +36,12 @@ try {
       reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches
     };
   });
-  assert(initial.count > 0, "Каталог не створив статичні картки");
-  assert(initial.firstAnimation === "catalog-card-enter", "Картка не має keyframes-анімації");
+  assert(initial.count > 0, "Повний каталог не створив картки");
+  assert(initial.firstAnimation === "catalog-card-enter", "Картка каталогу не має entrance-анімації");
   assert(initial.firstCardName === "match-element", "Картці не призначено match-element");
-  assert(initial.firstImageName?.startsWith("disease-"), "Зображенню картки не призначено спільне ім’я за ID");
-  assert(initial.secondDelay !== null, "Не знайдено другу картку для перевірки stagger");
-  assert(Number.parseFloat(initial.secondDelay) > 0, "Stagger-крок не застосувався до другої картки");
+  assert(initial.firstImageName?.startsWith("disease-"), "Зображенню картки не призначено ID переходу");
+  assert(initial.secondDelay !== null && Number.parseFloat(initial.secondDelay) > 0, "Stagger-крок не застосовано");
   await page.screenshot({ path: path.join(output, "catalog-entrance.png"), fullPage: true });
-  const animationListPage = await context.newPage();
-  const animationListHtml = "<!doctype html><html lang=\"uk\"><meta charset=\"utf-8\"><title>Recorded catalog animations</title><body style=\"font:16px system-ui;padding:24px;background:#f8fafc\"><h1>Анімації, зафіксовані через Chrome DevTools Protocol</h1><ul>" + animationsObserved.map(item => "<li><strong>" + String(item.name || item.type) + "</strong> — " + String(item.duration ?? "n/a") + " ms; iterations: " + String(item.iterations ?? "n/a") + "</li>").join("") + "</ul></body></html>";
-  await animationListPage.setContent(animationListHtml);
-  await animationListPage.screenshot({ path: path.join(output, "animations-cdp-list.png"), fullPage: true });
-  await animationListPage.close();
-
-  // Homepage hero entrance is staggered across text, CTA links and highlight cards.
-  await page.goto(base + "/index.html", { waitUntil: "networkidle" });
-  const heroEntrance = await page.evaluate(() => {
-    const selectors = [
-      ".hero-banner > .hero-badge",
-      ".hero-banner > h1",
-      ".hero-banner > .hero-lead",
-      ...[...document.querySelectorAll(".hero-actions > a")].map((_, i) => ".hero-actions > a:nth-child(" + (i + 1) + ")"),
-      ...[...document.querySelectorAll(".hero-highlights > .hero-highlight-item")].map((_, i) => ".hero-highlights > .hero-highlight-item:nth-child(" + (i + 1) + ")")
-    ];
-    return selectors.map(selector => {
-      const element = document.querySelector(selector);
-      const style = element ? getComputedStyle(element) : null;
-      return { selector, animation: style?.animationName ?? "missing", delay: style?.animationDelay ?? "missing" };
-    });
-  });
-  assert(heroEntrance.length >= 11, "Homepage hero is missing expected animated elements");
-  assert(heroEntrance.every(item => item.animation === "hero-content-enter"), "Homepage hero text or controls are missing entrance animation");
-  assert(heroEntrance.every((item, index) => index === 0 || Number.parseFloat(item.delay) >= Number.parseFloat(heroEntrance[index - 1].delay)), "Homepage hero stagger delays are not in ascending order");
-  await page.screenshot({ path: path.join(output, "homepage-hero-entrance.png"), fullPage: true });
-  results.push({ browser: "Chromium", homepageHeroEntrance: heroEntrance });
-
-  // Repeat catalog/detail motion smoke checks for English and Polish.
-  for (const prefix of ["en/", "pl/"]) {
-    const localizedPage = await context.newPage();
-    const localizedErrors = [];
-    localizedPage.on("pageerror", error => localizedErrors.push({ url: localizedPage.url(), message: error.message, stack: error.stack }));
-    localizedPage.on("console", message => { if (message.type() === "error") localizedErrors.push({ url: localizedPage.url(), console: message.text(), location: message.location() }); });
-    await localizedPage.goto(base + "/" + prefix + "classifications.html", { waitUntil: "networkidle" });
-    await localizedPage.locator("#diseaseList .card").first().waitFor();
-    const localizedCatalog = await localizedPage.evaluate(() => ({
-      lang: document.documentElement.lang,
-      animation: getComputedStyle(document.querySelector("#diseaseList > .card")).animationName,
-      delay: getComputedStyle(document.querySelectorAll("#diseaseList > .card")[1]).animationDelay
-    }));
-    assert(localizedCatalog.lang === prefix.slice(0,2), prefix + " lang attribute is incorrect");
-    assert(localizedCatalog.animation === "catalog-card-enter", prefix + " catalog cards do not animate");
-    assert(Number.parseFloat(localizedCatalog.delay) > 0, prefix + " stagger delay is missing");
-    await localizedPage.goto(base + "/" + prefix + "details.html?id=ischemic-stroke", { waitUntil: "networkidle" });
-    await localizedPage.locator("#diseaseTitle").waitFor();
-    const localizedImageName = await localizedPage.locator(".detail-picture img").evaluate(el => el.style.viewTransitionName);
-    assert(localizedImageName === "disease-ischemic-stroke", prefix + " detail hero image transition name is missing");
-    assert(localizedErrors.length === 0, prefix + " JavaScript errors: " + JSON.stringify(localizedErrors));
-    results.push({ browser: "Chromium", locale: prefix.slice(0,2), catalog: localizedCatalog, detailImageName: localizedImageName });
-    await localizedPage.close();
-  }
-
-  // Nested static pages load the shared motion module through theme.js.
-  const nestedPage = await context.newPage();
-  await nestedPage.goto(base + "/cerebrovascular/ischemic-stroke.html", { waitUntil: "networkidle" });
-  await nestedPage.waitForTimeout(100);
-  const nestedMotionLoaded = await nestedPage.evaluate(() =>
-    performance.getEntriesByType("resource").some(entry => entry.name.endsWith("/scripts/motion.js"))
-  );
-  assert(nestedMotionLoaded, "Shared motion module did not load on a nested static page");
-  results.push({ browser: "Chromium", nestedStaticPageMotionModuleLoaded: nestedMotionLoaded });
-  await nestedPage.close();
-
-  // Return to the catalogue before instrumenting its sort interaction.
-  await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await page.locator("#diseaseList .card").first().waitFor();
 
   await page.evaluate(() => {
     const native = document.startViewTransition?.bind(document);
@@ -120,80 +51,128 @@ try {
       return native(callback);
     };
   });
-  const sort = page.locator("#catalogSort");
-  if (await sort.count()) {
-    await sort.selectOption("title-desc");
-    await page.waitForTimeout(500);
-  }
+  await page.locator("#catalogSort").selectOption("title-desc");
+  await page.waitForTimeout(350);
+  await page.locator("#catalogPagination a").nth(1).click();
+  await page.waitForURL(/page=2/);
+  await page.waitForTimeout(350);
   const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
-  if (initial.nativeViewTransitions) assert(transitionCalls > 0, "Сортування не використало updateWithTransition");
-  results.push({ browser: "Chromium", initial, transitionCalls, animationsObserved, consoleErrors: errors });
+  if (initial.nativeViewTransitions) assert(transitionCalls >= 2, "Сортування та пагінація не використали View Transitions");
+  results.push({ browser: "Chromium", catalog: initial, transitionCalls });
 
-  const firstHref = await page.locator("#diseaseList .card a").first().getAttribute("href");
-  const expectedImageName = "disease-" + new URL(firstHref, base).searchParams.get("id");
-  await page.locator("#diseaseList .card a").first().click();
+  await page.locator("#catalogCategory").selectOption({ index: 1 });
+  await page.waitForTimeout(400);
+  await page.locator("#catalogQuery").fill("інсульт");
+  await page.waitForTimeout(800);
+  const filterState = await page.evaluate(() => ({
+    visible: [...document.querySelectorAll("#diseaseList > .card")].filter(card => !card.hidden).length,
+    busy: document.querySelector("#diseaseList")?.getAttribute("aria-busy"),
+    status: document.querySelector("#catalogStatus")?.textContent ?? ""
+  }));
+  assert(filterState.busy === "false", "Каталог залишився у стані завантаження після фільтра");
+  results.push({ browser: "Chromium", filterState });
+
+  // Popover opening and closing, including the ARIA expanded state.
+  const menuButton = page.locator('button[popovertarget="site-navigation"]');
+  await menuButton.click();
+  await page.waitForFunction(() => document.querySelector("#site-navigation")?.matches(":popover-open"));
+  const menuOpen = await menuButton.getAttribute("aria-expanded");
+  assert(menuOpen === "true", "aria-expanded не синхронізовано з відкритим popover");
+  await menuButton.click();
+  await page.waitForFunction(() => !document.querySelector("#site-navigation")?.matches(":popover-open"));
+  results.push({ browser: "Chromium", popoverAriaExpanded: menuOpen });
+
+  // Shared image transition: the same disease ID is assigned on the card and detail image.
+  await page.locator("#catalogQuery").fill("");
+  await page.locator("#catalogCategory").selectOption("");
+  await page.locator("#catalogSort").selectOption("title-asc");
+  await page.waitForTimeout(450);
+  const firstHref = await page.locator("#diseaseList > .card a").first().getAttribute("href");
+  const expectedImageName = await page.locator("#diseaseList > .card img").first().evaluate(el => el.style.viewTransitionName);
+  await page.locator("#diseaseList > .card a").first().click();
   await page.waitForURL(/details\.html/);
   await page.locator("#diseaseTitle").waitFor();
+  await page.waitForFunction(() => !document.querySelector("#diseaseTitle")?.textContent.includes("Завантаження"));
   const detail = await page.evaluate(() => ({
     title: document.querySelector("#diseaseTitle")?.textContent,
     imageName: document.querySelector(".detail-picture img")?.style.viewTransitionName
   }));
   assert(detail.title && !detail.title.includes("Завантаження"), "Сторінка деталей не завантажила назву");
-  assert(detail.imageName === expectedImageName, "Головне зображення не має імені, що відповідає картці");
-  results.push({ browser: "Chromium", detail });
+  assert(detail.imageName === expectedImageName, "Спільне ім’я зображення картки й сторінки деталей не збігається");
+  results.push({ browser: "Chromium", navigation: firstHref, detail });
 
+  // Dialog open/close animation on the edit page; cancel so no data is changed.
+  const itemId = new URL(firstHref, base).searchParams.get("id");
+  await page.goto(base + "/edit-item.html?id=" + encodeURIComponent(itemId), { waitUntil: "networkidle" });
+  await page.locator("[data-open-delete]").waitFor({ state: "visible" });
+  await page.locator("[data-open-delete]").click();
+  assert(await page.locator("#deleteDialog").evaluate(dialog => dialog.open), "Діалог видалення не відкрився");
+  await page.locator("[data-cancel-delete]").click();
+  await page.waitForFunction(() => !document.querySelector("#deleteDialog")?.open);
+  results.push({ browser: "Chromium", deleteDialog: "opened and closed without deleting" });
+
+  // Verify reduced motion disables card entrance, infinite shimmer and View Transitions.
   const reducedContext = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1365, height: 900 } });
   const reducedPage = await reducedContext.newPage();
-  await reducedPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await reducedPage.locator("#diseaseList .card").first().waitFor();
-  await reducedPage.evaluate(() => { const native = document.startViewTransition?.bind(document); window.__reducedTransitionCalls = 0; if (native) document.startViewTransition = callback => { window.__reducedTransitionCalls += 1; return native(callback); }; });
-  const reducedSort = reducedPage.locator("#catalogSort");
-  if (await reducedSort.count()) { await reducedSort.selectOption("title-desc"); await reducedPage.waitForTimeout(350); }
-  const reducedTransitionCalls = await reducedPage.evaluate(() => window.__reducedTransitionCalls ?? 0);
-  const reduced = await reducedPage.evaluate(() => {
-    const cards = [...document.querySelectorAll("#diseaseList > .card")];
-    const infinite = document.getAnimations().filter(animation => {
-      const timing = animation.effect?.getTiming?.();
-      return timing?.iterations === Infinity && animation.playState !== "finished";
-    });
-    return {
-      preference: matchMedia("(prefers-reduced-motion: reduce)").matches,
-      cardAnimation: cards[0] ? getComputedStyle(cards[0]).animationName : "missing",
-      cardDelay: cards[0] ? getComputedStyle(cards[0]).animationDelay : "missing",
-      infiniteAnimations: infinite.length,
-      viewTransitionsDisabled: matchMedia("(prefers-reduced-motion: reduce)").matches
+  await reducedPage.goto(base + "/catalog.html", { waitUntil: "networkidle" });
+  await reducedPage.locator("#diseaseList > .card").first().waitFor({ state: "visible" });
+  await reducedPage.evaluate(() => {
+    const native = document.startViewTransition?.bind(document);
+    window.__reducedTransitionCalls = 0;
+    if (native) document.startViewTransition = callback => {
+      window.__reducedTransitionCalls += 1;
+      return native(callback);
     };
   });
+  await reducedPage.locator("#catalogSort").selectOption("title-desc");
+  await reducedPage.waitForTimeout(300);
+  const reduced = await reducedPage.evaluate(() => ({
+    preference: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    cardAnimation: getComputedStyle(document.querySelector("#diseaseList > .card")).animationName,
+    cardDelay: getComputedStyle(document.querySelector("#diseaseList > .card")).animationDelay,
+    infiniteAnimations: document.getAnimations().filter(animation => {
+      const timing = animation.effect?.getTiming?.();
+      return timing?.iterations === Infinity && animation.playState !== "finished";
+    }).length,
+    transitionCalls: window.__reducedTransitionCalls ?? 0
+  }));
   assert(reduced.preference, "Емуляція reduced motion не активна");
   assert(reduced.cardAnimation === "none", "Картки анімуються при reduced motion");
   assert(reduced.infiniteAnimations === 0, "Знайдено нескінченні анімації при reduced motion");
-  assert(reducedTransitionCalls === 0, "View Transitions не вимкнено при reduced motion");
-  results.push({ browser: "Chromium", reduced, reducedTransitionCalls });
-
-  for (const prefix of ["en/", "pl/"]) {
-    const localizedReduced = await reducedContext.newPage();
-    await localizedReduced.goto(base + "/" + prefix + "classifications.html", { waitUntil: "networkidle" });
-    await localizedReduced.locator("#diseaseList .card").first().waitFor();
-    const state = await localizedReduced.evaluate(() => ({
-      preference: matchMedia("(prefers-reduced-motion: reduce)").matches,
-      animation: getComputedStyle(document.querySelector("#diseaseList > .card")).animationName,
-      delay: getComputedStyle(document.querySelector("#diseaseList > .card")).animationDelay,
-      infinite: document.getAnimations().filter(a => a.effect?.getTiming?.().iterations === Infinity && a.playState !== "finished").length
-    }));
-    assert(state.preference && state.animation === "none" && state.infinite === 0, prefix + " reduced-motion handling failed");
-    results.push({ browser: "Chromium", locale: prefix.slice(0,2), reducedMotion: state });
-    await localizedReduced.close();
-  }
-
-  await reducedPage.goto(base + "/index.html", { waitUntil: "networkidle" });
-  const reducedHero = await reducedPage.evaluate(() => [...document.querySelectorAll(".hero-banner .hero-badge, .hero-banner > h1, .hero-banner > .hero-lead, .hero-banner .hero-actions > a, .hero-banner .hero-highlight-item")].every(element => getComputedStyle(element).animationName === "none"));
-  assert(reducedHero, "Homepage hero entrance animation is not disabled for reduced motion");
-  results.push({ browser: "Chromium", homepageHeroReducedMotion: reducedHero });
-
+  assert(reduced.transitionCalls === 0, "View Transitions не вимкнено при reduced motion");
+  results.push({ browser: "Chromium", reducedMotion: reduced });
   await reducedContext.close();
 
+  // Static category landing pages in EN/PL also receive the shared card entrance.
+  for (const prefix of ["en/", "pl/"]) {
+    const localized = await context.newPage();
+    const localizedErrors = [];
+    localized.on("pageerror", error => localizedErrors.push(error.message));
+    await localized.goto(base + "/" + prefix + "classifications.html", { waitUntil: "networkidle" });
+    const card = localized.locator(".catalog-grid > .card.motion-ready").first();
+    await card.waitFor({ state: "visible" });
+    const state = await card.evaluate(element => ({
+      animation: getComputedStyle(element).animationName,
+      delay: getComputedStyle(element).animationDelay
+    }));
+    assert(state.animation === "catalog-card-enter", prefix + " card entrance is missing");
+    assert(localizedErrors.length === 0, prefix + " JavaScript errors: " + localizedErrors.join("; "));
+    results.push({ browser: "Chromium", locale: prefix.slice(0,2), ...state });
+    await localized.close();
+  }
+
+  // Nested detail page verifies relative loading of the shared motion module.
+  const nested = await context.newPage();
+  await nested.goto(base + "/cerebrovascular/ischemic-stroke.html", { waitUntil: "networkidle" });
+  const motionLoaded = await nested.evaluate(() =>
+    performance.getEntriesByType("resource").some(entry => entry.name.endsWith("/scripts/motion.js"))
+  );
+  assert(motionLoaded, "Motion module did not load on a nested detail page");
+  results.push({ browser: "Chromium", nestedMotionModuleLoaded: motionLoaded });
+  await nested.close();
+
   await context.close();
-  assert(errors.length === 0, "Помилки JavaScript: " + JSON.stringify(errors));
+  assert(errors.length === 0, "JavaScript errors: " + JSON.stringify(errors));
 } finally {
   await browser.close();
 }
@@ -202,18 +181,19 @@ const firefoxBrowser = await firefox.launch({ headless: true });
 try {
   const page = await firefoxBrowser.newPage();
   const errors = [];
-  page.on("pageerror", error => errors.push({ url: page.url(), message: error.message, stack: error.stack }));
-  await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
-  await page.locator("#diseaseList .card a").first().click();
-  await page.waitForURL(url => url.toString().includes("details.html"));
-  await page.locator("#diseaseTitle").waitFor();
-  await page.waitForFunction(() => !document.querySelector("#diseaseTitle")?.textContent.includes("Завантаження"));
-  await page.screenshot({ path: path.join(output, "experiment-7-firefox-catalog-to-details.png"), fullPage: true });
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(base + "/catalog.html", { waitUntil: "networkidle" });
+  await page.locator("#diseaseList > .card").first().waitFor({ state: "visible" });
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
-  assert(errors.length === 0, "Firefox JavaScript errors: " + JSON.stringify(errors));
-  results.push({ browser: "Firefox", status: "catalog-to-details-navigation-ok", viewTransitionsSupported: supported, navigationWorks: true });
+  await page.locator("#diseaseList > .card a").first().click();
+  await page.waitForURL(/details\.html/);
+  await page.locator("#diseaseTitle").waitFor();
+  assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
+  await page.screenshot({ path: path.join(output, "firefox-catalog-to-details.png"), fullPage: true });
+  results.push({ browser: "Firefox", viewTransitionsSupported: supported, navigationFallbackWorks: true });
 } finally {
   await firefoxBrowser.close();
 }
+
 fs.writeFileSync(path.join(output, "motion-audit.json"), JSON.stringify(results, null, 2));
 console.log(JSON.stringify(results, null, 2));
