@@ -5,8 +5,9 @@ export function setTransitionName(element,id){if(!element||!element.style)throw 
 function durationMs(token){const value=getComputedStyle(document.documentElement).getPropertyValue(token).trim();const amount=Number.parseFloat(value)||0;return value.endsWith("ms")?amount:amount*1000;}
 export function observeTransientMessages(root=document){if(prefersReducedMotion()||typeof MutationObserver==="undefined")return null;const animate=element=>{if(!(element instanceof HTMLElement)||element.hidden||!element.textContent.trim())return;const duration=durationMs("--motion-duration-normal");if(duration<=0)return;element.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration,easing:"cubic-bezier(0.2, 0.8, 0.2, 1)",fill:"both"});};const observer=new MutationObserver(records=>{for(const record of records){const target=record.target instanceof HTMLElement?record.target:record.target.parentElement;if(target?.matches('[role="status"],[role="alert"],[data-error-state],[data-empty-state]'))animate(target);}});observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden"]});return observer;}
 function createCard(card,index){
- card.style.setProperty("--stagger-index",String(Math.min(index,10)));
- card.style.setProperty("view-transition-name","match-element");
+ const bounded=Math.min(index,10);card.style.setProperty("--stagger-index",String(bounded));
+ const step=getComputedStyle(document.documentElement).getPropertyValue("--motion-stagger-step").trim()||"0ms";const amount=Number.parseFloat(step)||0;const unit=step.endsWith("ms")?"ms":"s";card.style.setProperty("--stagger-delay",String(bounded*amount)+unit);
+ card.style.setProperty("view-transition-name","match-element");card.classList.add("motion-ready");
  return card;
 }
 function prepareCardAnimations(){
