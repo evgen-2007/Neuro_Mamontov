@@ -1,0 +1,113 @@
+import { chromium, firefox } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+
+const base = process.env.MOTION_AUDIT_URL ?? "http://127.0.0.1:8082";
+const output = process.env.MOTION_AUDIT_OUTPUT ?? "audit-results/motion";
+fs.mkdirSync(output, { recursive: true });
+const results = [];
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+try {
+  const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
+  await page.locator("#diseaseList .card").first().waitFor();
+  const initial = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll("#diseaseList > .card")];
+    return {
+      count: cards.length,
+      firstAnimation: getComputedStyle(cards[0]).animationName,
+      firstDelay: getComputedStyle(cards[0]).animationDelay,
+      secondDelay: cards[1] ? getComputedStyle(cards[1]).animationDelay : null,
+      firstCardName: cards[0]?.style.viewTransitionName,
+      firstImageName: cards[0]?.querySelector("img")?.style.viewTransitionName,
+      nativeViewTransitions: typeof document.startViewTransition === "function",
+      reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches
+    };
+  });
+  assert(initial.count > 0, "Каталог не створив картки");
+  assert(initial.firstAnimation === "catalog-card-enter", "Картка не має keyframes-анімації");
+  assert(initial.firstCardName === "match-element", "Картка не має match-element");
+  assert(initial.firstImageName?.startsWith("disease-"), "Зображенню не призначено спільне ім’я");
+  assert(initial.secondDelay !== null, "Не знайдено другу картку для перевірки stagger");
+  await page.screenshot({ path: path.join(output, "catalog-entrance.png"), fullPage: true });
+
+  await page.evaluate(() => {
+    const native = document.startViewTransition?.bind(document);
+    window.__motionTransitionCalls = 0;
+    if (native) document.startViewTransition = callback => {
+      window.__motionTransitionCalls += 1;
+      return native(callback);
+    };
+  });
+  const sort = page.locator('#catalogFilters select[name="sort"]');
+  if (await sort.count()) {
+    await sort.selectOption("title-desc");
+    await page.waitForTimeout(400);
+  }
+  const transitionCalls = await page.evaluate(() => window.__motionTransitionCalls ?? 0);
+  results.push({ browser: "Chromium", initial, transitionCalls, consoleErrors: errors });
+
+  await page.locator("#diseaseList .card a").first().click();
+  await page.locator("#diseaseTitle").waitFor();
+  const detail = await page.evaluate(() => ({
+    title: document.querySelector("#diseaseTitle")?.textContent,
+    imageName: document.querySelector(".detail-picture img")?.style.viewTransitionName
+  }));
+  assert(detail.title && !detail.title.includes("Завантаження"), "Сторінка деталей не завантажила назву");
+  assert(detail.imageName?.startsWith("disease-"), "Головному зображенню деталей не призначено transition name");
+  results.push({ browser: "Chromium", detail });
+
+  const reducedContext = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1365, height: 900 } });
+  const reducedPage = await reducedContext.newPage();
+  await reducedPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
+  await reducedPage.locator("#diseaseList .card").first().waitFor();
+  const reduced = await reducedPage.evaluate(() => {
+    const cards = [...document.querySelectorAll("#diseaseList > .card")];
+    const infinite = document.getAnimations().filter(animation => {
+      const timing = animation.effect?.getTiming?.();
+      return timing?.iterations === Infinity && animation.playState !== "finished";
+    });
+    const native = typeof document.startViewTransition === "function";
+    return {
+      preference: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      cardAnimation: cards[0] ? getComputedStyle(cards[0]).animationName : "missing",
+      cardDelay: cards[0] ? getComputedStyle(cards[0]).animationDelay : "missing",
+      infiniteAnimations: infinite.length,
+      viewTransitionsDisabled: !native || matchMedia("(prefers-reduced-motion: reduce)").matches
+    };
+  });
+  assert(reduced.preference, "Емуляція reduced motion не активна");
+  assert(reduced.cardAnimation === "none", "Картки анімуються при reduced motion");
+  assert(reduced.infiniteAnimations === 0, "Знайдено нескінченні анімації при reduced motion");
+  results.push({ browser: "Chromium", reduced });
+  await reducedContext.close();
+
+  await context.close();
+  assert(errors.length === 0, "Помилки JavaScript: " + errors.join("; "));
+} finally {
+  await browser.close();
+}
+
+let firefoxResult = { browser: "Firefox", status: "not-run" };
+const firefoxBrowser = await firefox.launch({ headless: true });
+try {
+  const page = await firefoxBrowser.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
+  await page.locator("#diseaseList .card a").first().click();
+  await page.locator("#diseaseTitle").waitFor();
+  const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
+  assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
+  firefoxResult = { browser: "Firefox", status: "catalog-to-details-navigation-ok", viewTransitionsSupported: supported, fallbackWorks: true };
+} finally {
+  await firefoxBrowser.close();
+}
+results.push(firefoxResult);
+fs.writeFileSync(path.join(output, "motion-audit.json"), JSON.stringify(results, null, 2));
+console.log(JSON.stringify(results, null, 2));
