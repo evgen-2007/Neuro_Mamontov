@@ -104,6 +104,10 @@ try {
   results.push({ browser: "Chromium", nestedStaticPageMotionModuleLoaded: nestedMotionLoaded });
   await nestedPage.close();
 
+  // Return to the catalogue before instrumenting its sort interaction.
+  await page.goto(base + "/classifications.html", { waitUntil: "networkidle" });
+  await page.locator("#diseaseList .card").first().waitFor();
+
   await page.evaluate(() => {
     const native = document.startViewTransition?.bind(document);
     window.__motionTransitionCalls = 0;
