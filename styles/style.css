@@ -2632,7 +2632,7 @@ html, html body {
 .catalog-page-intro p { max-width: 72ch; }
 .catalog-toolbar {
   display: grid;
-  grid-template-columns: minmax(220px, 2fr) minmax(190px, 1fr) minmax(180px, 1fr) auto;
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(150px, 1fr)) auto;
   align-items: end;
   gap: .9rem;
   margin: 1.5rem 0;
