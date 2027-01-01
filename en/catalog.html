@@ -67,7 +67,19 @@
         <input id="catalogQuery" name="q" type="search" placeholder="Name, code or keyword" autocomplete="off">
       </div>
       <div class="form-group">
-        <label for="catalogCategory">Clinical category</label>
+        <label for="catalogGroup">Main group</label>
+        <select id="catalogGroup" name="group">
+          <option value="">All groups</option>
+          <option value="cerebrovascular.html">Cerebrovascular diseases</option>
+          <option value="demyelinating.html">Demyelinating diseases</option>
+          <option value="headache-epilepsy.html">Headache and epilepsy</option>
+          <option value="infectious.html">Infectious diseases</option>
+          <option value="neurodegenerative.html">Neurodegenerative diseases</option>
+          <option value="traumatic.html">Traumatic injuries</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="catalogCategory">Subcategory</label>
         <select id="catalogCategory" name="category">
           <option value="">All clinical categories</option>
           <optgroup label="Cerebrovascular diseases">
