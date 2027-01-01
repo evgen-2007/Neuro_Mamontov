@@ -121,6 +121,7 @@ try {
   await page.locator("#diseaseList .card a").first().click();
   await page.waitForURL(url => url.includes("details.html"));
   await page.locator("#diseaseTitle").waitFor();
+  await page.screenshot({ path: path.join(output, "experiment-7-firefox-catalog-to-details.png"), fullPage: true });
   const supported = await page.evaluate(() => typeof document.startViewTransition === "function");
   assert(errors.length === 0, "Firefox JavaScript errors: " + errors.join("; "));
   results.push({ browser: "Firefox", status: "catalog-to-details-navigation-ok", viewTransitionsSupported: supported, fallbackWorks: true });
