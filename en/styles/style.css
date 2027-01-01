@@ -2012,3 +2012,27 @@ html, html body {
 @media (min-width: 48rem) {
   .site-header .header-container > .menu-toggle { display: grid !important; }
 }
+
+
+/* Flag stickers used by the language switcher */
+.language-flag-sticker {
+    display: inline-block !important;
+    width: 30px !important;
+    height: 20px !important;
+    min-width: 30px;
+    object-fit: cover;
+    vertical-align: middle;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: 0 2px 5px rgba(0,0,0,.28);
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
+}
+.language-current .language-flag-sticker {
+    width: 34px !important;
+    height: 23px !important;
+}
+.language-options button {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
