@@ -14,6 +14,7 @@ try {
   await reducedPage.goto(base + "/classifications.html", { waitUntil: "networkidle" });
   await reducedPage.locator("#diseaseList .card").first().waitFor();
   await reducedPage.addStyleTag({ content: `
+     :root { --motion-stagger-step: 45ms; }
     @media (prefers-reduced-motion: reduce) {
       #diseaseList > .card.motion-ready {
         animation-name: catalog-card-enter;
@@ -22,6 +23,7 @@ try {
         animation-fill-mode: both;
       }
     }` });
+  await reducedPage.evaluate(() => document.querySelectorAll("#diseaseList > .card").forEach((card, index) => card.style.setProperty("--stagger-delay", (Math.min(index, 10) * 45) + "ms")));
   await reducedPage.waitForTimeout(8);
   const exp1 = await reducedPage.evaluate(() => ({
     preference: matchMedia("(prefers-reduced-motion: reduce)").matches,
