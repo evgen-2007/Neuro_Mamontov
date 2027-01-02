@@ -3639,3 +3639,36 @@ main.classification-page #catalog .catalog-grid > a.card .card-open-hint {
     border-color:rgba(255,255,255,.58) !important;
   }
 }
+
+
+/* HARD OVERRIDE: classification-card text is always white, in every theme/state. */
+@layer reset {
+  html body main.classification-page #catalog .catalog-grid > a.card,
+  html body main.classification-page #catalog .catalog-grid > a.card *,
+  html body main.classification-page #catalog .catalog-grid > a.card *::before,
+  html body main.classification-page #catalog .catalog-grid > a.card *::after,
+  html body main.classification-page #catalog .catalog-grid > a.card:visited,
+  html body main.classification-page #catalog .catalog-grid > a.card:hover,
+  html body main.classification-page #catalog .catalog-grid > a.card:focus,
+  html body main.classification-page #catalog .catalog-grid > a.card:active {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-decoration-color: #fff !important;
+  }
+  html body main.classification-page #catalog .catalog-grid > a.card .card-content,
+  html body main.classification-page #catalog .catalog-grid > a.card .card-content * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  html body main.classification-page #catalog .catalog-grid > a.card .card-content {
+    background: transparent !important;
+  }
+  html body main.classification-page #catalog .catalog-grid > a.card .card-content ul li {
+    background: rgba(255,255,255,.16) !important;
+    border-color: rgba(255,255,255,.4) !important;
+  }
+  html body main.classification-page #catalog .catalog-grid > a.card .card-open-hint {
+    background: rgba(255,255,255,.2) !important;
+    border-color: rgba(255,255,255,.58) !important;
+  }
+}
