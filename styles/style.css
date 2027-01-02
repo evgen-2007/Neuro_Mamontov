@@ -3618,3 +3618,24 @@ main.classification-page #catalog .catalog-grid > a.card .card-open-hint {
   main.classification-page #catalog .catalog-grid {grid-template-columns:1fr !important;}
   main.classification-page #catalog .catalog-grid > a.card {height:310px !important;}
 }
+
+
+/* White foreground correction for image-overlay classification cards. */
+@layer reset {
+  main.classification-page #catalog .catalog-grid > a.card,
+  main.classification-page #catalog .catalog-grid > a.card * {
+    color:#fff !important;
+    -webkit-text-fill-color:#fff !important;
+  }
+  main.classification-page #catalog .catalog-grid > a.card .card-content {
+    background:transparent !important;
+  }
+  main.classification-page #catalog .catalog-grid > a.card .card-content ul li {
+    background:rgba(255,255,255,.16) !important;
+    border-color:rgba(255,255,255,.4) !important;
+  }
+  main.classification-page #catalog .catalog-grid > a.card .card-open-hint {
+    background:rgba(255,255,255,.2) !important;
+    border-color:rgba(255,255,255,.58) !important;
+  }
+}
