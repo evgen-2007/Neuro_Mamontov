@@ -1,81 +1,86 @@
-/* Floating Neuroconsilium Telegram invitation */
+/* Compact, refined Neuroconsilium Telegram invitation */
 .neuro-telegram-widget {
   position: fixed;
   z-index: 1200;
-  right: max(22px, env(safe-area-inset-right));
-  bottom: max(22px, env(safe-area-inset-bottom));
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
-  font-family: inherit;
+  gap: 9px;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   pointer-events: none;
 }
-.neuro-telegram-widget *,
-.neuro-telegram-widget *::before,
-.neuro-telegram-widget *::after { box-sizing: border-box; }
+.neuro-telegram-widget *, .neuro-telegram-widget *::before, .neuro-telegram-widget *::after { box-sizing: border-box; }
 .neuro-telegram-panel {
-  width: min(330px, calc(100vw - 36px));
-  padding: 17px;
-  border: 1px solid var(--border-subtle, rgba(148,163,184,.3));
-  border-radius: 18px;
+  width: min(286px, calc(100vw - 32px));
+  padding: 14px 15px 15px;
+  border: 1px solid rgba(148,163,184,.22);
+  border-radius: 17px;
   background: var(--bg-surface, #fff);
   color: var(--text-primary, #172033);
-  box-shadow: 0 18px 48px rgba(15,23,42,.22);
+  box-shadow: 0 12px 34px rgba(15,23,42,.17), 0 2px 8px rgba(15,23,42,.06);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px) scale(.92);
+  transform: translateY(9px) scale(.97);
   transform-origin: bottom right;
-  transition: opacity .24s ease, transform .3s cubic-bezier(.2,.8,.2,1), visibility .24s;
+  transition: opacity .2s ease, transform .24s cubic-bezier(.2,.8,.2,1), visibility .2s;
   pointer-events: none;
 }
 .neuro-telegram-widget.is-open .neuro-telegram-panel {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
+  opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto;
 }
-.neuro-telegram-panel-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.neuro-telegram-panel-head { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
 .neuro-telegram-panel-icon {
-  display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px;
-  border-radius:50%; background:#229ED9; color:#fff;
+  display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px;
+  border-radius:11px; background:linear-gradient(145deg,#35b8ed,#168ac4); color:#fff;
+  box-shadow:0 4px 10px rgba(34,158,217,.2);
 }
-.neuro-telegram-panel-title { margin:0; flex:1; font-size:1rem; line-height:1.25; font-weight:800; color:inherit; }
+.neuro-telegram-panel-icon svg { width:19px; height:19px; }
+.neuro-telegram-panel-title {
+  margin:0; flex:1; font-family:Inter,"Segoe UI",system-ui,sans-serif;
+  font-size: .94rem; line-height:1.25; letter-spacing:-.025em; font-weight:750; color:inherit;
+}
 .neuro-telegram-close {
-  display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px;
+  display:grid; place-items:center; flex:0 0 27px; width:27px; height:27px;
   padding:0; border:0; border-radius:50%; background:transparent;
-  color:var(--text-secondary, #64748b); cursor:pointer;
-  transition:background .18s ease, transform .18s ease;
+  color:var(--text-secondary, #64748b); cursor:pointer; transition:background .16s ease,transform .16s ease;
 }
-.neuro-telegram-close:hover { background:rgba(148,163,184,.16); transform:rotate(90deg); }
-.neuro-telegram-close svg { width:18px; height:18px; }
-.neuro-telegram-message { margin:0 0 14px; color:var(--text-secondary, #64748b); font-size:.92rem; line-height:1.5; }
+.neuro-telegram-close:hover { background:rgba(148,163,184,.15); transform:rotate(90deg); }
+.neuro-telegram-close svg { width:15px; height:15px; }
+.neuro-telegram-message {
+  margin:0 0 12px; color:var(--text-secondary, #64748b);
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-size:.82rem;
+  font-weight:450; letter-spacing:-.012em; line-height:1.48;
+}
 .neuro-telegram-link {
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  min-height:44px; width:100%; padding:10px 14px; border-radius:11px;
-  background:linear-gradient(135deg,#229ED9,#168AC4); color:#fff !important;
-  font-size:.92rem; font-weight:750; text-decoration:none !important;
-  box-shadow:0 7px 16px rgba(34,158,217,.25);
-  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-height:38px; width:100%; padding:9px 12px; border-radius:10px;
+  background:linear-gradient(135deg,#27a9df,#168ac4); color:#fff !important;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-size:.82rem;
+  line-height:1.2; font-weight:700; letter-spacing:-.01em; text-decoration:none !important;
+  box-shadow:0 5px 12px rgba(34,158,217,.2);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
 }
-.neuro-telegram-link:hover { color:#fff !important; filter:brightness(1.06); transform:translateY(-2px); box-shadow:0 10px 20px rgba(34,158,217,.32); }
+.neuro-telegram-link:hover { color:#fff !important; filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 7px 15px rgba(34,158,217,.27); }
 .neuro-telegram-link:focus-visible,.neuro-telegram-launcher:focus-visible,.neuro-telegram-close:focus-visible { outline:3px solid #60a5fa; outline-offset:3px; }
 .neuro-telegram-launcher {
-  display:grid; place-items:center; width:60px; height:60px; padding:0;
-  border:0; border-radius:50%; background:#229ED9; color:#fff; cursor:pointer;
-  box-shadow:0 9px 25px rgba(34,158,217,.38),0 3px 9px rgba(15,23,42,.14);
-  pointer-events:auto; opacity:0; transform:translateY(20px) scale(.55);
-  transition:opacity .35s ease,transform .48s cubic-bezier(.16,1,.3,1),box-shadow .2s ease;
+  display:grid; place-items:center; width:52px; height:52px; padding:0;
+  border:0; border-radius:50%; background:linear-gradient(145deg,#35b8ed,#168ac4); color:#fff; cursor:pointer;
+  box-shadow:0 7px 19px rgba(34,158,217,.3),0 2px 6px rgba(15,23,42,.1);
+  pointer-events:auto; opacity:0; transform:translateY(15px) scale(.7);
+  transition:opacity .3s ease,transform .4s cubic-bezier(.16,1,.3,1),box-shadow .18s ease;
 }
 .neuro-telegram-widget.is-visible .neuro-telegram-launcher { opacity:1; transform:translateY(0) scale(1); }
-.neuro-telegram-launcher:hover { transform:scale(1.07); box-shadow:0 12px 30px rgba(34,158,217,.46); }
-.neuro-telegram-launcher svg { width:29px; height:29px; }
-.neuro-telegram-widget.is-open .neuro-telegram-launcher { animation:neuro-telegram-pulse 2.8s ease-in-out 2; }
-@keyframes neuro-telegram-pulse { 0%,100%{box-shadow:0 9px 25px rgba(34,158,217,.38),0 3px 9px rgba(15,23,42,.14)} 50%{box-shadow:0 9px 31px rgba(34,158,217,.58),0 0 0 8px rgba(34,158,217,.10)} }
+.neuro-telegram-launcher:hover { transform:scale(1.055); box-shadow:0 9px 23px rgba(34,158,217,.38); }
+.neuro-telegram-launcher svg { width:24px; height:24px; }
+.neuro-telegram-widget.is-open .neuro-telegram-launcher { animation:neuro-telegram-pulse 3s ease-in-out 1; }
+@keyframes neuro-telegram-pulse { 0%,100%{box-shadow:0 7px 19px rgba(34,158,217,.3),0 2px 6px rgba(15,23,42,.1)} 50%{box-shadow:0 8px 24px rgba(34,158,217,.48),0 0 0 6px rgba(34,158,217,.09)} }
 @media(max-width:600px) {
-  .neuro-telegram-widget { right:max(14px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); gap:10px; }
-  .neuro-telegram-launcher { width:54px; height:54px; }
-  .neuro-telegram-panel { width:min(310px,calc(100vw - 28px)); padding:15px; }
+  .neuro-telegram-widget { right:max(13px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); gap:8px; }
+  .neuro-telegram-panel { width:min(270px,calc(100vw - 26px)); padding:13px 14px 14px; }
+  .neuro-telegram-launcher { width:48px; height:48px; }
+  .neuro-telegram-launcher svg { width:22px; height:22px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .neuro-telegram-panel,.neuro-telegram-launcher,.neuro-telegram-close,.neuro-telegram-link { transition:none !important; animation:none !important; }
