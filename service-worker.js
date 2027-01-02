@@ -10,6 +10,8 @@ const CORE_FILES = [
     './symptoms.html',
     './neurology-assistant.html', './scripts/neurology-assistant.js', './styles/neurology-assistant.css',
     './scripts/symptoms-page.js', './scripts/home-interactive.js',
+    './scripts/telegram-invite.js',
+    './styles/telegram-invite.css',
     './details.html',
     './scripts/motion.js',
     './scripts/catalog-page.js',
