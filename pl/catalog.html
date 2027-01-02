@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0f172a">
   <title>Katalog chorób — NeuroPoradnik</title>
   <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="../styles/catalog-enhancements.css">
     <link rel="stylesheet" href="../styles/new-year-effects.css?v=20270102-new-year-9" data-neuro-holiday-css-file>
 </head>
 <body>
@@ -25,7 +26,7 @@
         <ul>
           <li><a href="index.html">Strona główna</a></li>
           <li><a href="classifications.html" aria-current="page">Klasyfikacje</a></li>
-          <li><a href="symptoms.html">Objawy</a></li><li><a href="neurology-assistant.html">Asystent neurologiczny</a></li><li><a href="news.html">Aktualności</a></li>
+          <li><a href="symptoms.html">Objawy</a></li><li><a href="glossary.html">Słownik</a></li><li><a href="neurology-assistant.html">Asystent neurologiczny</a></li><li><a href="news.html">Aktualności</a></li>
           <li><a href="about.html">O projekcie</a></li>
           <li><a href="literature.html">Literatura</a></li>
           <li><a href="contacts.html">Kontakt</a></li>
@@ -56,11 +57,14 @@
       <span aria-hidden="true">/</span>
       <span aria-current="page">Wszystkie choroby</span>
     </nav>
-    <section class="catalog-page-intro">
+    <section class="catalog-page-intro catalog-hero">
       <span class="classification-eyebrow">ICD-11 · PEŁNY KATALOG</span>
       <h1 id="catalogHeading" tabindex="-1">Katalog chorób neurologicznych</h1>
       <p>Wszystkie 68 chorób znajduje się na jednej zwartej liście. Wyszukuj według nazwy lub kodu, wybierz kategorię kliniczną i sortuj od A do Z.</p>
+    
+      <div class="catalog-hero-stats"><span>68 chorób</span><span>6 grup klinicznych</span><span>ICD-11</span></div>
     </section>
+    <div class="catalog-quick-links" aria-label="Grupy kliniczne"><a href="classifications.html">← Grupy kliniczne</a><a href="glossary.html">✦ Słownik</a></div>
 
     <form id="catalogFilters" class="catalog-toolbar" role="search">
       <div class="form-group catalog-toolbar-search">
@@ -124,6 +128,7 @@
       <div class="rest-skeleton" aria-hidden="true"></div>
       <div class="rest-skeleton" aria-hidden="true"></div>
     </div>
+  <aside class="catalog-bottom-note"><p>Szukasz wyjaśnienia terminu? Otwórz słownik z krótkimi objaśnieniami pojęć neurologicznych.</p><a href="glossary.html">${t.open} →</a></aside>
   </main>
 
   <footer>
