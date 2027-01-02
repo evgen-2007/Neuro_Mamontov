@@ -35,3 +35,17 @@
 @media(max-width:680px) { .glossary-page { width:min(100% - 1.1rem,1180px); padding-top:.65rem; } .glossary-toolbar { grid-template-columns:1fr; padding:.9rem; } .glossary-results-line { align-items:flex-start; flex-direction:column; } .glossary-hero { border-radius:13px; } }
 @media(prefers-reduced-motion:reduce) { .glossary-card,.glossary-letter { transition:none; } .glossary-card:hover,.glossary-letter:hover { transform:none; } }
 .glossary-index-heading { margin:1.1rem 0 .45rem; color:var(--text-primary); font-size:1rem; }
+
+
+/* Final banner contrast override: keep every line readable on the blue hero. */
+.glossary-hero, .glossary-hero * { color:#fff; }
+.glossary-hero .glossary-eyebrow { color:#dbeafe !important; }
+.glossary-hero h1 { color:#fff !important; }
+.glossary-hero > p { color:#f1f5f9 !important; }
+.glossary-hero-stats { background:transparent !important; }
+.glossary-hero-stats span {
+  color:#fff !important; background:transparent !important;
+  background-color:transparent !important;
+  border:1px solid rgba(219,234,254,.38) !important;
+  box-shadow:none !important;
+}
