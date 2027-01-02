@@ -47,18 +47,18 @@ jobs:
               theme_pattern = re.compile(r"""((?:\.\./)?scripts/theme\.js)(?:\?v=[^"'\s>]*)?""")
               cleaned = theme_pattern.sub(lambda m: f"{m.group(1)}?v={theme_version}", cleaned)
 
-          # Add the glossary to every language's primary navigation, including nested disease pages.
-          locale_dir = path.parts[0] if path.parts and path.parts[0] in ("en", "pl") else ""
-          glossary_target = (locale_dir + "/" if locale_dir else "") + "glossary.html"
-          glossary_href = os.path.relpath(glossary_target, path.parent).replace(os.sep, "/")
-          glossary_label = "Glossary" if locale_dir == "en" else "Słownik" if locale_dir == "pl" else "Глосарій"
-          if not re.search(r'href=["\\'](?:\\.\\./)*glossary\\.html["\\']', cleaned, flags=re.I):
-              glossary_item = f'<li><a href="{glossary_href}">{glossary_label}</a></li>'
-              classification_pattern = re.compile(r'(<li\\b[^>]*>\\s*<a\\b(?=[^>]*href=["\\'](?:\\.\\./)*classifications\\.html["\\'])[^>]*>.*?</a>\\s*</li>)', re.I | re.S)
-              cleaned, inserted = classification_pattern.subn(lambda match: match.group(1) + glossary_item, cleaned, count=1)
-              if not inserted:
-                  nav_pattern = re.compile(r'(<nav\\b[^>]*class=["\\'][^"\\']*site-nav[^"\\']*["\\'][^>]*>.*?<ul\\b[^>]*>)', re.I | re.S)
-                  cleaned = nav_pattern.sub(lambda match: match.group(1) + glossary_item, cleaned, count=1)
+              # Add the glossary to every language's primary navigation, including nested disease pages.
+              locale_dir = path.parts[0] if path.parts and path.parts[0] in ("en", "pl") else ""
+              glossary_target = (locale_dir + "/" if locale_dir else "") + "glossary.html"
+              glossary_href = os.path.relpath(glossary_target, path.parent).replace(os.sep, "/")
+              glossary_label = "Glossary" if locale_dir == "en" else "Słownik" if locale_dir == "pl" else "Глосарій"
+              if not re.search(r'href=["\'](?:\.\./)*glossary\.html["\']', cleaned, flags=re.I):
+                  glossary_item = f'<li><a href="{glossary_href}">{glossary_label}</a></li>'
+                  classification_pattern = re.compile(r'(<li\b[^>]*>\s*<a\b(?=[^>]*href=["\'](?:\.\./)*classifications\.html["\'])[^>]*>.*?</a>\s*</li>)', re.I | re.S)
+                  cleaned, inserted = classification_pattern.subn(lambda match: match.group(1) + glossary_item, cleaned, count=1)
+                  if not inserted:
+                      nav_pattern = re.compile(r'(<nav\b[^>]*class=["\'][^"\']*site-nav[^"\']*["\'][^>]*>.*?<ul\b[^>]*>)', re.I | re.S)
+                      cleaned = nav_pattern.sub(lambda match: match.group(1) + glossary_item, cleaned, count=1)
 
               if re.search(r"</head\s*>", cleaned, flags=re.I):
                   cleaned = re.sub(r"</head\s*>", lambda _: "    " + css_tag + "\n</head>", cleaned, count=1, flags=re.I)
