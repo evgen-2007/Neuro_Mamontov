@@ -50,13 +50,12 @@
   close.addEventListener('click', () => {
     setOpen(false);
     launcher.focus();
-    try { sessionStorage.setItem('neuroTelegramInviteDismissed', '1'); } catch (_) {}
   });
 
+  // Each visit to the homepage starts a fresh invitation; closing it only
+  // dismisses the panel for the current page view.
   window.setTimeout(() => {
     widget.classList.add('is-visible');
-    let dismissed = false;
-    try { dismissed = sessionStorage.getItem('neuroTelegramInviteDismissed') === '1'; } catch (_) {}
-    if (!dismissed) window.setTimeout(() => setOpen(true), 650);
-  }, 1100);
+    window.setTimeout(() => setOpen(true), 350);
+  }, 900);
 })();
