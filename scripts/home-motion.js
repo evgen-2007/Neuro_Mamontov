@@ -4,7 +4,7 @@ if(!("IntersectionObserver"in window)||window.matchMedia("(prefers-reduced-motio
 const groups=[
  [".home-hero",0],[".home-assistant-feature",0],[".home-search-panel",0],
  [".home-stat",65],[".home-section-heading",0],[".home-category-card",65],
- [".home-step",80],[".home-resource-heading",0],[".home-resource-card",55],
+ [".home-step",80],[".home-guide-card",75],[".home-audience-card",75],[".home-expert-main",0],[".home-feedback-card",0],[".home-resource-heading",0],[".home-resource-card",55],
  [".news-ticker-section",0]
 ];
 const elements=new Set();
