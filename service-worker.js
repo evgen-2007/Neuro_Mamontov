@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'neuro-guide-offline-v33';
+const CACHE_NAME = 'neuro-guide-offline-v34';
 const CORE_FILES = [
     './',
     './index.html',
@@ -68,6 +68,27 @@ self.addEventListener('fetch', event => {
 
     if (url.searchParams.has('__connection_check')) {
         event.respondWith(fetch(request, { cache: 'no-store' }));
+        return;
+    }
+
+    // Always refresh images from the network while online. This prevents a
+    // previously cached classification photo from masking a newly uploaded
+    // image with the same filename; the cache remains an offline fallback.
+    if (
+        request.destination === 'image' ||
+        /\\.(avif|gif|jpe?g|png|svg|webp)$/i.test(url.pathname)
+    ) {
+        event.respondWith((async () => {
+            const cache = await caches.open(CACHE_NAME);
+            try {
+                const response = await fetch(request, { cache: 'no-store' });
+                if (response && response.ok) await cache.put(request, response.clone());
+                return response;
+            } catch (_) {
+                return (await cache.match(request)) ||
+                    new Response('', { status: 503, statusText: 'Offline' });
+            }
+        })());
         return;
     }
 
