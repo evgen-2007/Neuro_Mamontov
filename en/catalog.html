@@ -12,72 +12,57 @@
 
   <!-- Match the homepage hero banner exactly: same gradient, contrast and dark translucent info tiles. -->
   <style id="homepage-hero-banner-parity">
-/* Full two-column hero composition, deliberately mirroring the homepage hero. */
-:where(.catalog-page-intro.catalog-hero,.glossary-hero){
-  --page-hero-ink:#fff; position:relative!important; isolation:isolate!important; overflow:hidden!important;
+/* Accessible, high-contrast hero: white typography and a clean brain illustration. */
+:where(.catalog-page-intro.catalog-hero,.glossary-hero) {
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
   display:grid!important; grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr)!important;
-  align-items:center!important; gap:1rem 1.5rem!important;
-  min-height:300px; padding:clamp(1.5rem,4vw,3rem)!important; margin:0 0 1.5rem!important;
+  align-items:center!important; gap:1rem 1.5rem!important; min-height:280px;
+  padding:clamp(1.5rem,4vw,3rem)!important; margin:0 0 1.5rem!important;
   border:1px solid rgba(147,197,253,.3)!important; border-radius:22px!important;
   background:radial-gradient(circle at 82% 44%,rgba(59,130,246,.34),transparent 31%),linear-gradient(125deg,#101c3b 0%,#172e62 52%,#1d4ed8 100%)!important;
-  box-shadow:0 18px 48px rgba(15,35,85,.22)!important; color:#fff!important;
+  box-shadow:0 18px 48px rgba(15,35,85,.22)!important;
+  color:#fff!important;
 }
-:where(.catalog-page-intro.catalog-hero,.glossary-hero)::before{
-  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+:where(.catalog-page-intro.catalog-hero,.glossary-hero)::before {
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;
   background:linear-gradient(110deg,rgba(255,255,255,.035),transparent 48%,rgba(147,197,253,.06));
 }
-:where(.catalog-page-intro.catalog-hero,.glossary-hero)::after{display:none!important;content:none!important}
-.page-hero-copy{position:relative;z-index:2;min-width:0}
-:where(.catalog-page-intro.catalog-hero,.glossary-hero) :is(h1,p,span){color:#fff}
-:where(.catalog-page-intro.catalog-hero,.glossary-hero) :is(.classification-eyebrow,.glossary-eyebrow){
- display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .7rem;padding:.42rem .72rem;
- border:1px solid rgba(191,219,254,.3);border-radius:999px;background:rgba(147,197,253,.14);
- color:#dbeafe!important;font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase
+:where(.catalog-page-intro.catalog-hero,.glossary-hero)::after {display:none!important;content:none!important}
+.page-hero-copy {position:relative;z-index:2;min-width:0;color:#fff!important}
+.page-hero-copy * {color:#fff!important}
+.page-hero-copy :is(.classification-eyebrow,.glossary-eyebrow) {
+  display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .7rem;padding:.42rem .72rem;
+  border:1px solid rgba(191,219,254,.3);border-radius:999px;
+  background:rgba(147,197,253,.14);color:#dbeafe!important;
+  font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase
 }
-:where(.catalog-page-intro.catalog-hero,.glossary-hero) h1{
- max-width:22ch;margin:.15rem 0 .8rem!important;color:#fff!important;
- font-size:clamp(1.9rem,4vw,3rem)!important;line-height:1.08!important;letter-spacing:-.035em
+.page-hero-copy h1 {max-width:22ch;margin:.15rem 0 .8rem!important;color:#fff!important;
+  font-size:clamp(1.9rem,4vw,3rem)!important;line-height:1.08!important;letter-spacing:-.035em}
+.page-hero-copy p {max-width:66ch;margin:0!important;color:#eaf2ff!important;font-size:1rem;line-height:1.7}
+.page-hero-visual {position:relative;z-index:1;display:grid;place-items:center;min-height:245px;isolation:isolate}
+.page-hero-orbit {position:absolute;width:190px;height:190px;border:1px solid rgba(191,219,254,.42);border-radius:50%;animation:pageHeroOrbit 24s linear infinite}
+.page-hero-orbit.orbit-two {width:250px;height:250px;border-style:dashed;opacity:.58;animation-direction:reverse}
+.page-hero-orbit.orbit-three {width:300px;height:150px;border-color:rgba(147,197,253,.3);transform:rotate(-28deg)}
+.page-hero-glow {position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(59,130,246,.28);filter:blur(28px)}
+.page-hero-brain {position:relative;z-index:2;display:grid;place-items:center;width:clamp(112px,13vw,154px);height:clamp(112px,13vw,154px);
+  border:1px solid rgba(219,234,254,.85);border-radius:44% 56% 52% 48%;
+  background:radial-gradient(circle at 35% 25%,#eff6ff 0%,#bfdbfe 48%,#60a5fa 100%);
+  box-shadow:0 18px 60px rgba(96,165,250,.38),inset 0 3px 18px rgba(255,255,255,.7);
+  font-size:clamp(4.4rem,7vw,6rem);animation:pageHeroFloat 5s ease-in-out infinite}
+.page-hero-spark {position:absolute;z-index:3;color:#bfdbfe!important;text-shadow:0 0 18px rgba(191,219,254,.7);animation:pageHeroPulse 3s ease-in-out infinite}
+.page-hero-spark.spark-one {top:15%;right:18%}.page-hero-spark.spark-two {bottom:16%;right:12%;animation-delay:1s}
+@keyframes pageHeroOrbit {to{transform:rotate(360deg)}}
+@keyframes pageHeroFloat {50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes pageHeroPulse {50%{opacity:.45;transform:scale(.82)}}
+@media(max-width:760px) {
+  :where(.catalog-page-intro.catalog-hero,.glossary-hero) {grid-template-columns:1fr!important;min-height:0;padding:1.45rem 1.2rem!important;border-radius:17px!important;gap:.25rem!important}
+  .page-hero-visual {min-height:190px;margin-top:.25rem}
+  .page-hero-orbit {width:145px;height:145px}.page-hero-orbit.orbit-two {width:190px;height:190px}.page-hero-orbit.orbit-three {width:225px;height:115px}
+  .page-hero-brain {width:108px;height:108px;font-size:4.4rem}
 }
-:where(.catalog-page-intro.catalog-hero,.glossary-hero) p{
- max-width:66ch;margin:0!important;color:#dbeafe!important;font-size:1rem;line-height:1.7
+@media(prefers-reduced-motion:reduce) {
+  .page-hero-orbit,.page-hero-brain,.page-hero-spark {animation:none!important}
 }
-:where(.catalog-hero-stats,.glossary-hero-stats){
- display:flex!important;flex-wrap:wrap!important;gap:.55rem!important;
- margin:1.15rem 0 0!important;padding:1rem 0 0!important;
- border-top:1px solid rgba(191,219,254,.22)!important;background:transparent!important;box-shadow:none!important
-}
-:where(.catalog-hero-stats,.glossary-hero-stats) span{
- display:inline-flex!important;align-items:center;min-height:36px;padding:.48rem .78rem!important;margin:0!important;
- border:1px solid rgba(191,219,254,.25)!important;border-radius:999px!important;
- background:rgba(15,23,42,.3)!important;color:#fff!important;font-size:.8rem!important;font-weight:700;
- box-shadow:none!important
-}
-.page-hero-visual{position:relative;z-index:1;display:grid;place-items:center;min-height:245px;isolation:isolate}
-.page-hero-orbit{position:absolute;width:190px;height:190px;border:1px solid rgba(191,219,254,.42);border-radius:50%;animation:pageHeroOrbit 24s linear infinite}
-.page-hero-orbit.orbit-two{width:250px;height:250px;border-style:dashed;opacity:.58;animation-direction:reverse}
-.page-hero-orbit.orbit-three{width:300px;height:150px;border-color:rgba(147,197,253,.3);transform:rotate(-28deg)}
-.page-hero-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(59,130,246,.28);filter:blur(28px)}
-.page-hero-brain{position:relative;z-index:2;display:grid;place-items:center;width:clamp(112px,13vw,154px);height:clamp(112px,13vw,154px);
- border:1px solid rgba(219,234,254,.85);border-radius:44% 56% 52% 48%;
- background:radial-gradient(circle at 35% 25%,#eff6ff 0%,#bfdbfe 48%,#60a5fa 100%);
- box-shadow:0 18px 60px rgba(96,165,250,.38),inset 0 3px 18px rgba(255,255,255,.7);
- font-size:clamp(4.4rem,7vw,6rem);animation:pageHeroFloat 5s ease-in-out infinite}
-.page-hero-chip{position:absolute;z-index:3;display:grid;gap:.12rem;min-width:88px;padding:.55rem .72rem;
- border:1px solid rgba(219,234,254,.42);border-radius:12px;background:rgba(13,29,65,.9);color:#fff;
- box-shadow:0 12px 28px rgba(0,0,0,.2);backdrop-filter:blur(8px);text-align:center}
-.page-hero-chip strong{font-size:1rem;line-height:1.1}.page-hero-chip span{font-size:.67rem;color:#bfdbfe}
-.page-hero-chip.chip-top{top:3%;left:2%}.page-hero-chip.chip-right{right:-1%;top:42%}.page-hero-chip.chip-bottom{bottom:2%;left:8%}
-.page-hero-spark{position:absolute;z-index:3;color:#bfdbfe;text-shadow:0 0 18px rgba(191,219,254,.7);animation:pageHeroPulse 3s ease-in-out infinite}
-.page-hero-spark.spark-one{top:15%;right:18%}.page-hero-spark.spark-two{bottom:16%;right:12%;animation-delay:1s}
-@keyframes pageHeroOrbit{to{transform:rotate(360deg)}}@keyframes pageHeroFloat{50%{transform:translateY(-8px) rotate(3deg)}}@keyframes pageHeroPulse{50%{opacity:.45;transform:scale(.82)}}
-@media(max-width:760px){
- :where(.catalog-page-intro.catalog-hero,.glossary-hero){grid-template-columns:1fr!important;min-height:0;padding:1.45rem 1.2rem!important;border-radius:17px!important;gap:.25rem!important}
- .page-hero-visual{min-height:190px;margin-top:.25rem}
- .page-hero-orbit{width:145px;height:145px}.page-hero-orbit.orbit-two{width:190px;height:190px}.page-hero-orbit.orbit-three{width:225px;height:115px}
- .page-hero-brain{width:108px;height:108px;font-size:4.4rem}
- .page-hero-chip.chip-top{left:8%;top:0}.page-hero-chip.chip-right{right:4%;top:40%}.page-hero-chip.chip-bottom{left:9%;bottom:0}
-}
-@media(prefers-reduced-motion:reduce){.page-hero-orbit,.page-hero-brain,.page-hero-spark{animation:none!important}}
 </style>
     <link rel="stylesheet" href="../styles/new-year-effects.css?v=20270102-new-year-9" data-neuro-holiday-css-file>
 </head>
@@ -132,7 +117,7 @@
       <h1 id="catalogHeading" tabindex="-1">Neurological disease catalogue</h1>
       <p>All 68 diseases are displayed in a compact directory. Search by name or code, choose a clinical group and sort from A to Z.</p>
     
-      <div class="catalog-hero-stats"><span>68 diseases</span><span>6 clinical groups</span><span>ICD-11</span></div></div><div class="page-hero-visual" aria-hidden="true"><span class="page-hero-orbit orbit-one"></span><span class="page-hero-orbit orbit-two"></span><span class="page-hero-orbit orbit-three"></span><span class="page-hero-glow"></span><span class="page-hero-spark spark-one">✦</span><span class="page-hero-spark spark-two">⌁</span><div class="page-hero-brain">🧠</div><div class="page-hero-chip chip-top"><strong>68</strong><span>diseases</span></div><div class="page-hero-chip chip-right"><strong>6</strong><span>clinical groups</span></div><div class="page-hero-chip chip-bottom"><strong>ICD-11</strong><span>reference</span></div></div>
+      </div><div class="page-hero-visual" aria-hidden="true"><span class="page-hero-orbit orbit-one"></span><span class="page-hero-orbit orbit-two"></span><span class="page-hero-orbit orbit-three"></span><span class="page-hero-glow"></span><span class="page-hero-spark spark-one">✦</span><span class="page-hero-spark spark-two">⌁</span><div class="page-hero-brain">🧠</div></div>
     
     </section>
     <div class="catalog-quick-links" aria-label="Clinical groups"><a href="classifications.html">← Clinical groups</a><a href="glossary.html">✦ Glossary</a></div>
