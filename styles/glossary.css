@@ -34,3 +34,4 @@
 .glossary-note { margin:1.5rem 0 0; padding:1rem 1.1rem; border:1px solid var(--border-subtle); border-inline-start:4px solid var(--accent-primary); border-radius:11px; background:var(--bg-surface); color:var(--text-secondary); line-height:1.6; }
 @media(max-width:680px) { .glossary-page { width:min(100% - 1.1rem,1180px); padding-top:.65rem; } .glossary-toolbar { grid-template-columns:1fr; padding:.9rem; } .glossary-results-line { align-items:flex-start; flex-direction:column; } .glossary-hero { border-radius:13px; } }
 @media(prefers-reduced-motion:reduce) { .glossary-card,.glossary-letter { transition:none; } .glossary-card:hover,.glossary-letter:hover { transform:none; } }
+.glossary-index-heading { margin:1.1rem 0 .45rem; color:var(--text-primary); font-size:1rem; }
