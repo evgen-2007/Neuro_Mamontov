@@ -2,40 +2,40 @@
   "use strict";
   const locale = document.documentElement.lang.startsWith("pl") ? "pl" : document.documentElement.lang.startsWith("en") ? "en" : "uk";
   const copy = {
-    uk: {all:"Усі категорії",search:"Пошук терміна або пояснення",count:"Термінів знайдено",empty:"За вашим запитом нічого не знайдено.",categories:["Усі категорії","Рухові порушення","Мовлення та ковтання","Чутливість і біль","Свідомість та пізнання","Інші терміни"],note:"Пояснення мають навчальний характер і не замінюють консультацію лікаря."},
+    uk: {all:"Wszystkie kategorie",search:"Termin wyszukiwania lub wyjaśnienie",count:"Znaleziono terminale",empty:"Żadnych pytań za twoją prośbą.",categories:["Wszystkie kategorie","Przenoszenie misji","Przemowa i połykanie","Wrażliwość i ból","Świadomość i poznanie","Inne warunki"],note:"Wyjaśnienia mają charakter uczenia się i nie zastępują konsultacji lekarza."},
     en: {all:"All categories",search:"Search terms or definitions",count:"Terms found",empty:"No terms match your search.",categories:["All categories","Movement disorders","Speech and swallowing","Sensation and pain","Consciousness and cognition","Other terms"],note:"These explanations are educational and do not replace medical advice."},
     pl: {all:"Wszystkie kategorie",search:"Szukaj terminu lub objaśnienia",count:"Znaleziono terminów",empty:"Nie znaleziono pasujących terminów.",categories:["Wszystkie kategorie","Zaburzenia ruchowe","Mowa i połykanie","Czucie i ból","Świadomość i poznanie","Inne terminy"],note:"Objaśnienia mają charakter edukacyjny i nie zastępują konsultacji lekarskiej."}
   }[locale];
   const data = {
     uk: [
-      ["Агнозія","Свідомість та пізнання","Порушення впізнавання предметів, звуків або інших стимулів за збереженої базової чутливості."],
-      ["Афазія","Мовлення та ковтання","Порушення розуміння або формування мовлення внаслідок ураження мовних мереж мозку."],
-      ["Атаксія","Рухові порушення","Порушення координації рухів, рівноваги або точності; може впливати на ходу та рухи кінцівок."],
-      ["Аура","Інші терміни","Короткочасні суб'єктивні відчуття або симптоми, які можуть передувати мігрені чи епілептичному нападу."],
-      ["Геміпарез","Рухові порушення","Часткове зниження сили в руці та нозі з одного боку тіла."],
-      ["Геміплегія","Рухові порушення","Параліч руки й ноги з одного боку тіла."],
-      ["Гіпестезія","Чутливість і біль","Зниження чутливості до дотику, температури або болю."],
-      ["Дизартрія","Мовлення та ковтання","Порушення чіткості вимови через розлади керування м'язами, що беруть участь у мовленні."],
-      ["Дисгевзія","Чутливість і біль","Зміна або спотворення відчуття смаку."],
-      ["Дисметрія","Рухові порушення","Неточність оцінювання відстані та амплітуди руху, через що людина промахується повз ціль."],
-      ["Дисфагія","Мовлення та ковтання","Утруднення ковтання їжі, рідини або слини."],
-      ["Дистонія","Рухові порушення","Мимовільні скорочення м'язів, що спричиняють повторні рухи або незвичні пози."],
-      ["Запаморочення","Інші терміни","Суб'єктивне відчуття нестійкості, обертання або руху; важливо уточнювати характер відчуття."],
-      ["Міоклонус","Рухові порушення","Короткі, раптові, мимовільні посмикування окремих м'язів або груп м'язів."],
-      ["Невралгія","Чутливість і біль","Біль уздовж нерва або в зоні його іннервації, часто гострий чи стріляючий."],
-      ["Нейропатія","Інші терміни","Ураження периферичних нервів, яке може спричиняти біль, оніміння або слабкість."],
-      ["Ністагм","Інші терміни","Мимовільні ритмічні рухи очей."],
-      ["Парез","Рухові порушення","Часткове зниження м'язової сили."],
-      ["Парестезія","Чутливість і біль","Незвичні відчуття, наприклад поколювання, повзання мурашок або оніміння."],
-      ["Параліч","Рухові порушення","Втрата довільного руху в м'язі або групі м'язів."],
-      ["Радикулопатія","Чутливість і біль","Порушення функції нервового корінця, що може спричиняти біль, оніміння або слабкість уздовж кінцівки."],
-      ["Синкопе","Свідомість та пізнання","Короткочасна втрата свідомості через тимчасове зниження кровопостачання мозку."],
-      ["Спастичність","Рухові порушення","Підвищення м'язового тонусу та опору пасивному руху, що залежить від швидкості розтягнення."],
-      ["Тремор","Рухові порушення","Мимовільні ритмічні коливальні рухи частини тіла."],
-      ["Фонематичне порушення","Мовлення та ковтання","Труднощі розрізнення або відтворення мовних звуків; потребує уточнення в контексті мовленнєвого розладу."],
-      ["Цефалгія","Чутливість і біль","Медичний термін на позначення головного болю."],
-      ["Епілептичний напад","Свідомість та пізнання","Короткочасний епізод патологічної надмірної або синхронної активності нейронів мозку."],
-      ["Екстрапірамідні симптоми","Рухові порушення","Рухові прояви, пов'язані з порушенням роботи мереж, що регулюють автоматизовані рухи та м'язовий тонус."]
+      ["Ignored","Świadomość i poznanie","Możliwość rozpoznawania obiektów, dźwięków lub innych zachęt poprzez oszczędzanie podstawowej wrażliwości."],
+      ["Afaia","Przemowa i połykanie","Zdolność rozumienia lub tworzenia mowy jest spowodowana uszkodzeniem języka mózgu."],
+      ["Atak","Przenoszenie misji","Regulowanie ruchów, równowagi lub precyzji; może wpływać na ruch kończyn."],
+      ["Aura","Inne warunki","Krótkoterminowe subiektywne uczucia lub objawy, które mogą przyspieszyć migrenę lub atak padaczkowy."],
+      ["Helopaz","Przenoszenie misji","Częściowy spadek siły rąk i nóg po jednej stronie ciała."],
+      ["Helium","Przenoszenie misji","Udar rąk i nóg po jednej stronie ciała."],
+      ["Hypatia","Wrażliwość i ból","Zmniejszenie wrażliwości na dotyk, temperaturę lub ból."],
+      ["Diacorum","Przemowa i połykanie","Ogromna rozdzielczość wymowy poprzez zaburzenia kontroli mięśni zaangażowane w mowę."],
+      ["Dessgasia","Wrażliwość i ból","Zmiana lub zaburzenie smaku."],
+      ["Rozbieżność","Przenoszenie misji","Niedokładne oszacowanie odległości i amplitudy, ponieważ ludzie nie trafiają w cel."],
+      ["Fasola","Przemowa i połykanie","Trudne połknięcie pokarmu, płynu lub śluzu."],
+      ["Dyskretne","Przenoszenie misji","Krótkie mięśnie powodujące powtarzający się ruch lub nietypową postawę."],
+      ["Zawroty głowy","Inne warunki","obiektywne poczucie odporności, rotacji lub ruchu; ważne jest, aby wyjaśnić naturę zmysłów."],
+      ["Mikronus","Przenoszenie misji","Krótkie, nagłe, minimalne możliwości poruszania się poszczególnych mięśni lub grup mięśni."],
+      ["Neirligy","Wrażliwość i ból","Ból wzdłuż nerwu lub strefy innergii, często ostre lub strzelanie."],
+      ["Neurosum","Inne warunki","Uraz nerwu obwodowego, który może powodować ból, tkliwość lub osłabienie."],
+      ["Noc","Inne warunki","Bezmyślny rytm ruchów oczu."],
+      ["Panz","Przenoszenie misji","Częściowo zmniejszona siła mięśni."],
+      ["Pastoria","Wrażliwość i ból","To niekonwencjonalne uczucie, na przykład dorastania, rodzenia się od mrówek lub zmysłowości."],
+      ["Równoległe","Przenoszenie misji","Utrata swobodnego ruchu w mięśniach lub grupach mięśni."],
+      ["Radiokulatura","Wrażliwość i ból","Roztwór do nerwowej funkcji rodzimej, która może powodować ból, tkliwość lub osłabienie kończyn."],
+      ["Sync","Świadomość i poznanie","Przedwczesna utrata przytomności z powodu tymczasowego spadku dopływu krwi do mózgu."],
+      ["Samotność","Przenoszenie misji","Zwiększona tonalność mięśni i odporność ruchu biernego, w zależności od prędkości rozciągania."],
+      ["Tremore","Przenoszenie misji","Bezmyślny ruch rytmiczny części ciała."],
+      ["Zaburzenia fonetyczne","Przemowa i połykanie","Trudno rozróżnić lub odtworzyć dźwięki językowe; wymaga to wyjaśnienia w kontekście zaburzeń mowy."],
+      ["Cepfagia","Wrażliwość i ból","Medyczny termin na ból głowy."],
+      ["Atak płynny","Świadomość i poznanie","Krótki epizod patologicznej nadwagi lub aktywności synchronicznej neuronów mózgowych."],
+      ["Objawy pozapiramidowe","Przenoszenie misji","Przenoszenie form, które kontrolują automatyczne ruchy i tonację mięśni."]
     ],
     en: [
       ["Agnosia","Consciousness and cognition","Difficulty recognising objects, sounds or other stimuli despite basic sensory function being preserved."],
@@ -116,7 +116,7 @@
   }
   function renderLetters() {
     const unique = [...new Set(rows.map(row => firstLetter(row[0])))].sort((a,b)=>collator.compare(a,b));
-    letters.replaceChildren(makeLetterButton("", "Усі".replace("Усі", locale==="uk"?"Усі":locale==="pl"?"Wszystkie":"All")));
+    letters.replaceChildren(makeLetterButton("", "Wszystkie".replace("Wszystkie", locale==="uk"?"Wszystkie":locale==="pl"?"Wszystkie":"All")));
     for (const letter of unique) letters.append(makeLetterButton(letter, letter));
   }
   function render() {
