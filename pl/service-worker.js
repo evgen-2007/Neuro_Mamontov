@@ -1,9 +1,11 @@
 'use strict';
 
-const CACHE_NAME = 'neuro-guide-offline-v24';
+const CACHE_NAME = 'neuro-guide-offline-v25';
 const CORE_FILES = [
     './',
     './index.html',
+    './developer.html',
+    '../Asset/eugenmamontov.jpg',
     './catalog.html',
     './glossary.html',
     './scripts/glossary.js', './styles/glossary.css', './styles/catalog-enhancements.css',
