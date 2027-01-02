@@ -28,3 +28,16 @@
 @media(max-width:900px) { .catalog-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); } .catalog-toolbar-search { grid-column:1/-1; } }
 @media(max-width:560px) { .catalog-section { width:min(100% - 1.1rem,1180px); padding-top:.7rem; } .catalog-toolbar { grid-template-columns:1fr; padding:.9rem; } .catalog-toolbar-search { grid-column:auto; } .catalog-bottom-note { align-items:flex-start; flex-direction:column; } .catalog-grid.catalog-compact-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; } .catalog-disease-tab { min-height:58px; padding:.55rem; } .catalog-disease-tab-title { font-size:.78rem; } }
 @media(prefers-reduced-motion:reduce) { .catalog-quick-links a,.catalog-toolbar input,.catalog-toolbar select,.catalog-reset-btn { transition:none; } .catalog-quick-links a:hover,.catalog-reset-btn:hover { transform:none; } }
+
+/* Final banner contrast override: white typography and transparent statistic chips. */
+.catalog-page-intro.catalog-hero, .catalog-page-intro.catalog-hero * { color:#fff; }
+.catalog-page-intro.catalog-hero .classification-eyebrow { color:#dbeafe !important; }
+.catalog-page-intro.catalog-hero h1 { color:#fff !important; }
+.catalog-page-intro.catalog-hero > p { color:#f1f5f9 !important; }
+.catalog-hero-stats { background:transparent !important; }
+.catalog-hero-stats span {
+  color:#fff !important; background:transparent !important;
+  background-color:transparent !important;
+  border:1px solid rgba(219,234,254,.38) !important;
+  box-shadow:none !important;
+}
